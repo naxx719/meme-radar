@@ -9,10 +9,36 @@ export function isEvmAddress(a: string): boolean {
   return EVM_RE.test(a);
 }
 
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const B58_MAP = new Map([...B58].map((c, i) => [c, i]));
+
+/** Decoded byte length of a base58 string, or null if it contains invalid characters. */
+export function base58ByteLength(s: string): number | null {
+  const bytes: number[] = [];
+  for (const ch of s) {
+    let carry = B58_MAP.get(ch);
+    if (carry === undefined) return null;
+    for (let i = 0; i < bytes.length; i++) {
+      carry += bytes[i] * 58;
+      bytes[i] = carry & 0xff;
+      carry >>= 8;
+    }
+    while (carry > 0) {
+      bytes.push(carry & 0xff);
+      carry >>= 8;
+    }
+  }
+  let zeros = 0;
+  while (zeros < s.length && s[zeros] === "1") zeros++;
+  return bytes.length + zeros;
+}
+
+/** A Solana public key: base58 that decodes to exactly 32 bytes. */
 export function isSolanaAddress(a: string): boolean {
   if (!SOLANA_RE.test(a)) return false;
   // Reject obviously non-key strings (e.g. all the same char)
-  return new Set(a).size > 8;
+  if (new Set(a).size <= 8) return false;
+  return base58ByteLength(a) === 32;
 }
 
 /** Validate an address for a chain and return its canonical form, or null if invalid. */

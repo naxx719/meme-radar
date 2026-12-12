@@ -13,6 +13,8 @@ import { Input, Label } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { ErrorState, TableSkeleton } from "@/components/states";
 import { Tip } from "@/components/ui/tooltip";
+import { IntegrationsPanel, type Integration } from "../trending-early/view";
+import { Activity, ShieldCheck } from "lucide-react";
 
 interface Job {
   name: string; label: string; description: string; defaultInterval: number; intervalSeconds: number; enabled: boolean;
@@ -26,6 +28,9 @@ interface Status {
   counts: { tokens: string | number; posts: string | number; articles: string | number; points: string | number };
   sources: SourceStatus[];
   jobs: Job[];
+  health: { healthy: boolean; schedulerLastRunAt: string | null; schedulerLastTrigger: string | null; marketDataLastOkAt: string | null; staleThresholdMinutes: number; openIncidents: { kind: string; subject: string; message: string; since: string }[]; recentEvents: { kind: string; subject: string; message: string; ts: string; resolvedAt: string | null }[]; notificationChannels: { webhook: boolean; telegram: boolean } };
+  quality: { total: number; checked: number; reliable: number; stale: number; unconfirmedPair: number; issues: { check: string; tokens: number }[] };
+  integrations: Integration[];
 }
 
 const ADMIN_KEY = "mr_admin_token";
@@ -51,12 +56,44 @@ export function View() {
       <PageHeader title="Settings" description="Data source health, background job schedules, and your notification preferences. API keys live only in the server's environment (.env) and are never sent to the browser; this page shows whether each one is present." />
 
       <div className="grid gap-3 md:grid-cols-4">
-        <Box label="Worker" value={workerAge === null ? "Never ran" : workerAge < 5 ? "Running" : `Idle ${Math.round(workerAge)}m`} cls={workerAge !== null && workerAge < 5 ? "text-up" : "text-warn"} sub={data.workerLastActivity ? `last job ${fmtTimeAgo(data.workerLastActivity)}` : "start with: npm run worker"} />
+        <Box label="Background jobs" value={workerAge === null ? "Never ran" : workerAge < 5 ? "Running" : `Idle ${Math.round(workerAge)}m`} cls={workerAge !== null && workerAge < 5 ? "text-up" : workerAge !== null && workerAge < 30 ? "text-warn" : "text-down"} sub={data.workerLastActivity ? `last job ${fmtTimeAgo(data.workerLastActivity)}${data.health.schedulerLastTrigger ? ` (${data.health.schedulerLastTrigger})` : ""}` : "no scheduler has run yet"} />
         <Box label="Tracked tokens" value={fmtNum(Number(data.counts.tokens))} sub={`${fmtNum(Number(data.counts.points))} price points`} />
         <Box label="Social posts / articles" value={`${fmtNum(Number(data.counts.posts))} / ${fmtNum(Number(data.counts.articles))}`} />
         <Box label="AI analysis" value={data.ai.enabled ? "Enabled" : "Rule-based"} cls={data.ai.enabled ? "text-up" : "text-muted-foreground"} sub={data.ai.enabled ? data.ai.model ?? "" : data.ai.reason} />
       </div>
       {data.mockDataAllowed && <div className="rounded-md border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn">ALLOW_MOCK_DATA is on: development mock tokens (labelled MOCK) are shown alongside real data. Turn it off in production.</div>}
+
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Panel title="Scheduler health & incidents" icon={Activity} bodyClassName="p-3 space-y-2 text-xs" info="Incidents open when a critical job fails 3 runs in a row or no job ran for 30 minutes, and close on recovery. Each is sent once to the operator channel. /api/health returns 503 while unhealthy, for external uptime monitors.">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <span className={data.health.healthy ? "text-up" : "text-down"}>{data.health.healthy ? "Healthy" : "Unhealthy"}</span>
+            <span className="text-muted-foreground">market data refreshed {fmtTimeAgo(data.health.marketDataLastOkAt)}</span>
+            <span className="text-muted-foreground">notifications: {data.health.notificationChannels.webhook || data.health.notificationChannels.telegram ? [data.health.notificationChannels.webhook && "webhook", data.health.notificationChannels.telegram && "Telegram"].filter(Boolean).join(", ") : "none configured (set OPS_WEBHOOK_URL or OPS_TELEGRAM_CHAT_ID)"}</span>
+          </div>
+          {data.health.openIncidents.map((i, k) => <p key={k} className="rounded border border-down/30 bg-down/5 px-2 py-1 text-down">{i.message} <span className="text-muted-foreground">· since {fmtTimeAgo(i.since)}</span></p>)}
+          {data.health.recentEvents.length ? (
+            <ul className="max-h-48 divide-y divide-border/60 overflow-y-auto">
+              {data.health.recentEvents.map((e, k) => <li key={k} className="py-1"><span className={e.kind.endsWith("RECOVERED") ? "text-up" : "text-warn"}>{e.kind.replace("_", " ").toLowerCase()}</span> · {e.message} <span className="text-muted-foreground">{fmtTimeAgo(e.ts)}</span></li>)}
+            </ul>
+          ) : <p className="text-muted-foreground">No incidents recorded.</p>}
+          <p className="text-[11px] text-muted-foreground">Scheduling: a Vercel Schedule calls /api/cron every 15 minutes (Hobby plan limit, up to 15 min jitter), open pages call /api/tick about once a minute, and an external cron service can call <code>/api/cron</code> with <code>Authorization: Bearer CRON_SECRET</code> as often as every minute. All triggers share one lease, so passes never overlap.</p>
+        </Panel>
+        <Panel title="Data quality" icon={ShieldCheck} bodyClassName="p-3 space-y-2 text-xs" info="Automated checks on every active token: address format, confirmed trading pair, chain identification, duplicates, freshness, cross-source price agreement, price jumps, liquidity history and suspicious volume. Tokens below 60% are excluded from Trending Early and from paper trading.">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div><div className="num text-base font-semibold">{fmtNum(data.quality.total)}</div><div className="text-muted-foreground">active tokens</div></div>
+            <div><div className="num text-base font-semibold text-up">{fmtNum(data.quality.reliable)}</div><div className="text-muted-foreground">reliable (≥60%)</div></div>
+            <div><div className="num text-base font-semibold text-warn">{fmtNum(data.quality.stale)}</div><div className="text-muted-foreground">stale (&gt;15 min)</div></div>
+            <div><div className="num text-base font-semibold">{fmtNum(data.quality.unconfirmedPair)}</div><div className="text-muted-foreground">no confirmed pair</div></div>
+          </div>
+          {data.quality.issues.length > 0 && (
+            <ul className="space-y-0.5">
+              {data.quality.issues.map((i) => <li key={i.check} className="flex justify-between"><span>{i.check}</span><span className="num text-muted-foreground">{fmtNum(i.tokens)} tokens</span></li>)}
+            </ul>
+          )}
+        </Panel>
+      </div>
+      <IntegrationsPanel items={data.integrations} active={data.integrations.filter((i) => i.state === "collecting" && i.id !== "rss").length} />
 
       <Panel title="Data sources" icon={Server} info="Last successful update per provider. Failing sources show their last error; their data is marked stale rather than replaced with invented values.">
         <div className="overflow-x-auto">
@@ -99,7 +136,7 @@ export function View() {
         </Panel>
       </div>
 
-      <Panel title="Background jobs" info="Intervals are stored in the database and picked up by the worker within seconds. Each job holds a database lock, so running several workers is safe.">
+      <Panel title="Background jobs" info="Intervals are stored in the database. Each scheduler pass runs the jobs whose interval has elapsed, market data first. Each job holds a database lock and transient failures are retried once.">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px] text-xs">
             <thead className="text-[10px] uppercase text-muted-foreground"><tr className="border-b"><th className="px-3 py-2 text-left">Job</th><th className="text-center">Enabled</th><th className="text-right">Interval (s)</th><th className="text-right">Last run</th><th className="text-right">Last success</th><th className="text-left pl-4">Result</th><th className="px-3" /></tr></thead>

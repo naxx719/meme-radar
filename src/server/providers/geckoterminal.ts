@@ -189,3 +189,19 @@ export async function ohlcv(chainId: string, pool: string, tf: Timeframe, aggreg
     .map(([time, open, high, low, close, volume]) => ({ time, open, high, low, close, volume }))
     .sort((a, b) => a.time - b.time);
 }
+
+/** DEX ids on a network (e.g. pump-fun, pumpswap on Solana). Paged; ~100 per page. */
+export async function networkDexes(chainId: string, page = 1): Promise<{ id: string; name: string }[]> {
+  const chain = getChain(chainId);
+  if (!chain) return [];
+  const res = await fetchJson<{ data?: { id: string; attributes?: { name?: string } }[] }>(`${BASE}/networks/${chain.geckoterminalId}/dexes?page=${page}`, { headers: HEADERS, allow404: true });
+  return (res?.data ?? []).map((d) => ({ id: d.id, name: d.attributes?.name ?? d.id }));
+}
+
+/** Top pools of one DEX on a network, sorted by 24h transactions or volume. */
+export async function dexPools(chainId: string, dexId: string, sort: "h24_tx_count_desc" | "h24_volume_usd_desc" = "h24_tx_count_desc", page = 1): Promise<MarketSnapshot[]> {
+  const chain = getChain(chainId);
+  if (!chain) return [];
+  const res = await fetchJson<GtPoolsResponse>(`${BASE}/networks/${chain.geckoterminalId}/dexes/${dexId}/pools?include=base_token,quote_token,dex&sort=${sort}&page=${page}`, { headers: HEADERS, allow404: true });
+  return res ? normalizeGtPools(res, "geckoterminal") : [];
+}

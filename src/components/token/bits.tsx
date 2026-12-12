@@ -187,6 +187,24 @@ export function MockBadge() {
   );
 }
 
+/** Launchpad (e.g. pump.fun, bonding curve progress) and data-quality warnings. */
+export function QualityBadges({ t }: { t: { launchpad?: string | null; bondingCurvePct?: number | null; qualityScore?: number | null; qualityFlags?: string[] } }) {
+  return (
+    <>
+      {t.launchpad && (
+        <Tip content={t.bondingCurvePct != null ? `Launched on ${t.launchpad}; still on the bonding curve (${Math.round(t.bondingCurvePct)}% complete)` : `Launched on ${t.launchpad}`}>
+          <span className="rounded border border-border px-1 text-[9.5px] text-muted-foreground">{t.launchpad}{t.bondingCurvePct != null ? ` ${Math.round(t.bondingCurvePct)}%` : ""}</span>
+        </Tip>
+      )}
+      {t.qualityScore != null && t.qualityScore < 0.6 && (
+        <Tip content={`Data quality ${Math.round(t.qualityScore * 100)}%: ${(t.qualityFlags ?? []).slice(0, 3).join("; ") || "checks failed"}. Figures may be wrong.`}>
+          <span className="rounded border border-down/40 px-1 text-[9.5px] text-down">unreliable data</span>
+        </Tip>
+      )}
+    </>
+  );
+}
+
 export function StaleDot({ at, thresholdMin = 30 }: { at: string | null | undefined; thresholdMin?: number }) {
   const now = useNow();
   if (!at) return <Tip content="No market data received yet"><AlertTriangle className="h-3 w-3 text-muted-foreground" /></Tip>;
@@ -199,7 +217,7 @@ export function StaleDot({ at, thresholdMin = 30 }: { at: string | null | undefi
   );
 }
 
-export function TokenIdentity({ t, size = 28, showAddress = true, className }: { t: { chainId: string; address: string; symbol: string; name: string; logoUrl: string | null; isMock?: boolean; lastMarketUpdateAt?: string | null }; size?: number; showAddress?: boolean; className?: string }) {
+export function TokenIdentity({ t, size = 28, showAddress = true, className }: { t: { chainId: string; address: string; symbol: string; name: string; logoUrl: string | null; isMock?: boolean; lastMarketUpdateAt?: string | null; launchpad?: string | null; bondingCurvePct?: number | null; qualityScore?: number | null; qualityFlags?: string[] }; size?: number; showAddress?: boolean; className?: string }) {
   return (
     <div className={cn("flex min-w-0 items-center gap-2", className)}>
       <TokenLogo src={t.logoUrl} symbol={t.symbol} size={size} />
@@ -208,6 +226,7 @@ export function TokenIdentity({ t, size = 28, showAddress = true, className }: {
           <span className="truncate font-semibold">{t.symbol}</span>
           <ChainBadge chainId={t.chainId} />
           {t.isMock && <MockBadge />}
+          <QualityBadges t={t} />
           <StaleDot at={t.lastMarketUpdateAt} />
         </div>
         <div className="flex min-w-0 items-center gap-1.5">

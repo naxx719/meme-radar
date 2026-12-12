@@ -11,11 +11,12 @@ import { Panel, Segmented, useQueryState } from "@/components/common";
 import { Change, TokenLogo, tokenHref, ChainBadge } from "@/components/token/bits";
 import { EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 
-interface TokenRef { id: string; symbol: string; name: string; chainId: string; address: string; logoUrl: string | null }
+export interface TokenRef { id: string; symbol: string; name: string; chainId: string; address: string; logoUrl: string | null }
 interface Check { label: string; rule: string; value: string; passed: boolean }
-interface Stats { equity: number; returnPct: number; realizedPnl: number; unrealizedPnl: number; closedTrades: number; wins: number; winRate: number | null; avgWinPct: number | null; avgLossPct: number | null; maxDrawdownPct: number | null }
-interface Strategy { id: string; name: string; description: string; params: Record<string, Record<string, unknown>>; startingBalance: number; cash: number; feesPaid: number; lastRunAt: string | null; openPositions: number; stats: Stats; curve: { t: string; equity: number }[] }
-interface Resp {
+export interface Stats { profitFactor?: number | null; equity: number; returnPct: number; realizedPnl: number; unrealizedPnl: number; closedTrades: number; wins: number; winRate: number | null; avgWinPct: number | null; avgLossPct: number | null; maxDrawdownPct: number | null }
+export interface Strategy { haltReason?: string | null; retired?: boolean; id: string; name: string; description: string; params: Record<string, Record<string, unknown>>; startingBalance: number; cash: number; feesPaid: number; lastRunAt: string | null; openPositions: number; stats: Stats; curve: { t: string; equity: number }[] }
+export interface Resp {
+  agentRuns?: { id: string; startedAt: string; finishedAt: string | null; status: string; scanned: number; eligible: number; entries: number; exits: number; skipped: number; summary: Record<string, { entries: number; exits: number; held: number; staleHeld: number; evaluated: number; passedGate: number; halted: string | null; duplicatesPrevented: number; rejections: Record<string, number>; candidates: { symbol: string; tokenId: string; passed: boolean; failed: string[] }[] }> | null; error: string | null }[];
   ai: { enabled: boolean; model: string | null; reason?: string };
   lastRunAt: string | null;
   strategies: Strategy[];
@@ -24,7 +25,7 @@ interface Resp {
   decisions: { id: string; strategyName: string; token: TokenRef | null; ts: string; action: string; summary: string; checks: Check[]; aiCommentary: string | null; aiModel: string | null }[];
 }
 
-const COLORS = ["hsl(var(--primary))", "hsl(var(--warn))", "hsl(var(--up))", "hsl(280 70% 65%)"];
+const COLORS = ["hsl(var(--primary))", "hsl(var(--warn))", "hsl(var(--up))", "hsl(280 70% 65%)", "hsl(190 80% 55%)", "hsl(330 70% 62%)"];
 const usd2 = (v: number) => `${v < 0 ? "−" : ""}$${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export function View() {
@@ -39,11 +40,11 @@ export function View() {
         title="Paper Trading Agent"
         description="A simulated trading agent that monitors MemeRadar's market data and tests hypothetical strategies with virtual money. A transparent rule engine makes every decision and records why; Claude, when configured, explains decisions but never makes them."
         actions={
-          <Segmented
+          <div className="max-w-full overflow-x-auto"><Segmented
             value={strategy}
             onChange={setStrategy}
-            options={[{ value: "", label: "All" }, ...(data?.strategies ?? []).map((s) => ({ value: s.id, label: s.name }))]}
-          />
+            options={[{ value: "", label: "All" }, ...(data?.strategies ?? []).filter((s) => !s.retired).map((s) => ({ value: s.id, label: s.name }))]}
+          /></div>
         }
       />
       <div className="flex items-start gap-2 rounded-md border border-warn/30 bg-warn/5 px-3 py-2 text-[11.5px] text-warn">
@@ -105,7 +106,7 @@ export function View() {
                   {data.decisions.map((d) => <DecisionItem key={d.id} d={d} />)}
                 </ul>
               ) : (
-                <EmptyState title="No decisions yet" description="The agent runs every 5 minutes when background jobs are active and fresh market data is available." />
+                <EmptyState title="No decisions yet" description="The agent runs on every scheduler pass when fresh market data is available." />
               )}
             </Panel>
             <Panel title="Trade history" icon={History} info="Every simulated fill. Fill price includes estimated slippage; fees are charged per side.">
@@ -136,7 +137,7 @@ export function View() {
   );
 }
 
-function Kpi({ label, value, sub }: { label: string; value: React.ReactNode; sub?: React.ReactNode }) {
+export function Kpi({ label, value, sub }: { label: string; value: React.ReactNode; sub?: React.ReactNode }) {
   return (
     <div className="panel px-3 py-2.5">
       <div className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</div>
@@ -154,7 +155,9 @@ function StrategyCard({ s, color, active, onSelect }: { s: Strategy; color: stri
       <button onClick={onSelect} className="flex w-full items-center gap-2 text-left">
         <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
         <span className="font-medium">{s.name}</span>
+        {s.retired && <span className="rounded border px-1 text-[10px] text-muted-foreground">retired · exits only</span>}
       </button>
+      {s.haltReason && <p className="mt-1 rounded border border-warn/30 bg-warn/5 px-1.5 py-1 text-[10.5px] text-warn">Halted: {s.haltReason}</p>}
       <p className="mt-1 text-[11px] text-muted-foreground">{s.description}</p>
       <div className="mt-2 flex items-baseline gap-2">
         <span className="num text-xl font-semibold">{usd2(st.equity)}</span>
@@ -225,7 +228,7 @@ function EquityChart({ strategies }: { strategies: Strategy[] }) {
       rightPriceScale: { borderColor: css("--border") },
       timeScale: { borderColor: css("--border"), timeVisible: true },
     });
-    const resolved = [css("--primary"), css("--warn"), css("--up"), "hsl(280 70% 65%)"];
+    const resolved = [css("--primary"), css("--warn"), css("--up"), "hsl(280 70% 65%)", "hsl(190 80% 55%)", "hsl(330 70% 62%)"];
     strategies.forEach((s, i) => {
       if (s.curve.length < 2) return;
       const ser = chart.addSeries(LineSeries, { color: resolved[i % resolved.length], lineWidth: 2, priceFormat: { type: "custom", formatter: (p: number) => `$${p.toFixed(0)}` } });
@@ -241,7 +244,7 @@ function EquityChart({ strategies }: { strategies: Strategy[] }) {
   );
 }
 
-function DecisionItem({ d }: { d: Resp["decisions"][number] }) {
+export function DecisionItem({ d }: { d: Resp["decisions"][number] }) {
   const [open, setOpen] = useState(false);
   const tone = d.action === "BUY" ? "text-up border-up/30" : d.action === "SELL" ? "text-down border-down/30" : "text-muted-foreground border-border";
   return (
@@ -282,7 +285,7 @@ function DecisionItem({ d }: { d: Resp["decisions"][number] }) {
   );
 }
 
-function TokenCell({ t }: { t: TokenRef }) {
+export function TokenCell({ t }: { t: TokenRef }) {
   return (
     <Link href={tokenHref(t)} className="inline-flex items-center gap-1.5 hover:text-primary">
       <TokenLogo src={t.logoUrl} symbol={t.symbol} size={18} />
@@ -292,7 +295,7 @@ function TokenCell({ t }: { t: TokenRef }) {
   );
 }
 
-function Table({ head, left = 2, children }: { head: string[]; left?: number; children: React.ReactNode }) {
+export function Table({ head, left = 2, children }: { head: string[]; left?: number; children: React.ReactNode }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] text-[12px]">

@@ -89,6 +89,7 @@ export async function upsertTokenFromSnapshot(s: MarketSnapshot, opts: UpsertOpt
         ...market,
         marketSource: hasMarket ? s.source : null,
         lastMarketUpdateAt: hasMarket ? now : null,
+        pairConfirmedAt: s.source === "dexscreener" && s.pairAddress ? now : null,
         priceAtDiscovery: market.priceUsd,
         marketCapAtDiscovery: market.marketCap ?? market.fdv,
         initialLiquidity: market.liquidityUsd,
@@ -97,6 +98,9 @@ export async function upsertTokenFromSnapshot(s: MarketSnapshot, opts: UpsertOpt
     created = true;
   } else {
     const data: Prisma.TokenUpdateInput = { ...cleared, ...market };
+    // DexScreener only returns pairs that trade on the requested chain: that confirms both
+    // the contract address and the chain.
+    if (s.source === "dexscreener" && s.pairAddress) data.pairConfirmedAt = now;
     if (hasMarket && !opts.fillOnly) {
       data.marketSource = s.source;
       data.lastMarketUpdateAt = now;

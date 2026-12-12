@@ -1,17 +1,16 @@
 import type { NextRequest } from "next/server";
 import { ApiError, json, requireAdmin, route } from "@/server/api";
 import { env } from "@/lib/env";
-import { withDeadline } from "@/server/http";
-import { dueJobs, ensureJobConfigs, pruneJobRuns, recoverStaleRuns, runJob } from "@/server/jobs/runner";
-import { ensureChains } from "@/server/services/bootstrap";
+import { runSchedulerPass } from "@/server/jobs/scheduler";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 /**
- * For serverless hosting without a long-running worker: call every minute from a scheduler
- * (e.g. Vercel Cron) with ?secret=CRON_SECRET or Authorization: Bearer CRON_SECRET.
- * Runs due jobs sequentially for up to ~50 s; a job already started may take longer.
+ * Scheduled pass for Vercel Schedules or an external cron service. Authenticate with
+ * Authorization: Bearer CRON_SECRET (Vercel sends this automatically when CRON_SECRET is set)
+ * or ?secret=CRON_SECRET. Runs due jobs for up to CRON_BUDGET_SECONDS; it shares a lease with
+ * the visitor tick, so passes never overlap.
  */
 export const GET = route(async (req: NextRequest) => {
   const secret = env().CRON_SECRET;
@@ -19,19 +18,6 @@ export const GET = route(async (req: NextRequest) => {
   if (secret) {
     if (given !== secret) throw new ApiError(401, "Invalid cron secret");
   } else requireAdmin(req);
-  await ensureChains();
-  await ensureJobConfigs();
-  await recoverStaleRuns(10);
-  if (new Date().getUTCMinutes() === 0) await pruneJobRuns();
-  const started = Date.now();
-  const results: Record<string, unknown> = {};
-  const due = await dueJobs();
-  await withDeadline(240_000, async () => {
-    for (const name of due) {
-      // Short budget: the scheduler calls every minute, so leftover due jobs run on the next call.
-      if (Date.now() - started > 50_000) break;
-      results[name] = (await runJob(name)).status;
-    }
-  });
-  return json({ ran: results });
+  const budget = env().CRON_BUDGET_SECONDS * 1000;
+  return json(await runSchedulerPass({ trigger: "cron", budgetMs: budget, deadlineMs: Math.min(budget + 40_000, 280_000) }));
 });

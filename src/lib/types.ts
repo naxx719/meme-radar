@@ -52,6 +52,16 @@ export interface Token {
   sinceDiscoveryPct: number | null;
   isMock: boolean;
   status: string;
+  launchpad?: string | null;
+  organicScore?: number | null;
+  bondingCurvePct?: number | null;
+  traders1h?: number | null;
+  pairConfirmedAt?: string | null;
+  qualityScore?: number | null;
+  qualityFlags?: string[];
+  marketScore?: number | null;
+  socialScore?: number | null;
+  trendConfidence?: number | null;
   sparkline?: number[];
   [extra: string]: unknown;
 }
@@ -71,6 +81,7 @@ export interface SourceStatus {
 
 export interface TrendComponent {
   key: string;
+  group?: "market" | "social";
   label: string;
   points: number;
   maxPoints: number;

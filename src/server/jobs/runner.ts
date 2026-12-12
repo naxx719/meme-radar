@@ -6,6 +6,7 @@ import { jobIntervalOverride } from "@/lib/env";
 import { JOBS, getJob } from "./registry";
 import type { Prisma } from "@/generated/prisma/client";
 import pg from "pg";
+import { DeadlineError, timeLeftMs } from "../http";
 
 /** Stable 32-bit key for pg advisory locks so only one process runs a job at a time. */
 function lockKey(name: string): number {
@@ -27,7 +28,17 @@ export async function ensureJobConfigs() {
  * connection (not the Prisma pool) so lock and unlock happen in the same session, and the
  * lock is released automatically if the process dies.
  */
-export async function runJob(name: string, trigger: "schedule" | "manual" = "schedule") {
+export type JobTrigger = "tick" | "cron" | "manual" | "worker" | "schedule";
+
+/** Errors worth one immediate retry: transient network/provider failures, not budget exhaustion or bugs. */
+function retryable(err: unknown): boolean {
+  if (err instanceof DeadlineError) return false;
+  const m = (err as Error)?.message ?? "";
+  if (/time budget|rate limit|429|401|403|not configured|Unknown job/i.test(m)) return false;
+  return /fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|socket|timeout|aborted|5\d\d|Connection|terminat/i.test(m);
+}
+
+export async function runJob(name: string, trigger: JobTrigger = "schedule") {
   const job = getJob(name);
   if (!job) throw new Error(`Unknown job ${name}`);
   const key = lockKey(name);
@@ -38,16 +49,27 @@ export async function runJob(name: string, trigger: "schedule" | "manual" = "sch
     await lockConn.end();
     return { status: "skipped" as const, reason: "already running" };
   }
-  const run = await prisma.jobRun.create({ data: { job: name, status: "running", stats: { trigger } } });
+  const run = await prisma.jobRun.create({ data: { job: name, status: "running", trigger, stats: { trigger } } });
   const started = Date.now();
+  let attempts = 1;
   try {
-    const stats = await job.run();
-    await prisma.jobRun.update({ where: { id: run.id }, data: { status: "ok", finishedAt: new Date(), stats: { trigger, durationMs: Date.now() - started, ...(stats as object) } as Prisma.InputJsonValue } });
+    let stats: unknown;
+    try {
+      stats = await job.run();
+    } catch (err) {
+      // One retry for transient failures, only if enough of the time budget is left.
+      if (!retryable(err) || timeLeftMs() < 20_000) throw err;
+      log.warn(`[job] ${name} attempt 1 failed (${(err as Error).message}); retrying once`);
+      await new Promise((r) => setTimeout(r, 1500));
+      attempts = 2;
+      stats = await job.run();
+    }
+    await prisma.jobRun.update({ where: { id: run.id }, data: { status: "ok", attempts, finishedAt: new Date(), stats: { trigger, attempts, durationMs: Date.now() - started, ...(stats as object) } as Prisma.InputJsonValue } });
     log.info(`[job] ${name} ok in ${Date.now() - started}ms`, JSON.stringify(stats));
     return { status: "ok" as const, stats };
   } catch (err) {
     const msg = (err as Error).stack ?? String(err);
-    await prisma.jobRun.update({ where: { id: run.id }, data: { status: "error", finishedAt: new Date(), error: msg.slice(0, 2000) } });
+    await prisma.jobRun.update({ where: { id: run.id }, data: { status: "error", attempts, finishedAt: new Date(), error: msg.slice(0, 2000) } });
     log.error(`[job] ${name} failed:`, (err as Error).message);
     return { status: "error" as const, error: (err as Error).message };
   } finally {

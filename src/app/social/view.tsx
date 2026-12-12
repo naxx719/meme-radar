@@ -14,8 +14,10 @@ import { TokenTable } from "@/components/token/TokenTable";
 import { PostItem, type Post } from "@/components/feed/PostItem";
 import { EmptyState, ErrorState, SourcePill, TableSkeleton } from "@/components/states";
 import { SocialRadar, SourceClassBadge } from "./radar";
+import { IntegrationsPanel, type Integration } from "../trending-early/view";
 
 interface Resp {
+  integrations?: Integration[];
   sources: SourceStatus[];
   top: Token[];
   fastest: Token[];
@@ -32,7 +34,6 @@ export function View() {
   const [chain, setChain] = useQueryState("chain");
   const [source, setSource] = useQueryState("source");
   const { data, error, isLoading, mutate } = useApi<Resp>(`/api/social${qs({ chain, source })}`);
-  const configured = data?.sources.filter((s) => s.configured) ?? [];
 
   const bars = useMemo(() => {
     if (!data) return null;
@@ -66,9 +67,9 @@ export function View() {
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] text-muted-foreground">Platforms:</span>
           {data.sources.map((s) => <SourcePill key={s.id} s={s} />)}
-          {!configured.length && <span className="text-[11px] text-warn">No social platform is configured. Add API keys in .env (see README) to collect mentions.</span>}
         </div>
       )}
+      {data?.integrations && data.integrations.length > 0 && <IntegrationsPanel items={data.integrations} active={data.integrations.filter((i) => i.state === "collecting" && !["rss", "cryptopanic"].includes(i.id)).length} />}
       {error && !data ? (
         <div className="panel"><ErrorState error={error} retry={() => mutate()} /></div>
       ) : (

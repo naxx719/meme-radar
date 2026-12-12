@@ -7,6 +7,7 @@ import type { Prisma } from "@/generated/prisma/client";
 export const SOURCE_LABELS: Record<string, string> = {
   dexscreener: "DexScreener",
   geckoterminal: "GeckoTerminal",
+  jupiter: "Jupiter (Solana)",
   coingecko: "CoinGecko",
   birdeye: "Birdeye",
   goplus: "GoPlus Security",

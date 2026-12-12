@@ -25,6 +25,9 @@ export function redact(url: string): string {
 const HOST_LIMITS: Record<string, number> = {
   "api.dexscreener.com": 250, // 300/min for pair endpoints, 60/min for profile endpoints (we call those rarely)
   "api.geckoterminal.com": 25, // ~30/min public
+  "lite-api.jup.ag": 50, // free tier ~60/min
+  "api.jup.ag": 50,
+  "www.youtube.com": 20,
   "api.coingecko.com": 25,
   "pro-api.coingecko.com": 250,
   "public-api.birdeye.so": 50,
@@ -52,6 +55,12 @@ export function withDeadline<T>(ms: number, fn: () => Promise<T>): Promise<T> {
   const outer = deadline.getStore();
   const at = Math.min(Date.now() + ms, outer ?? Infinity);
   return deadline.run(at, fn);
+}
+
+/** Milliseconds left in the current time budget (Infinity outside one). */
+export function timeLeftMs(): number {
+  const at = deadline.getStore();
+  return at === undefined ? Infinity : at - Date.now();
 }
 
 export class DeadlineError extends Error {

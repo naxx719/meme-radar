@@ -124,9 +124,19 @@ export async function ingestSocialItems(items: SocialItem[]) {
   return stats;
 }
 
+/** Reddit: official OAuth API when an app is configured, otherwise Reddit's public RSS feeds. */
 export async function collectReddit() {
-  const items = await withSource("reddit", () => social.fetchReddit());
-  return items ? ingestSocialItems(items) : { skipped: true };
+  const e = env();
+  if (e.REDDIT_CLIENT_ID && e.REDDIT_CLIENT_SECRET) {
+    const items = await withSource("reddit", () => social.fetchReddit());
+    return items ? { mode: "oauth", ...(await ingestSocialItems(items)) } : { mode: "oauth", failed: true };
+  }
+  if (!e.redditRss) {
+    await markNotConfigured("reddit", "Reddit is off (set REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET, or REDDIT_RSS_ENABLED=true)");
+    return { skipped: true };
+  }
+  const items = await withSource("reddit", () => social.fetchRedditRss());
+  return items ? { mode: "rss", ...(await ingestSocialItems(items)) } : { mode: "rss", failed: true };
 }
 
 /** X recent search: rotates queries across a general memecoin query, watched accounts and hot tickers. */
@@ -166,8 +176,12 @@ function chunkSymbols(symbols: string[]): string[][] {
 
 export async function collectYouTube() {
   const e = env();
+  if (!e.YOUTUBE_API_KEY && e.youtubeChannelIds.length) {
+    const items = await withSource("youtube", () => social.fetchYouTubeChannels(e.youtubeChannelIds));
+    return items ? { mode: "channel-rss", ...(await ingestSocialItems(items)) } : { mode: "channel-rss", failed: true };
+  }
   if (!e.YOUTUBE_API_KEY) {
-    await markNotConfigured("youtube", "YouTube is not configured (set YOUTUBE_API_KEY)");
+    await markNotConfigured("youtube", "YouTube is not configured (set YOUTUBE_API_KEY, or YOUTUBE_CHANNEL_IDS for channel feeds)");
     return { skipped: true };
   }
   const meta = (await getSourceMeta<{ rotation?: number }>("youtube")) ?? {};

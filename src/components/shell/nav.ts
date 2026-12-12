@@ -1,4 +1,4 @@
-import { LayoutDashboard, Rocket, Flame, MessagesSquare, Newspaper, ShieldAlert, Star, Compass, Settings, FlaskConical } from "lucide-react";
+import { LayoutDashboard, Rocket, Flame, MessagesSquare, Newspaper, ShieldAlert, Star, Compass, Settings, FlaskConical, Terminal } from "lucide-react";
 
 export const NAV = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -7,6 +7,7 @@ export const NAV = [
   { href: "/social", label: "Social Radar", icon: MessagesSquare },
   { href: "/news", label: "News", icon: Newspaper },
   { href: "/risk", label: "Risk Scanner", icon: ShieldAlert },
+  { href: "/terminal", label: "AI Trading Terminal", icon: Terminal },
   { href: "/paper", label: "Paper Trading", icon: FlaskConical },
   { href: "/watchlist", label: "Watchlist & Alerts", icon: Star },
   { href: "/explorer", label: "Token Explorer", icon: Compass },

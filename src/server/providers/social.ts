@@ -1,5 +1,7 @@
 import "server-only";
-import { fetchJson } from "../http";
+import { fetchJson, fetchText } from "../http";
+import { XMLParser } from "fast-xml-parser";
+import { stripHtml } from "./news";
 import { env } from "@/lib/env";
 import { cached } from "../cache";
 import { ProviderNotConfigured } from "./types";
@@ -261,4 +263,94 @@ export async function fetchDiscordChannel(channelId: string, after?: string): Pr
       text: m.content,
       publishedAt: new Date(m.timestamp),
     }));
+}
+
+// ── Keyless public feeds (Atom) ──────────────────────────────────────────
+// Reddit publishes an RSS/Atom feed for every public subreddit, and YouTube one for every
+// channel. These are official, public feed endpoints meant for feed readers; we poll a few
+// of them at feed-reader frequency and never log in or bypass anything.
+
+const atom = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", textNodeName: "#text" });
+const txt = (v: unknown): string => (v === null || v === undefined ? "" : typeof v === "object" ? txt((v as Record<string, unknown>)["#text"]) : String(v));
+const entries = (xml: string): Record<string, unknown>[] => {
+  const e = atom.parse(xml)?.feed?.entry;
+  return e ? (Array.isArray(e) ? e : [e]) : [];
+};
+
+export function parseRedditAtom(xml: string, sub: string): SocialItem[] {
+  const out: SocialItem[] = [];
+  for (const e of entries(xml)) {
+    const id = txt(e.id); // "t3_abc123"
+    const link = (e.link as Record<string, string> | undefined)?.["@_href"];
+    const author = txt((e.author as Record<string, unknown> | undefined)?.name).replace(/^\/u\//, "");
+    const title = stripHtml(txt(e.title));
+    if (!id || !title) continue;
+    const date = txt(e.published) || txt(e.updated);
+    const body = stripHtml(txt(e.content))
+      .replace(/submitted by\s+\/u\/\S+.*$/i, "")
+      .trim();
+    out.push({
+      source: "REDDIT",
+      externalId: id,
+      url: link,
+      channel: `r/${sub}`,
+      author: author || undefined,
+      title,
+      text: [title, body].filter(Boolean).join("\n\n").slice(0, 5000),
+      publishedAt: date ? new Date(date) : new Date(),
+    });
+  }
+  return out;
+}
+
+export async function fetchRedditRss(): Promise<SocialItem[]> {
+  const e = env();
+  const items: SocialItem[] = [];
+  let ok = 0;
+  let lastErr: unknown;
+  for (const sub of e.redditSubreddits) {
+    try {
+      const xml = await fetchText(`https://www.reddit.com/r/${encodeURIComponent(sub)}/new/.rss?limit=50`, { headers: { "user-agent": e.REDDIT_USER_AGENT, accept: "application/atom+xml" }, retries: 1 });
+      items.push(...parseRedditAtom(xml, sub));
+      ok++;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  if (!ok && lastErr) throw lastErr;
+  return items;
+}
+
+export function parseYouTubeAtom(xml: string): SocialItem[] {
+  const out: SocialItem[] = [];
+  for (const e of entries(xml)) {
+    const vid = txt(e["yt:videoId"]);
+    if (!vid) continue;
+    const group = (e["media:group"] ?? {}) as Record<string, unknown>;
+    const author = e.author as Record<string, unknown> | undefined;
+    const title = txt(e.title);
+    const stats = (group["media:community"] as Record<string, unknown> | undefined)?.["media:statistics"] as Record<string, string> | undefined;
+    out.push({
+      source: "YOUTUBE",
+      externalId: vid,
+      url: `https://www.youtube.com/watch?v=${vid}`,
+      channel: txt(author?.name),
+      author: txt(author?.name),
+      authorId: txt(e["yt:channelId"]) || undefined,
+      title,
+      text: [title, txt(group["media:description"])].filter(Boolean).join("\n").slice(0, 5000),
+      publishedAt: new Date(txt(e.published) || Date.now()),
+      views: stats?.["@_views"] ? Number(stats["@_views"]) : undefined,
+    });
+  }
+  return out;
+}
+
+export async function fetchYouTubeChannels(channelIds: string[]): Promise<SocialItem[]> {
+  const items: SocialItem[] = [];
+  for (const id of channelIds.slice(0, 30)) {
+    const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(id)}`, { headers: { accept: "application/atom+xml" }, retries: 1, allow404: true }).catch(() => "");
+    if (xml) items.push(...parseYouTubeAtom(xml));
+  }
+  return items;
 }

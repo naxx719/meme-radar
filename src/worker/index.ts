@@ -20,7 +20,7 @@ async function tick() {
   for (const name of due) {
     if (running.size >= MAX_CONCURRENT) break;
     running.add(name);
-    runJob(name)
+    runJob(name, "worker")
       .catch((e) => log.error(`[worker] ${name}`, e))
       .finally(() => running.delete(name));
   }

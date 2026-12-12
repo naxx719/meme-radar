@@ -8,6 +8,8 @@ import * as trend from "../services/trend";
 import * as social from "../services/social";
 import * as news from "../services/news";
 import * as alerts from "../services/alerts";
+import { refreshJupiterFacts } from "../services/jupiter";
+import { runQualityChecks } from "../services/quality";
 import { runScheduledAnalyses } from "../ai/tokenAnalysis";
 import { refineSentiment, summarizeNews } from "../ai/newsAndSentiment";
 import { runPaperTrading } from "../paper/engine";
@@ -25,11 +27,15 @@ export interface JobDef {
 export const JOBS: JobDef[] = [
   { name: "discovery.dexscreener", label: "Discover: DexScreener", description: "New token profiles and boosts, verified through DexScreener pairs.", defaultInterval: 60, run: discovery.discoverDexscreener },
   { name: "discovery.geckoterminal", label: "Discover: GeckoTerminal", description: "Newest pools on every enabled chain.", defaultInterval: 120, run: discovery.discoverGeckoterminal },
+  { name: "discovery.jupiter", label: "Discover: Jupiter (Solana)", description: "Newly launched Solana tokens incl. pump.fun, plus 1h trending and organic rankings; each confirmed as a DexScreener pair.", defaultInterval: 90, run: discovery.discoverJupiter },
+  { name: "discovery.pumpfun", label: "Discover: Pump.fun pools", description: "Most-traded pump.fun and PumpSwap pools (GeckoTerminal).", defaultInterval: 300, run: discovery.discoverPumpfun },
   { name: "discovery.birdeye", label: "Discover: Birdeye", description: "New Solana listings (needs BIRDEYE_API_KEY).", defaultInterval: 300, run: discovery.discoverBirdeye },
   { name: "discovery.social", label: "Discover: social cashtags", description: "Looks up untracked $TICKERS discussed by several distinct authors.", defaultInterval: 300, run: discovery.discoverFromSocial },
   { name: "market.update", label: "Market data refresh", description: "Price, liquidity, volume and changes for tracked tokens (DexScreener).", defaultInterval: 60, run: market.updateMarketData },
   { name: "market.shortterm", label: "15-minute change", description: "Provider-reported 15-minute change for the most active pools (GeckoTerminal).", defaultInterval: 180, run: () => market.updateShortTermFromGeckoterminal(2) },
   { name: "market.coingecko", label: "CoinGecko meme category", description: "Established memecoins and verified 7-day change.", defaultInterval: 900, run: market.updateFromCoingecko },
+  { name: "market.jupiter", label: "Jupiter token facts", description: "Organic score, traders, holders, audit and an independent price for Solana tokens.", defaultInterval: 300, run: () => refreshJupiterFacts(300) },
+  { name: "quality.check", label: "Data quality checks", description: "Address, pair, chain, freshness, price consistency, duplicates and suspicious volume.", defaultInterval: 300, run: () => runQualityChecks(600) },
   { name: "market.holders", label: "Holder data", description: "Holder counts and distribution (GeckoTerminal, Birdeye).", defaultInterval: 300, run: () => market.updateHolders(12) },
   { name: "security.scan", label: "Security scan", description: "GoPlus, RugCheck and Honeypot.is contract checks.", defaultInterval: 300, run: () => security.runSecurityScan(30) },
   { name: "risk.assess", label: "Risk assessment", description: "Recomputes risk labels when inputs change.", defaultInterval: 120, run: () => risk.runRiskAssessments(300) },

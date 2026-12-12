@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "./db";
+import { integrationStatus } from "./services/integrations";
 import { env } from "@/lib/env";
 import { Prisma, type Token } from "@/generated/prisma/client";
 import { approachingMilestone } from "./analysis/milestones";
@@ -73,6 +74,16 @@ export function toTokenDTO<E extends Record<string, unknown> = Record<string, ne
     sinceDiscoveryPct: t.priceUsd != null && t.priceAtDiscovery ? ((t.priceUsd - t.priceAtDiscovery) / t.priceAtDiscovery) * 100 : null,
     isMock: t.isMock,
     status: t.status,
+    launchpad: t.launchpad,
+    organicScore: t.organicScore,
+    bondingCurvePct: t.bondingCurvePct,
+    traders1h: t.traders1h,
+    pairConfirmedAt: t.pairConfirmedAt,
+    qualityScore: t.qualityScore,
+    qualityFlags: t.qualityFlags,
+    marketScore: t.marketScore,
+    socialScore: t.socialScore,
+    trendConfidence: t.trendConfidence,
     ...extra,
   };
 }
@@ -335,32 +346,42 @@ export async function getDiscoveryOverview(chain?: string | null) {
 }
 
 export async function getTrendingEarly(chain?: string | null, limit = 50) {
-  const tokens = await prisma.token.findMany({
-    where: { ...baseWhere(chain), trendScore: { gt: 0 }, trendUpdatedAt: { gte: new Date(Date.now() - 2 * 3600000) } },
-    orderBy: { trendScore: "desc" },
-    take: limit,
-  });
+  const fresh = new Date(Date.now() - 2 * 3600000);
+  const where: Prisma.TokenWhereInput = {
+    ...baseWhere(chain),
+    trendScore: { gt: 0 },
+    trendUpdatedAt: { gte: fresh },
+    // Tokens whose data failed quality checks are not ranked (null = not checked yet).
+    OR: [{ qualityScore: { gte: 0.6 } }, { qualityScore: null }],
+  };
+  const [tokens, excluded] = await Promise.all([
+    prisma.token.findMany({ where, orderBy: { trendScore: "desc" }, take: limit }),
+    prisma.token.count({ where: { ...baseWhere(chain), trendScore: { gt: 0 }, trendUpdatedAt: { gte: fresh }, qualityScore: { lt: 0.6 } } }),
+  ]);
   const ids = tokens.map((t) => t.id);
-  const [latest, history, social] = await Promise.all([
-    prisma.$queryRaw<{ tokenId: string; components: unknown; flags: string[]; coverage: number; mentions1h: number; mentions24h: number; uniqueAuthors1h: number; uniqueSources24h: number; ts: Date }[]>`
-      SELECT DISTINCT ON ("tokenId") "tokenId", components, flags, coverage, "mentions1h", "mentions24h", "uniqueAuthors1h", "uniqueSources24h", ts
+  const [latest, history, integrations] = await Promise.all([
+    prisma.$queryRaw<{ tokenId: string; components: unknown; flags: string[]; coverage: number; marketScore: number | null; socialScore: number | null; confidence: number | null; mentions1h: number; mentions24h: number; uniqueAuthors1h: number; uniqueSources24h: number; ts: Date }[]>`
+      SELECT DISTINCT ON ("tokenId") "tokenId", components, flags, coverage, "marketScore", "socialScore", confidence, "mentions1h", "mentions24h", "uniqueAuthors1h", "uniqueSources24h", ts
       FROM "TrendScore" WHERE "tokenId" = ANY(${ids}) ORDER BY "tokenId", ts DESC`,
     prisma.$queryRaw<{ tokenId: string; scores: number[] }[]>`
       SELECT "tokenId", array_agg(score ORDER BY ts) AS scores FROM "TrendScore"
       WHERE "tokenId" = ANY(${ids}) AND ts >= now() - interval '24 hours' GROUP BY "tokenId"`,
-    prisma.dataSourceStatus.count({ where: { id: { in: ["x", "reddit", "youtube", "telegram", "discord"] }, configured: true, lastSuccessAt: { not: null } } }),
+    integrationStatus(),
   ]);
   const lm = new Map(latest.map((l) => [l.tokenId, l]));
   const hm = new Map(history.map((h) => [h.tokenId, h.scores]));
   const sp = await sparklines(ids);
+  const socialIds = new Set(["x", "reddit", "youtube", "telegram", "discord"]);
   return {
-    socialSourcesActive: social,
+    socialSourcesActive: integrations.filter((i) => socialIds.has(i.id) && i.state === "collecting").length,
+    integrations,
+    excludedUnreliable: excluded,
     items: tokens.map((t) => {
       const l = lm.get(t.id);
       return toTokenDTO(t, {
         sparkline: sp.get(t.id) ?? [],
         trendHistory: hm.get(t.id) ?? [],
-        trend: l ? { components: l.components, flags: l.flags, coverage: l.coverage, mentions1h: l.mentions1h, mentions24h: l.mentions24h, uniqueAuthors1h: l.uniqueAuthors1h, uniqueSources24h: l.uniqueSources24h, at: l.ts } : null,
+        trend: l ? { components: l.components, flags: l.flags, coverage: l.coverage, marketScore: l.marketScore, socialScore: l.socialScore, confidence: l.confidence, mentions1h: l.mentions1h, mentions24h: l.mentions24h, uniqueAuthors1h: l.uniqueAuthors1h, uniqueSources24h: l.uniqueSources24h, at: l.ts } : null,
       });
     }),
   };
@@ -413,8 +434,10 @@ export async function getSocial(opts: { chain?: string | null; source?: string |
       });
     });
   const fastest = [...top].filter((t) => (t.mentions1h as number) >= 3).sort((a, b) => (b.attentionRatio as number) - (a.attentionRatio as number)).slice(0, 10);
+  const integrations = opts.tokenId ? [] : await integrationStatus();
   return {
     sources: sources.map(sourceDTO),
+    integrations,
     top,
     fastest,
     timeline: timeline.map((t) => ({ h: t.h, source: t.source, n: n(t.n) })),

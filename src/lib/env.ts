@@ -46,6 +46,15 @@ const schema = z.object({
   AI_NEWS_PER_RUN: z.coerce.number().int().min(0).max(100).optional().default(20),
   SMTP_URL: z.string().optional().default(""),
   ALERT_EMAIL_FROM: z.string().optional().default(""),
+  // Solana launch data (Jupiter). Optional: the keyless host is used when unset.
+  JUPITER_API_KEY: z.string().optional().default(""),
+  // Keyless social sources: Reddit's public RSS feeds and YouTube channel RSS feeds.
+  REDDIT_RSS_ENABLED: z.string().optional().default("true"),
+  YOUTUBE_CHANNEL_IDS: z.string().optional().default(""),
+  // Operational alerts when background jobs keep failing or the scheduler stops.
+  OPS_WEBHOOK_URL: z.string().optional().default(""), // Discord or Slack incoming webhook
+  OPS_TELEGRAM_CHAT_ID: z.string().optional().default(""), // uses TELEGRAM_BOT_TOKEN
+  CRON_BUDGET_SECONDS: z.coerce.number().int().min(20).max(280).optional().default(200),
 });
 
 export type ServerEnv = z.infer<typeof schema> & {
@@ -54,6 +63,8 @@ export type ServerEnv = z.infer<typeof schema> & {
   xWatchAccounts: string[];
   youtubeQueries: string[];
   discordChannelIds: string[];
+  youtubeChannelIds: string[];
+  redditRss: boolean;
   allowMock: boolean;
 };
 
@@ -76,6 +87,8 @@ export function env(): ServerEnv {
     xWatchAccounts: csv(e.X_WATCH_ACCOUNTS).map((h) => h.replace(/^@/, "")),
     youtubeQueries: csv(e.YOUTUBE_QUERIES),
     discordChannelIds: csv(e.DISCORD_CHANNEL_IDS),
+    youtubeChannelIds: csv(e.YOUTUBE_CHANNEL_IDS),
+    redditRss: e.REDDIT_RSS_ENABLED !== "false",
     allowMock: e.ALLOW_MOCK_DATA === "true",
   };
   return cached;

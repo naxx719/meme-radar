@@ -23,6 +23,7 @@ import { ScoreBar, StackedBars } from "@/components/charts/Bars";
 import { RiskPanel, type RiskData } from "@/components/detail/RiskPanel";
 import { AiAnalysisPanel, type AnalysisData } from "@/components/detail/AiAnalysisPanel";
 import { ChartPanel } from "@/components/detail/ChartPanel";
+import { ResearchBrief } from "@/components/detail/ResearchBrief";
 import { PostItem, type Post } from "@/components/feed/PostItem";
 
 interface Detail {
@@ -193,6 +194,10 @@ function Loaded({ d, base, refresh }: { d: Detail; base: string; refresh: () => 
           <HoldersSentimentPanel dist={d.holderDistribution} holders={t.holders} top10Pct={t.top10HolderPct} sentiment={d.sentiment7d} />
         </Panel>
       </div>
+
+      <Panel title="Research brief" icon={Layers} info="Why this token is getting attention, what changed, and what could be wrong, from collected data. Each item is labelled as a fact (with its provider), an unverified claim (social posts, headlines) or an interpretation, with a timestamp.">
+        <ResearchBrief endpoint={`${base}/research`} />
+      </Panel>
 
       <Panel title="AI research summary" icon={Bot} info="Structured summary built only from the facts on this page. Each statement is tagged FACT, ESTIMATE or INTERPRETATION.">
         <AiAnalysisPanel analysis={d.analysis} ai={d.ai} endpoint={`${base}/analyze`} onDone={refresh} />
