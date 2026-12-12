@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { ApiError, json, requireAdmin, route } from "@/server/api";
 import { env } from "@/lib/env";
+import { withDeadline } from "@/server/http";
 import { dueJobs, ensureJobConfigs, pruneJobRuns, recoverStaleRuns, runJob } from "@/server/jobs/runner";
 import { ensureChains } from "@/server/services/bootstrap";
 
@@ -24,10 +25,13 @@ export const GET = route(async (req: NextRequest) => {
   if (new Date().getUTCMinutes() === 0) await pruneJobRuns();
   const started = Date.now();
   const results: Record<string, unknown> = {};
-  for (const name of await dueJobs()) {
-    // Short budget: the scheduler calls every minute, so leftover due jobs run on the next call.
-    if (Date.now() - started > 50_000) break;
-    results[name] = (await runJob(name)).status;
-  }
+  const due = await dueJobs();
+  await withDeadline(240_000, async () => {
+    for (const name of due) {
+      // Short budget: the scheduler calls every minute, so leftover due jobs run on the next call.
+      if (Date.now() - started > 50_000) break;
+      results[name] = (await runJob(name)).status;
+    }
+  });
   return json({ ran: results });
 });

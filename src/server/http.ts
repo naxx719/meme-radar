@@ -1,4 +1,5 @@
 import "server-only";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { sleep } from "@/lib/utils";
 import { log } from "./log";
 
@@ -39,6 +40,35 @@ const HOST_LIMITS: Record<string, number> = {
   "cryptopanic.com": 10,
 };
 
+/**
+ * Optional wall-clock deadline for everything an async call chain fetches. Serverless routes
+ * (visitor tick, cron) set one so a provider's long Retry-After or an empty rate-limit bucket
+ * makes the request fail fast instead of sleeping past the function's time limit. The job then
+ * records the provider as degraded and the next run tries again.
+ */
+const deadline = new AsyncLocalStorage<number>();
+
+export function withDeadline<T>(ms: number, fn: () => Promise<T>): Promise<T> {
+  const outer = deadline.getStore();
+  const at = Math.min(Date.now() + ms, outer ?? Infinity);
+  return deadline.run(at, fn);
+}
+
+export class DeadlineError extends Error {
+  constructor(host: string) {
+    super(`Time budget exhausted before a request to ${host} could be made; will retry next run`);
+  }
+}
+
+/** Throws if waiting `ms` would pass the current deadline; returns time left (or Infinity). */
+function checkBudget(host: string, ms = 0): number {
+  const at = deadline.getStore();
+  if (at === undefined) return Infinity;
+  const left = at - Date.now();
+  if (left - ms < 1000) throw new DeadlineError(host);
+  return left;
+}
+
 const buckets = new Map<string, { tokens: number; last: number; perMin: number }>();
 
 async function takeToken(host: string) {
@@ -56,7 +86,9 @@ async function takeToken(host: string) {
       b.tokens -= 1;
       return;
     }
-    await sleep(Math.ceil(((1 - b.tokens) / b.perMin) * 60000));
+    const wait = Math.ceil(((1 - b.tokens) / b.perMin) * 60000);
+    checkBudget(host, wait);
+    await sleep(wait);
   }
 }
 
@@ -74,8 +106,9 @@ async function doFetch(url: string, opts: FetchOptions): Promise<Response> {
   let attempt = 0;
   for (;;) {
     await takeToken(host);
+    const left = checkBudget(host);
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const timer = setTimeout(() => ctrl.abort(), Math.min(timeoutMs, left - 500));
     try {
       const res = await fetch(url, {
         ...init,
@@ -86,15 +119,20 @@ async function doFetch(url: string, opts: FetchOptions): Promise<Response> {
       if ((res.status === 429 || res.status >= 500) && attempt < retries) {
         const ra = Number(res.headers.get("retry-after"));
         const wait = Number.isFinite(ra) && ra > 0 ? Math.min(ra * 1000, 60000) : backoff(attempt);
-        log.warn(`[http] ${res.status} from ${host}, retry ${attempt + 1}/${retries} in ${wait}ms`);
         await res.body?.cancel().catch(() => {});
+        if (deadline.getStore() !== undefined && deadline.getStore()! - Date.now() - wait < 1000) {
+          // No time to wait out the limit here: hand the error status back to the caller.
+          return new Response(null, { status: res.status, statusText: res.statusText });
+        }
+        log.warn(`[http] ${res.status} from ${host}, retry ${attempt + 1}/${retries} in ${wait}ms`);
         await sleep(wait);
         attempt++;
         continue;
       }
       return res;
     } catch (err) {
-      if (attempt >= retries) throw err instanceof Error ? new Error(`${redact(url)}: ${err.message}`) : err;
+      if (err instanceof DeadlineError) throw err;
+      if (attempt >= retries || deadline.getStore() !== undefined && deadline.getStore()! - Date.now() < 3000) throw err instanceof Error ? new Error(`${redact(url)}: ${err.message}`) : err;
       const wait = backoff(attempt);
       log.warn(`[http] network error for ${host} (${(err as Error).message}), retry in ${wait}ms`);
       await sleep(wait);
