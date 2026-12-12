@@ -31,7 +31,7 @@ export async function runJob(name: string, trigger: "schedule" | "manual" = "sch
   const job = getJob(name);
   if (!job) throw new Error(`Unknown job ${name}`);
   const key = lockKey(name);
-  const lockConn = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  const lockConn = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL });
   await lockConn.connect();
   const { rows } = await lockConn.query<{ locked: boolean }>("SELECT pg_try_advisory_lock($1) AS locked", [key]);
   if (!rows[0]?.locked) {

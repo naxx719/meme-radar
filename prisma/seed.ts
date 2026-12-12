@@ -4,7 +4,7 @@ import pg from "pg";
 import { CHAINS } from "../src/lib/chains";
 
 const enabled = new Set((process.env.ENABLED_CHAINS ?? "solana,ethereum,base,bsc").split(",").map((s) => s.trim()));
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL });
 await client.connect();
 for (const c of CHAINS) {
   await client.query(
