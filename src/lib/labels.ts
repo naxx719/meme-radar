@@ -20,13 +20,13 @@ export const SOCIAL_SOURCE_LABELS: Record<string, string> = {
   X: "X", REDDIT: "Reddit", YOUTUBE: "YouTube", TELEGRAM: "Telegram", DISCORD: "Discord", NEWS: "News",
 };
 export const ALERT_TYPE_LABELS: Record<string, string> = {
-  NEW_TOKEN: "New token discovered",
+  NEW_TOKEN: "New coin launch",
   VOLUME_SPIKE: "Sudden volume increase",
-  LIQUIDITY_DROP: "Sudden liquidity decrease",
+  LIQUIDITY_DROP: "Liquidity change",
   MCAP_MILESTONE: "Market-cap milestone",
   PRICE_CHANGE: "Price change",
   SOCIAL_SPIKE: "Unusual social activity",
   NEWS: "Significant news",
-  RISK_WARNING: "Risk warning",
+  RISK_WARNING: "Security / risk warning",
   WHALE_MOVEMENT: "Large holder movement",
 };

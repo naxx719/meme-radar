@@ -95,6 +95,49 @@ export interface RiskResult {
   factors: RiskFactor[];
   checks: RiskCheckGroup[];
   summary: string;
+  contract?: ContractFacts;
+}
+
+/** Per-token contract facts for compact display. null = no provider reported it. */
+export interface ContractFacts {
+  contractVerified: boolean | null; // EVM source verified
+  mintRevoked: boolean | null; // Solana
+  freezeRevoked: boolean | null; // Solana
+  honeypot: boolean | null;
+  lpLockedPct: number | null;
+  top10HolderPct: number | null;
+  riskFlags: string[];
+}
+
+/**
+ * Collapse provider signals into card-level facts. Any negative report wins over positive ones
+ * (e.g. one provider seeing a mint authority means "not revoked").
+ */
+export function contractFacts(security: SecuritySignals[], factors: RiskFactor[], holderTop10?: number | null): ContractFacts {
+  const tri = (vals: (boolean | undefined)[], badWhen: boolean): boolean | null => {
+    const known = vals.filter((v): v is boolean => typeof v === "boolean");
+    if (!known.length) return null;
+    return known.some((v) => v === badWhen) ? badWhen : !badWhen;
+  };
+  const os = tri(security.map((x) => x.isOpenSource), false);
+  const mint = tri(security.map((x) => x.mintAuthority), true);
+  const freeze = tri(security.map((x) => x.freezeAuthority), true);
+  const lp = security.map((x) => x.lpLockedPct).filter(has);
+  const top10 = security.map((x) => x.top10Pct).filter(has);
+  const order: Severity[] = ["critical", "high"];
+  const flags = factors
+    .filter((f) => order.includes(f.severity))
+    .sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity))
+    .map((f) => f.title);
+  return {
+    contractVerified: os,
+    mintRevoked: mint === null ? null : !mint,
+    freezeRevoked: freeze === null ? null : !freeze,
+    honeypot: tri(security.map((x) => x.isHoneypot), true),
+    lpLockedPct: lp.length ? Math.max(...lp) : null,
+    top10HolderPct: has(holderTop10) ? holderTop10 : top10.length ? top10[0] : null,
+    riskFlags: [...new Set(flags)].slice(0, 4),
+  };
 }
 
 const SEVERITY_POINTS: Record<Severity, number> = { critical: 45, high: 22, medium: 10, low: 4, info: 0 };

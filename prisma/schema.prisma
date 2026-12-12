@@ -54,9 +54,9 @@ model Token {
   socials     Json? // [{ type, url }]
   coingeckoId String?
 
-  status    TokenStatus @default(ACTIVE)
-  isMock    Boolean     @default(false) // development-only mock rows (clearly labelled in UI)
-  verified  Boolean     @default(false) // address format validated AND seen on a DEX by a provider
+  status   TokenStatus @default(ACTIVE)
+  isMock   Boolean     @default(false) // development-only mock rows (clearly labelled in UI)
+  verified Boolean     @default(false) // address format validated AND seen on a DEX by a provider
 
   // Discovery
   discoveredAt    DateTime  @default(now())
@@ -77,11 +77,17 @@ model Token {
   priceChange6h      Float?
   priceChange24h     Float?
   priceChange7d      Float? // only when actually known (CoinGecko or ≥7d of own history)
+  priceChange5m      Float? // DexScreener m5
+  priceChange15m     Float? // GeckoTerminal m15 for the primary pool
+  volume5m           Float?
+  buys5m             Int?
+  sells5m            Int?
   buys24h            Int?
   sells24h           Int?
   buys1h             Int?
   sells1h            Int?
   holders            Int?
+  top10HolderPct     Float? // latest top-10 holder share of supply, when a provider reports it
   marketSource       String?
   lastMarketUpdateAt DateTime?
 
@@ -91,14 +97,21 @@ model Token {
   initialLiquidity     Float?
 
   // Latest derived scores
-  trendScore      Float?
-  trendUpdatedAt  DateTime?
-  riskLevel       RiskLevel?
-  riskScore       Int?
-  riskUpdatedAt   DateTime?
+  trendScore        Float?
+  trendUpdatedAt    DateTime?
+  riskLevel         RiskLevel?
+  riskScore         Int?
+  riskUpdatedAt     DateTime?
   securityCheckedAt DateTime?
+  // Latest contract facts, denormalised from security providers (null = not reported)
+  contractVerified  Boolean? // EVM: source code verified on the explorer
+  mintRevoked       Boolean? // Solana: mint authority revoked
+  freezeRevoked     Boolean? // Solana: freeze authority revoked
+  honeypot          Boolean? // any provider reported a honeypot
+  lpLockedPct       Float? // share of LP locked or burned
+  riskFlags         String[]   @default([]) // titles of the most severe current risk factors
   holdersCheckedAt  DateTime?
-  lastAnalyzedAt  DateTime?
+  lastAnalyzedAt    DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -117,6 +130,9 @@ model Token {
   watchlistItems  WatchlistItem[]
   alertRules      AlertRule[]
   notifications   Notification[]
+  paperPositions  PaperPosition[]
+  paperTrades     PaperTrade[]
+  paperDecisions  PaperDecision[]
 
   @@unique([chainId, address])
   @@index([discoveredAt])
@@ -189,16 +205,16 @@ model TokenLiquidityPoint {
 }
 
 model TokenHolderSnapshot {
-  id          BigInt   @id @default(autoincrement())
-  tokenId     String
-  token       Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
-  ts          DateTime @default(now())
-  holderCount Int?
-  top10Pct    Float? // % of supply held by top 10 (provider definition, see `source`)
+  id           BigInt   @id @default(autoincrement())
+  tokenId      String
+  token        Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  ts           DateTime @default(now())
+  holderCount  Int?
+  top10Pct     Float? // % of supply held by top 10 (provider definition, see `source`)
   topHolderPct Float?
-  creatorPct  Float?
-  source      String
-  raw         Json?
+  creatorPct   Float?
+  source       String
+  raw          Json?
 
   @@index([tokenId, ts])
 }
@@ -215,7 +231,7 @@ enum SocialSource {
 }
 
 model SocialPost {
-  id              String       @id @default(cuid())
+  id              String          @id @default(cuid())
   source          SocialSource
   externalId      String
   url             String?
@@ -227,19 +243,19 @@ model SocialPost {
   title           String?
   text            String
   publishedAt     DateTime
-  collectedAt     DateTime     @default(now())
+  collectedAt     DateTime        @default(now())
   likes           Int?
   comments        Int?
   shares          Int?
   views           Int?
-  engagementScore Float        @default(0)
+  engagementScore Float           @default(0)
   sentiment       Float? // -1 … 1
   sentimentLabel  String? // positive | neutral | negative
   sentimentMethod String? // lexicon | ai
   contentHash     String // hash of normalised text, for exact-duplicate detection
-  isDuplicate     Boolean      @default(false) // exact/near duplicate of an earlier post
+  isDuplicate     Boolean         @default(false) // exact/near duplicate of an earlier post
   duplicateOfId   String?
-  spamScore       Float        @default(0) // 0 … 1, ≥ 0.6 is excluded from "genuine" counts
+  spamScore       Float           @default(0) // 0 … 1, ≥ 0.6 is excluded from "genuine" counts
   spamReasons     String[]
   cashtags        String[]
   addresses       String[]
@@ -290,26 +306,26 @@ enum NewsCategory {
 }
 
 model NewsArticle {
-  id            String        @id @default(cuid())
-  url           String        @unique
-  source        String // publisher / feed name
-  sourceType    String // rss | cryptopanic | reddit | x | youtube | official
-  title         String
-  summary       String? // original snippet from the feed
-  aiSummary     String?
-  aiSummaryModel String?
-  category      NewsCategory  @default(MARKET_TRENDS)
-  categoryMethod String       @default("rules") // rules | ai
-  imageUrl      String?
-  author        String?
-  publishedAt   DateTime
-  collectedAt   DateTime      @default(now())
-  titleHash     String
-  duplicateOfId String? // set when this story duplicates an earlier one
-  duplicateCount Int          @default(0) // number of later duplicates folded into this one
+  id              String          @id @default(cuid())
+  url             String          @unique
+  source          String // publisher / feed name
+  sourceType      String // rss | cryptopanic | reddit | x | youtube | official
+  title           String
+  summary         String? // original snippet from the feed
+  aiSummary       String?
+  aiSummaryModel  String?
+  category        NewsCategory    @default(MARKET_TRENDS)
+  categoryMethod  String          @default("rules") // rules | ai
+  imageUrl        String?
+  author          String?
+  publishedAt     DateTime
+  collectedAt     DateTime        @default(now())
+  titleHash       String
+  duplicateOfId   String? // set when this story duplicates an earlier one
+  duplicateCount  Int             @default(0) // number of later duplicates folded into this one
   misleadingFlags String[] // reasons the item may be misleading (promotional, unverified, ...)
-  credibility   Float         @default(0.5)
-  tokens        NewsTokenLink[]
+  credibility     Float           @default(0.5)
+  tokens          NewsTokenLink[]
 
   @@index([publishedAt])
   @@index([category, publishedAt])
@@ -358,17 +374,17 @@ model RiskAssessment {
 }
 
 model TrendScore {
-  id         BigInt   @id @default(autoincrement())
-  tokenId    String
-  token      Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
-  ts         DateTime @default(now())
-  score      Float
-  coverage   Float
-  components Json // TrendComponent[] (transparent breakdown)
-  flags      String[]
-  mentions1h Int
-  mentions24h Int
-  uniqueAuthors1h Int
+  id               BigInt   @id @default(autoincrement())
+  tokenId          String
+  token            Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  ts               DateTime @default(now())
+  score            Float
+  coverage         Float
+  components       Json // TrendComponent[] (transparent breakdown)
+  flags            String[]
+  mentions1h       Int
+  mentions24h      Int
+  uniqueAuthors1h  Int
   uniqueSources24h Int
 
   @@index([tokenId, ts])
@@ -429,16 +445,16 @@ model Watchlist {
 }
 
 model WatchlistItem {
-  id          String    @id @default(cuid())
-  watchlistId String
-  watchlist   Watchlist @relation(fields: [watchlistId], references: [id], onDelete: Cascade)
-  tokenId     String
-  token       Token     @relation(fields: [tokenId], references: [id], onDelete: Cascade)
-  addedAt     DateTime  @default(now())
+  id             String    @id @default(cuid())
+  watchlistId    String
+  watchlist      Watchlist @relation(fields: [watchlistId], references: [id], onDelete: Cascade)
+  tokenId        String
+  token          Token     @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  addedAt        DateTime  @default(now())
   priceWhenAdded Float?
-  buyPrice    Float? // hypothetical entry price (USD per token)
-  amount      Float? // hypothetical token amount
-  notes       String?
+  buyPrice       Float? // hypothetical entry price (USD per token)
+  amount         Float? // hypothetical token amount
+  notes          String?
 
   @@unique([watchlistId, tokenId])
 }
@@ -456,22 +472,22 @@ enum AlertType {
 }
 
 model AlertRule {
-  id              String    @id @default(cuid())
+  id              String         @id @default(cuid())
   userId          String
-  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   type            AlertType
   name            String
   tokenId         String?
-  token           Token?    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
-  scope           String    @default("token") // token | watchlist | all
+  token           Token?         @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  scope           String         @default("token") // token | watchlist | all
   chainId         String?
   params          Json // type-specific thresholds
-  channels        String[]  @default(["web"]) // web | email | telegram
-  enabled         Boolean   @default(true)
-  cooldownMinutes Int       @default(60)
+  channels        String[]       @default(["web"]) // web | email | telegram
+  enabled         Boolean        @default(true)
+  cooldownMinutes Int            @default(60)
   lastCheckedAt   DateTime?
   lastTriggeredAt DateTime?
-  createdAt       DateTime  @default(now())
+  createdAt       DateTime       @default(now())
   notifications   Notification[]
 
   @@index([userId])
@@ -479,20 +495,20 @@ model AlertRule {
 }
 
 model Notification {
-  id        String     @id @default(cuid())
-  userId    String
-  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  ruleId    String?
-  rule      AlertRule? @relation(fields: [ruleId], references: [id], onDelete: SetNull)
-  tokenId   String?
-  token     Token?     @relation(fields: [tokenId], references: [id], onDelete: SetNull)
-  type      AlertType
-  title     String
-  body      String
-  data      Json?
-  dedupeKey String
-  createdAt DateTime   @default(now())
-  readAt    DateTime?
+  id         String     @id @default(cuid())
+  userId     String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ruleId     String?
+  rule       AlertRule? @relation(fields: [ruleId], references: [id], onDelete: SetNull)
+  tokenId    String?
+  token      Token?     @relation(fields: [tokenId], references: [id], onDelete: SetNull)
+  type       AlertType
+  title      String
+  body       String
+  data       Json?
+  dedupeKey  String
+  createdAt  DateTime   @default(now())
+  readAt     DateTime?
   deliveries Json? // { web: "ok", telegram: "ok" | "error: …", email: "not_configured" }
 
   @@unique([userId, dedupeKey])
@@ -533,4 +549,110 @@ model JobRun {
   error      String?
 
   @@index([job, startedAt])
+}
+
+// ───────────────────────────── Paper trading (simulation only) ─────────────────────────────
+// Virtual money only. Nothing here connects to a wallet, signs transactions or places orders.
+
+model PaperStrategy {
+  id              String             @id // stable key, e.g. "early-momentum"
+  name            String
+  description     String
+  params          Json
+  enabled         Boolean            @default(true)
+  startingBalance Float
+  cash            Float
+  realizedPnl     Float              @default(0)
+  feesPaid        Float              @default(0)
+  lastRunAt       DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  positions       PaperPosition[]
+  trades          PaperTrade[]
+  decisions       PaperDecision[]
+  equity          PaperEquityPoint[]
+}
+
+enum PaperPositionStatus {
+  OPEN
+  CLOSED
+}
+
+model PaperPosition {
+  id             String              @id @default(cuid())
+  strategyId     String
+  strategy       PaperStrategy       @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  tokenId        String
+  token          Token               @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  status         PaperPositionStatus @default(OPEN)
+  openedAt       DateTime            @default(now())
+  entryPrice     Float // effective price after simulated slippage
+  quantity       Float
+  costUsd        Float // cash spent incl. fee
+  entryLiquidity Float?
+  peakPrice      Float
+  lastPrice      Float
+  lastPriceAt    DateTime
+  closedAt       DateTime?
+  exitPrice      Float?
+  proceedsUsd    Float?
+  pnlUsd         Float?
+  pnlPct         Float?
+  exitReason     String?
+
+  @@index([strategyId, status])
+  @@index([tokenId])
+}
+
+model PaperTrade {
+  id          String        @id @default(cuid())
+  strategyId  String
+  strategy    PaperStrategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  positionId  String
+  tokenId     String
+  token       Token         @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  side        String // BUY | SELL
+  ts          DateTime      @default(now())
+  marketPrice Float // quoted market price at decision time
+  fillPrice   Float // after simulated slippage
+  quantity    Float
+  valueUsd    Float
+  feeUsd      Float
+  slippagePct Float
+  pnlUsd      Float? // SELL only
+  reason      String
+
+  @@index([strategyId, ts])
+  @@index([tokenId])
+}
+
+model PaperDecision {
+  id           String        @id @default(cuid())
+  strategyId   String
+  strategy     PaperStrategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  tokenId      String?
+  token        Token?        @relation(fields: [tokenId], references: [id], onDelete: SetNull)
+  ts           DateTime      @default(now())
+  action       String // BUY | SELL | SKIP | HOLD
+  summary      String
+  checks       Json // [{ label, passed, value, rule }] — the exact rule evaluation
+  snapshot     Json // market facts the decision used
+  aiCommentary String? // optional LLM explanation (never decides anything)
+  aiModel      String?
+
+  @@index([strategyId, ts])
+  @@index([ts])
+}
+
+model PaperEquityPoint {
+  id             BigInt        @id @default(autoincrement())
+  strategyId     String
+  strategy       PaperStrategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  ts             DateTime      @default(now())
+  equity         Float
+  cash           Float
+  positionsValue Float
+  openPositions  Int
+
+  @@index([strategyId, ts])
 }

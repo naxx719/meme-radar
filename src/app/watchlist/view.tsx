@@ -225,14 +225,56 @@ interface Rule {
 const PARAM_FIELDS: Record<string, { key: string; label: string; type: "number" | "select"; options?: string[] }[]> = {
   NEW_TOKEN: [{ key: "minLiquidity", label: "Min liquidity ($)", type: "number" }],
   VOLUME_SPIKE: [{ key: "multiplier", label: "1h volume ≥ × hourly avg", type: "number" }, { key: "minVolume1h", label: "Min 1h volume ($)", type: "number" }],
-  LIQUIDITY_DROP: [{ key: "dropPct", label: "Drop ≥ (%)", type: "number" }],
+  LIQUIDITY_DROP: [{ key: "dropPct", label: "Change ≥ (%) within 6h", type: "number" }, { key: "direction", label: "Direction", type: "select", options: ["drop", "rise", "both"] }],
   MCAP_MILESTONE: [],
-  PRICE_CHANGE: [{ key: "pct", label: "Move ≥ (%)", type: "number" }, { key: "window", label: "Window", type: "select", options: ["1h", "24h"] }, { key: "direction", label: "Direction", type: "select", options: ["both", "up", "down"] }],
+  PRICE_CHANGE: [{ key: "pct", label: "Move ≥ (%)", type: "number" }, { key: "window", label: "Window", type: "select", options: ["5m", "15m", "1h", "24h"] }, { key: "direction", label: "Direction", type: "select", options: ["both", "up", "down"] }],
   SOCIAL_SPIKE: [{ key: "minMentions1h", label: "Min genuine mentions in 1h", type: "number" }],
   NEWS: [],
   RISK_WARNING: [],
   WHALE_MOVEMENT: [{ key: "top10ChangePts", label: "Top-10 share change ≥ (pts)", type: "number" }],
 };
+
+/** One-click smart alerts. Each creates an ordinary, editable rule. */
+const PRESETS: { name: string; type: string; scope: "all" | "watchlist"; params: Record<string, unknown>; cooldownMinutes: number; hint: string }[] = [
+  { name: "New launches with ≥$25k liquidity", type: "NEW_TOKEN", scope: "all", params: { minLiquidity: 25000 }, cooldownMinutes: 30, hint: "Newly discovered coins on any enabled chain" },
+  { name: "Volume spikes (5× normal)", type: "VOLUME_SPIKE", scope: "all", params: { multiplier: 5, minVolume1h: 25000 }, cooldownMinutes: 120, hint: "Last hour vs. 23h average, ≥$25k" },
+  { name: "Liquidity changes on my watchlist", type: "LIQUIDITY_DROP", scope: "watchlist", params: { dropPct: 25, direction: "both" }, cooldownMinutes: 60, hint: "±25% within 6 hours" },
+  { name: "Unusual price moves on my watchlist", type: "PRICE_CHANGE", scope: "watchlist", params: { pct: 15, window: "15m", direction: "both" }, cooldownMinutes: 60, hint: "±15% within 15 minutes" },
+  { name: "Social attention spikes", type: "SOCIAL_SPIKE", scope: "all", params: { minMentions1h: 10 }, cooldownMinutes: 120, hint: "≥10 genuine mentions in 1h" },
+  { name: "Security warnings on my watchlist", type: "RISK_WARNING", scope: "watchlist", params: {}, cooldownMinutes: 0, hint: "Risk label turns High (honeypot, liquidity pull…)" },
+  { name: "Important news (security, listings, regulation)", type: "NEWS", scope: "all", params: { categories: ["SECURITY_INCIDENT", "EXCHANGE_LISTING", "REGULATORY"] }, cooldownMinutes: 0, hint: "Linked tokens and security incidents" },
+];
+
+function Presets({ existing, onCreated }: { existing: string[]; onCreated: () => void }) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const add = async (p: (typeof PRESETS)[number]) => {
+    setBusy(p.name);
+    try {
+      await send("/api/alerts", "POST", { type: p.type, name: p.name, scope: p.scope, tokenId: null, params: p.params, cooldownMinutes: p.cooldownMinutes, channels: ["web"] });
+      onCreated();
+    } catch (e) {
+      alert((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <div className="panel p-3">
+      <div className="mb-2 text-[12px] font-medium">Smart alert presets</div>
+      <div className="flex flex-wrap gap-2">
+        {PRESETS.map((p) => {
+          const has = existing.includes(p.name);
+          return (
+            <button key={p.name} disabled={has || busy !== null} onClick={() => add(p)} title={p.hint} className={cn("rounded-md border px-2.5 py-1.5 text-left text-[11.5px] transition-colors", has ? "border-up/30 text-up" : "hover:border-primary/50 hover:bg-panel-2")}>
+              <div>{has ? "✓ " : "+ "}{p.name}</div>
+              <div className="text-[10px] text-muted-foreground">{p.hint}</div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 function Alerts() {
   const { data, error, isLoading, mutate } = useApi<{ items: Rule[]; defaults: Record<string, Record<string, unknown>> }>("/api/alerts");
@@ -241,9 +283,10 @@ function Alerts() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-[12px] text-muted-foreground">Alerts are evaluated every minute by the worker and delivered in-app. Telegram delivery works when a bot token and your chat ID are set; email is prepared but not yet wired to a provider.</p>
+        <p className="text-[12px] text-muted-foreground">Alerts are evaluated by the background jobs and delivered in-app (bell icon). Telegram delivery works when a bot token and your chat ID are set; email is prepared but not yet wired to a provider.</p>
         <NewAlert defaults={data?.defaults ?? {}} onCreated={() => mutate()} />
       </div>
+      <Presets existing={(data?.items ?? []).map((r) => r.name)} onCreated={() => mutate()} />
       <div className="panel overflow-hidden">
         {error && !data ? <ErrorState error={error} retry={() => mutate()} /> : isLoading && !data ? <TableSkeleton rows={4} /> : !data?.items.length ? (
           <EmptyState icon={Bell} title="No alert rules yet" description="Create one for new launches, volume spikes, liquidity drops, price moves, social spikes, news or risk changes." />

@@ -44,6 +44,22 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
     [recompute],
   );
 
+  // Keep background jobs moving while someone is looking (see /api/tick). Only while visible.
+  useEffect(() => {
+    let stopped = false;
+    const tick = () => {
+      if (stopped || document.visibilityState !== "visible") return;
+      fetch("/api/tick", { method: "POST" }).catch(() => {});
+    };
+    const first = setTimeout(tick, 3000);
+    const t = setInterval(tick, 60_000);
+    return () => {
+      stopped = true;
+      clearTimeout(first);
+      clearInterval(t);
+    };
+  }, []);
+
   useEffect(() => {
     const es = new EventSource(`/api/stream?tokens=${encodeURIComponent(key)}`);
     es.addEventListener("hello", () => setConnected(true));

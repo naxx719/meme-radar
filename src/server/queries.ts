@@ -4,9 +4,24 @@ import { env } from "@/lib/env";
 import { Prisma, type Token } from "@/generated/prisma/client";
 import { approachingMilestone } from "./analysis/milestones";
 import { llmStatus } from "./ai/provider";
+import { aggregateNarratives, negativeTerms, type NarrativeInput } from "./analysis/narratives";
+
+const NEG_QUERY_TERMS = ["rug", "scam", "exploit", "hack", "drain", "phishing", "honeypot", "fraud", "stolen"];
+
+/** Short-window figures (5m/15m) are only meaningful while market data is fresh. */
+const SHORT_WINDOW_MAX_AGE_MS = 20 * 60000;
+
+/** Last hour's volume vs. the average hour of the preceding 23h (null when not computable). */
+export function volumeAcceleration(volume1h: number | null, volume24h: number | null): number | null {
+  if (volume1h === null || volume24h === null) return null;
+  const base = (volume24h - volume1h) / 23;
+  if (base <= 0) return null;
+  return Math.round((volume1h / base) * 10) / 10;
+}
 
 /** List-friendly token shape sent to the browser. */
 export function toTokenDTO<E extends Record<string, unknown> = Record<string, never>>(t: Token, extra: E = {} as E) {
+  const shortFresh = !!t.lastMarketUpdateAt && Date.now() - t.lastMarketUpdateAt.getTime() <= SHORT_WINDOW_MAX_AGE_MS;
   return {
     id: t.id,
     chainId: t.chainId,
@@ -24,9 +39,24 @@ export function toTokenDTO<E extends Record<string, unknown> = Record<string, ne
     priceChange6h: t.priceChange6h,
     priceChange24h: t.priceChange24h,
     priceChange7d: t.priceChange7d,
+    priceChange5m: shortFresh ? t.priceChange5m : null,
+    priceChange15m: shortFresh ? t.priceChange15m : null,
+    volume5m: shortFresh ? t.volume5m : null,
+    buys5m: shortFresh ? t.buys5m : null,
+    sells5m: shortFresh ? t.sells5m : null,
+    buys1h: t.buys1h,
+    sells1h: t.sells1h,
     buys24h: t.buys24h,
     sells24h: t.sells24h,
+    volumeAccel: volumeAcceleration(t.volume1h, t.volume24h),
     holders: t.holders,
+    top10HolderPct: t.top10HolderPct,
+    contractVerified: t.contractVerified,
+    mintRevoked: t.mintRevoked,
+    freezeRevoked: t.freezeRevoked,
+    honeypot: t.honeypot,
+    lpLockedPct: t.lpLockedPct,
+    riskFlags: t.riskFlags,
     launchedAt: t.launchedAt,
     discoveredAt: t.discoveredAt,
     discoverySource: t.discoverySource,
@@ -56,12 +86,12 @@ export function baseWhere(chain?: string | null): Prisma.TokenWhereInput {
 
 const n = (v: bigint | number | null | undefined) => (v === null || v === undefined ? 0 : Number(v));
 
-/** Hourly price sparkline for the last 24h. */
+/** 15-minute price sparkline for the last 24h, from our own recorded price points. */
 export async function sparklines(ids: string[]): Promise<Map<string, number[]>> {
   if (!ids.length) return new Map();
   const rows = await prisma.$queryRaw<{ tokenId: string; prices: number[] }[]>`
     SELECT "tokenId", array_agg(p ORDER BY h) AS prices FROM (
-      SELECT "tokenId", date_trunc('hour', ts) AS h, AVG("priceUsd") AS p
+      SELECT "tokenId", date_bin('15 minutes', ts, TIMESTAMP '2000-01-01') AS h, AVG("priceUsd") AS p
       FROM "TokenPricePoint" WHERE "tokenId" = ANY(${ids}) AND ts >= now() - interval '24 hours'
       GROUP BY 1, 2) s GROUP BY "tokenId"`;
   return new Map(rows.map((r) => [r.tokenId, r.prices.map(Number)]));
@@ -146,8 +176,52 @@ export async function getDashboard(chain?: string | null, limit = 10) {
     prisma.discoveryEvent.findFirst({ orderBy: { discoveredAt: "desc" }, select: { discoveredAt: true } }),
   ]);
 
+  const [overviewRow, aiFeed, riskAlerts, paperStrats, lastDecision] = await Promise.all([
+    prisma.token.aggregate({ where: { ...where, ...fresh, status: "ACTIVE" }, _sum: { volume24h: true, liquidityUsd: true, volume1h: true }, _count: { _all: true } }),
+    prisma.aiAnalysis.findMany({
+      where: { status: "OK", token: where },
+      orderBy: { createdAt: "desc" },
+      take: 8,
+      select: { id: true, createdAt: true, provider: true, model: true, sections: true, token: { select: { id: true, symbol: true, name: true, chainId: true, address: true, logoUrl: true, riskLevel: true } } },
+    }),
+    prisma.$queryRaw<{ id: string; tokenId: string; createdAt: Date; score: number; factors: { title: string; severity: string; source: string }[] }[]>`
+      SELECT r.id, r."tokenId", r."createdAt", r.score, r.factors FROM (
+        SELECT ra.*, LAG(ra.level) OVER (PARTITION BY ra."tokenId" ORDER BY ra."createdAt") AS prev
+        FROM "RiskAssessment" ra JOIN "Token" t ON t.id = ra."tokenId"
+        WHERE ra."createdAt" >= now() - interval '48 hours' AND t."chainId" = ANY(${(where.chainId as { in: string[] }).in}) AND t."isMock" = false
+      ) r WHERE r.level = 'HIGH' AND (r.prev IS NULL OR r.prev <> 'HIGH') AND r."createdAt" >= now() - interval '24 hours'
+      ORDER BY r."createdAt" DESC LIMIT 12`,
+    prisma.paperStrategy.findMany({ select: { id: true, name: true, startingBalance: true, cash: true, positions: { where: { status: "OPEN" }, select: { quantity: true, lastPrice: true } } } }),
+    prisma.paperDecision.findFirst({ where: { action: { in: ["BUY", "SELL"] } }, orderBy: { ts: "desc" }, select: { ts: true, action: true, summary: true, strategy: { select: { name: true } } } }),
+  ]);
+  const breadth = await prisma.token.groupBy({
+    by: ["chainId"],
+    where: { ...where, ...quality, ...fresh, priceChange24h: { not: null } },
+    _count: { _all: true },
+    _avg: { priceChange24h: true },
+  });
+  const [up, down] = await Promise.all([
+    prisma.token.count({ where: { ...where, ...quality, ...fresh, priceChange24h: { gt: 0 } } }),
+    prisma.token.count({ where: { ...where, ...quality, ...fresh, priceChange24h: { lt: 0 } } }),
+  ]);
+  const riskTokens = new Map((await prisma.token.findMany({ where: { id: { in: riskAlerts.map((r) => r.tokenId) } }, select: { id: true, symbol: true, name: true, chainId: true, address: true, logoUrl: true, liquidityUsd: true } })).map((t) => [t.id, t]));
+  const paperStart = paperStrats.reduce((a, x) => a + x.startingBalance, 0);
+  const paperEquity = paperStrats.reduce((a, x) => a + x.cash + x.positions.reduce((b, p) => b + p.quantity * p.lastPrice, 0), 0);
+
   return {
     generatedAt: new Date(),
+    overview: {
+      activeTokens: overviewRow._count._all,
+      volume24h: overviewRow._sum.volume24h,
+      volume1h: overviewRow._sum.volume1h,
+      liquidity: overviewRow._sum.liquidityUsd,
+      gainers24h: up,
+      losers24h: down,
+      byChain: breadth.map((b) => ({ chainId: b.chainId, tokens: b._count._all, avgChange24h: b._avg.priceChange24h })),
+    },
+    aiFeed: aiFeed.map((a) => ({ id: a.id, createdAt: a.createdAt, provider: a.provider, model: a.model, headline: (a.sections as { headline?: string } | null)?.headline ?? null, warning: ((a.sections as { warningSigns?: { text: string }[] } | null)?.warningSigns ?? [])[0]?.text ?? null, token: a.token })),
+    riskAlerts: riskAlerts.filter((r) => riskTokens.has(r.tokenId)).map((r) => ({ id: r.id, createdAt: r.createdAt, score: r.score, factors: (r.factors ?? []).filter((f) => ["critical", "high"].includes(f.severity)).slice(0, 2), token: riskTokens.get(r.tokenId)! })),
+    paper: paperStrats.length ? { equity: paperEquity, startingBalance: paperStart, openPositions: paperStrats.reduce((a, x) => a + x.positions.length, 0), lastDecision } : null,
     stats: { tracked, discovered24h, highRisk: highRiskCount, lastDiscoveryAt: lastDiscovery?.discoveredAt ?? null },
     sources: sources.map(sourceDTO),
     sections: {
@@ -227,6 +301,36 @@ export async function getNewLaunches(f: LaunchFilters) {
     page,
     pageSize,
     items: tokens.map((t) => toTokenDTO(t, { sparkline: sp.get(t.id) ?? [], discoveries: t.discoveries })),
+  };
+}
+
+/**
+ * Discovery overview: per-chain launch counts for the last 24h, and established tokens
+ * (launched ≥7 days ago) that are trending — kept separate from new launches.
+ */
+export async function getDiscoveryOverview(chain?: string | null) {
+  const where = baseWhere(chain);
+  const dayAgo = new Date(Date.now() - 86400000);
+  const weekAgo = new Date(Date.now() - 7 * 86400000);
+  const fresh = { lastMarketUpdateAt: { gte: new Date(Date.now() - 3 * 3600000) } };
+  const [perChain, established, lastRuns] = await Promise.all([
+    prisma.token.groupBy({ by: ["chainId"], where: { ...where, OR: [{ launchedAt: { gte: dayAgo } }, { launchedAt: null, discoveredAt: { gte: dayAgo } }] }, _count: { _all: true }, _sum: { volume24h: true, liquidityUsd: true } }),
+    prisma.token.findMany({
+      where: { ...where, ...fresh, launchedAt: { lt: weekAgo }, liquidityUsd: { gte: 50000 }, volume24h: { gte: 25000 }, OR: [{ trendScore: { gt: 0 } }, { priceChange24h: { not: null } }] },
+      orderBy: [{ trendScore: { sort: "desc", nulls: "last" } }, { volume24h: { sort: "desc", nulls: "last" } }],
+      take: 12,
+    }),
+    prisma.$queryRaw<{ job: string; finished: Date }[]>`
+      SELECT job, MAX("finishedAt") AS finished FROM "JobRun" WHERE status = 'ok' AND job LIKE 'discovery.%' GROUP BY job`,
+  ]);
+  const sp = await sparklines(established.map((t) => t.id));
+  return {
+    chains: env().enabledChains.filter((c) => !chain || c === chain).map((c) => {
+      const r = perChain.find((x) => x.chainId === c);
+      return { chainId: c, launched24h: r?._count._all ?? 0, volume24h: r?._sum.volume24h ?? null, liquidity: r?._sum.liquidityUsd ?? null };
+    }),
+    established: established.map((t) => toTokenDTO(t, { sparkline: sp.get(t.id) ?? [] })),
+    discoveryRuns: lastRuns.map((r) => ({ job: r.job, finishedAt: r.finished })),
   };
 }
 
@@ -399,6 +503,15 @@ export async function getTokenDetail(chainId: string, address: string) {
   const token = await prisma.token.findUnique({ where: { chainId_address: { chainId, address } }, include: { pairs: { orderBy: { liquidityUsd: { sort: "desc", nulls: "last" } }, take: 10 }, discoveries: { orderBy: { discoveredAt: "asc" } } } });
   if (!token) return null;
   const weekAgo = new Date(Date.now() - 7 * 86400000);
+  const [volumeHistory, holderDist, sentimentRows] = await Promise.all([
+    prisma.$queryRaw<{ t: Date; v: number | null }[]>`
+      SELECT date_trunc('hour', ts) AS t, (ARRAY_AGG("volume1h" ORDER BY ts DESC) FILTER (WHERE "volume1h" IS NOT NULL))[1] AS v
+      FROM "TokenPricePoint" WHERE "tokenId" = ${token.id} AND ts >= ${weekAgo} GROUP BY 1 ORDER BY 1`,
+    prisma.tokenHolderSnapshot.findFirst({ where: { tokenId: token.id, raw: { not: Prisma.AnyNull } }, orderBy: { ts: "desc" }, select: { ts: true, raw: true, source: true, top10Pct: true, holderCount: true } }),
+    prisma.$queryRaw<{ label: string | null; n: bigint }[]>`
+      SELECT p."sentimentLabel" AS label, COUNT(*) AS n FROM "SocialMention" m JOIN "SocialPost" p ON p.id = m."postId"
+      WHERE m."tokenId" = ${token.id} AND m.genuine AND m."publishedAt" >= ${weekAgo} GROUP BY 1`,
+  ]);
   const [prices, liquidity, holders, risk, riskHistory, security, analysis, trend, trendHistory, posts, news, mentionTimeline] = await Promise.all([
     prisma.$queryRaw<{ t: Date; p: number; mc: number | null; v: number | null }[]>`
       SELECT date_trunc('minute', ts) - (EXTRACT(minute FROM ts)::int % 5) * interval '1 minute' AS t,
@@ -424,7 +537,7 @@ export async function getTokenDetail(chainId: string, address: string) {
   ]);
   const staleMinutes = token.lastMarketUpdateAt ? (Date.now() - token.lastMarketUpdateAt.getTime()) / 60000 : null;
   return {
-    token: toTokenDTO(token, { description: token.description, coingeckoId: token.coingeckoId, primaryPairAddress: token.primaryPairAddress, dexId: token.dexId, verified: token.verified, holdersCheckedAt: token.holdersCheckedAt, securityCheckedAt: token.securityCheckedAt, riskUpdatedAt: token.riskUpdatedAt, trendUpdatedAt: token.trendUpdatedAt, lastAnalyzedAt: token.lastAnalyzedAt, buys1h: token.buys1h, sells1h: token.sells1h, volume6h: token.volume6h }),
+    token: toTokenDTO(token, { description: token.description, coingeckoId: token.coingeckoId, primaryPairAddress: token.primaryPairAddress, dexId: token.dexId, verified: token.verified, holdersCheckedAt: token.holdersCheckedAt, securityCheckedAt: token.securityCheckedAt, riskUpdatedAt: token.riskUpdatedAt, trendUpdatedAt: token.trendUpdatedAt, lastAnalyzedAt: token.lastAnalyzedAt, volume6h: token.volume6h }),
     stale: staleMinutes === null ? "no_data" : staleMinutes > 30 ? "stale" : "fresh",
     milestone: approachingMilestone(token.marketCap, 100),
     pairs: token.pairs,
@@ -432,11 +545,14 @@ export async function getTokenDetail(chainId: string, address: string) {
     history: {
       price: prices.map((p) => ({ t: p.t, p: Number(p.p), mc: p.mc === null ? null : Number(p.mc), v: p.v === null ? null : Number(p.v) })),
       liquidity: liquidity.map((l) => ({ t: l.t, l: Number(l.l) })),
+      volume: volumeHistory.filter((v) => v.v !== null).map((v) => ({ t: v.t, v: Number(v.v) })),
       holders,
       trend: trendHistory,
       risk: riskHistory,
       mentions: mentionTimeline.map((m) => ({ h: m.h, genuine: n(m.genuine), filtered: n(m.filtered) })),
     },
+    holderDistribution: holderDist ? { ts: holderDist.ts, source: holderDist.source, holderCount: holderDist.holderCount, top10Pct: holderDist.top10Pct, buckets: holderDist.raw as Record<string, number> } : null,
+    sentiment7d: Object.fromEntries(sentimentRows.map((r) => [r.label ?? "unknown", n(r.n)])),
     risk: risk ? { level: risk.level, score: risk.score, coverage: risk.coverage, factors: risk.factors, ...riskChecks(risk.checks), createdAt: risk.createdAt, engineVersion: risk.engineVersion } : null,
     security,
     analysis,
@@ -472,11 +588,97 @@ export async function exploreTokens(opts: { q?: string | null; chain?: string | 
     ...(opts.minLiquidity ? { liquidityUsd: { gte: opts.minLiquidity } } : {}),
     ...(opts.risk ? { riskLevel: opts.risk as never } : {}),
   };
-  const allowed = ["volume24h", "liquidityUsd", "marketCap", "fdv", "priceChange1h", "priceChange24h", "priceChange7d", "trendScore", "discoveredAt", "launchedAt", "holders", "riskScore"];
+  const allowed = ["volume24h", "liquidityUsd", "marketCap", "fdv", "priceChange5m", "priceChange15m", "top10HolderPct", "priceChange1h", "priceChange24h", "priceChange7d", "trendScore", "discoveredAt", "launchedAt", "holders", "riskScore"];
   const sort = allowed.includes(opts.sort ?? "") ? opts.sort! : "volume24h";
   const [total, tokens] = await Promise.all([
     prisma.token.count({ where }),
     prisma.token.findMany({ where, orderBy: { [sort]: { sort: opts.dir ?? "desc", nulls: "last" } }, skip: (page - 1) * pageSize, take: pageSize }),
   ]);
   return { total, page, pageSize, items: await withSparks(tokens) };
+}
+
+/** "verified" here means only that the item came from a news publisher's feed, not that its claims are true. */
+export function sourceClass(a: { sourceType: string; credibility: number; misleadingFlags: string[] }): "published" | "unverified" {
+  if (["reddit", "x", "youtube", "telegram", "discord"].includes(a.sourceType)) return "unverified";
+  if (a.misleadingFlags.length || a.credibility < 0.5) return "unverified";
+  return "published";
+}
+
+/**
+ * Social radar: narratives, influential accounts and negative-news / scam signals.
+ * Built only from collected tokens, posts and articles; nothing is inferred without a source.
+ */
+export async function getSocialRadar(chain?: string | null) {
+  const where = baseWhere(chain);
+  const since = new Date(Date.now() - 48 * 3600000);
+  const daySince = new Date(Date.now() - 86400000);
+  const [tokens, posts, news, influencers, negPosts] = await Promise.all([
+    prisma.token.findMany({ where: { ...where, OR: [{ launchedAt: { gte: since } }, { launchedAt: null, discoveredAt: { gte: since } }] }, select: { id: true, name: true, symbol: true, launchedAt: true, discoveredAt: true }, take: 5000 }),
+    prisma.socialPost.findMany({ where: { publishedAt: { gte: since }, isDuplicate: false, spamScore: { lt: 0.6 } }, select: { id: true, title: true, text: true, publishedAt: true }, take: 5000 }),
+    prisma.newsArticle.findMany({ where: { publishedAt: { gte: since }, duplicateOfId: null }, select: { id: true, title: true, summary: true, publishedAt: true, url: true, source: true, sourceType: true, credibility: true, misleadingFlags: true, category: true, tokens: { select: { token: { select: { id: true, symbol: true, chainId: true, address: true } } } } }, orderBy: { publishedAt: "desc" }, take: 2000 }),
+    prisma.$queryRaw<{ source: string; author: string; followers: number | null; posts: bigint; tokens: bigint; engagement: number; lastAt: Date; url: string | null }[]>`
+      SELECT p.source::text AS source, p.author, MAX(p."authorFollowers") AS followers, COUNT(DISTINCT p.id) AS posts,
+        COUNT(DISTINCT m."tokenId") AS tokens, SUM(p."engagementScore") AS engagement, MAX(p."publishedAt") AS "lastAt",
+        (ARRAY_AGG(p.url ORDER BY p."publishedAt" DESC))[1] AS url
+      FROM "SocialPost" p JOIN "SocialMention" m ON m."postId" = p.id
+      WHERE p."publishedAt" >= ${daySince} AND m.genuine AND m."tokenId" IS NOT NULL AND p.author IS NOT NULL
+      GROUP BY p.source, p.author
+      ORDER BY COALESCE(MAX(p."authorFollowers"), 0) * 0.001 + SUM(p."engagementScore") DESC
+      LIMIT 15`,
+    prisma.socialPost.findMany({
+      where: { publishedAt: { gte: daySince }, isDuplicate: false, spamScore: { lt: 0.6 }, OR: NEG_QUERY_TERMS.map((t) => ({ text: { contains: t, mode: "insensitive" as const } })) },
+      orderBy: { engagementScore: "desc" },
+      take: 30,
+      include: { mentions: { where: { tokenId: { not: null } }, include: { token: { select: { id: true, symbol: true, chainId: true, address: true } } } } },
+    }),
+  ]);
+  const items: NarrativeInput[] = [
+    ...tokens.map((t) => ({ id: t.id, text: `${t.name} ${t.symbol}`, at: t.launchedAt ?? t.discoveredAt, kind: "tokens" as const })),
+    ...posts.map((p) => ({ id: p.id, text: `${p.title ?? ""} ${p.text}`, at: p.publishedAt, kind: "posts" as const })),
+    ...news.map((a) => ({ id: a.id, text: `${a.title} ${a.summary ?? ""}`, at: a.publishedAt, kind: "news" as const })),
+  ];
+  const narratives = aggregateNarratives(items).slice(0, 12);
+  const exampleIds = [...new Set(narratives.flatMap((n) => n.examples.tokenIds.slice(0, 4)))];
+  const exampleTokens = new Map((await prisma.token.findMany({ where: { id: { in: exampleIds } }, select: { id: true, symbol: true, chainId: true, address: true, logoUrl: true } })).map((t) => [t.id, t]));
+
+  const warnings = [
+    ...news
+      .filter((a) => a.publishedAt >= daySince)
+      .map((a) => ({ a, terms: negativeTerms(`${a.title} ${a.summary ?? ""}`) }))
+      .filter((x) => x.terms.length || x.a.category === "SECURITY_INCIDENT")
+      .map(({ a, terms }) => ({
+        id: `news:${a.id}`,
+        kind: "news" as const,
+        sourceClass: sourceClass(a),
+        title: a.title,
+        url: a.url,
+        source: a.source,
+        publishedAt: a.publishedAt,
+        terms,
+        flags: a.misleadingFlags,
+        tokens: a.tokens.map((l) => l.token),
+      })),
+    ...negPosts
+      .map((p) => ({ p, terms: negativeTerms(`${p.title ?? ""} ${p.text}`) }))
+      .filter((x) => x.terms.length)
+      .map(({ p, terms }) => ({
+        id: `post:${p.id}`,
+        kind: "social" as const,
+        sourceClass: "unverified" as const,
+        title: (p.title ?? p.text).slice(0, 220),
+        url: p.url,
+        source: `${p.source.toLowerCase()}${p.channel ? ` · ${p.channel}` : ""}${p.author ? ` · ${p.author}` : ""}`,
+        publishedAt: p.publishedAt,
+        terms,
+        flags: p.spamReasons,
+        tokens: p.mentions.map((m) => m.token!).filter(Boolean),
+      })),
+  ].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)).slice(0, 25);
+
+  return {
+    narratives: narratives.map((nr) => ({ ...nr, exampleTokens: nr.examples.tokenIds.map((id) => exampleTokens.get(id)).filter(Boolean) })),
+    influencers: influencers.map((i) => ({ source: i.source, author: i.author, followers: i.followers, posts: n(i.posts), tokens: n(i.tokens), engagement: Math.round(Number(i.engagement ?? 0)), lastAt: i.lastAt, url: i.url })),
+    warnings,
+    counts: { tokens: tokens.length, posts: posts.length, news: news.length },
+  };
 }

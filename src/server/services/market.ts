@@ -6,7 +6,7 @@ import * as gt from "../providers/geckoterminal";
 import * as cg from "../providers/coingecko";
 import * as birdeye from "../providers/birdeye";
 import { withSource } from "./sourceStatus";
-import { priceChange7dFromHistory, upsertTokenFromSnapshot } from "./tokens";
+import { priceChange7dFromHistory, priceChangeFromHistory, upsertTokenFromSnapshot } from "./tokens";
 import type { Prisma } from "@/generated/prisma/client";
 
 const MAX_DS_CALLS_PER_RUN = 40;
@@ -15,7 +15,10 @@ const MAX_DS_CALLS_PER_RUN = 40;
 async function selectTokensForRefresh(limit: number) {
   const enabled = env().enabledChains;
   const dayAgo = new Date(Date.now() - 86400000);
-  const watched = await prisma.watchlistItem.findMany({ select: { tokenId: true }, distinct: ["tokenId"] });
+  const watchedItems = await prisma.watchlistItem.findMany({ select: { tokenId: true }, distinct: ["tokenId"] });
+  // Tokens held by the paper-trading agent need fresh prices for simulated exits.
+  const held = await prisma.paperPosition.findMany({ where: { status: "OPEN" }, select: { tokenId: true }, distinct: ["tokenId"] });
+  const watched = [...watchedItems, ...held];
   const hot = await prisma.token.findMany({
     where: {
       chainId: { in: enabled },
@@ -69,6 +72,11 @@ export async function updateMarketData() {
         continue;
       }
       const snap = entry.snapshot;
+      if (snap.priceUsd !== undefined) {
+        // 15-minute change from our own minute-level history when we have a point ~15 min ago
+        const c15 = await priceChangeFromHistory(t.id, snap.priceUsd, 15, 4, now);
+        if (c15 !== null) snap.priceChange15m = c15;
+      }
       if (snap.priceUsd !== undefined && snap.priceChange7d === undefined) {
         const c7 = await priceChange7dFromHistory(t.id, snap.priceUsd, now);
         if (c7 !== null) snap.priceChange7d = c7;
@@ -83,6 +91,44 @@ export async function updateMarketData() {
     data: { status: "DORMANT" },
   });
   return { selected: tokens.length, updated, missing, markedDormant: dormant.count };
+}
+
+/**
+ * GeckoTerminal /pools/multi for the most active tokens: provider-reported 5m/15m change and
+ * transactions for their primary pool. One request covers 30 pools; capped to stay well inside
+ * GeckoTerminal's public rate limit.
+ */
+export async function updateShortTermFromGeckoterminal(maxCallsPerChain = 2) {
+  const enabled = env().enabledChains;
+  const fresh = new Date(Date.now() - 30 * 60000);
+  let updated = 0;
+  let calls = 0;
+  for (const chainId of enabled) {
+    const tokens = await prisma.token.findMany({
+      where: { chainId, isMock: false, status: "ACTIVE", primaryPairAddress: { not: null }, lastMarketUpdateAt: { gte: fresh }, liquidityUsd: { gte: 5000 } },
+      orderBy: { volume1h: { sort: "desc", nulls: "last" } },
+      select: { id: true, address: true, primaryPairAddress: true },
+      take: 30 * maxCallsPerChain,
+    });
+    for (let i = 0; i < tokens.length; i += 30) {
+      const batch = tokens.slice(i, i + 30);
+      calls++;
+      const snaps = await withSource("geckoterminal", () => gt.multiPools(chainId, batch.map((t) => t.primaryPairAddress!)), (r) => r.length);
+      if (!snaps) break; // rate-limited or down: try again next run
+      const byPool = new Map(snaps.map((x) => [x.pairAddress?.toLowerCase(), x]));
+      for (const t of batch) {
+        const x = byPool.get(t.primaryPairAddress!.toLowerCase());
+        if (!x || x.address !== t.address) continue;
+        const data: Prisma.TokenUpdateInput = {};
+        if (x.priceChange15m !== undefined) data.priceChange15m = x.priceChange15m;
+        if (Object.keys(data).length) {
+          await prisma.token.update({ where: { id: t.id }, data });
+          updated++;
+        }
+      }
+    }
+  }
+  return { calls, updated };
 }
 
 /** CoinGecko meme category: adds established memecoins and verified 7-day change. */
@@ -153,6 +199,7 @@ export async function updateHolders(limit = 12) {
       });
       snapshots++;
       if (holderCount !== undefined) update.holders = holderCount;
+      if (info?.top10Pct !== undefined) update.top10HolderPct = info.top10Pct;
     }
     if (info) {
       if (!t.description && info.description) update.description = info.description.slice(0, 2000);

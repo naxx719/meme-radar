@@ -6,15 +6,18 @@ import { useLiveToken, useWatchTokens } from "@/components/shell/LiveProvider";
 import { fmtNum, fmtUsd } from "@/lib/format";
 import type { Token } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { Age, Change, Price, RiskBadge, Sparkline, TokenIdentity, TrendBadge, tokenHref } from "./bits";
+import { Age, Change, ContractBadges, NA, Price, RiskBadge, SocialLinks, Sparkline, TokenIdentity, TrendBadge, tokenHref } from "./bits";
 import { WatchButton } from "./WatchButton";
 
 export type Column =
   | "price" | "change1h" | "change24h" | "change7d" | "mcap" | "fdv" | "liquidity" | "volume24h" | "volume1h"
-  | "holders" | "age" | "discovered" | "risk" | "trend" | "spark" | "sinceDiscovery" | "initialLiquidity" | "txns";
+  | "holders" | "age" | "discovered" | "risk" | "trend" | "spark" | "sinceDiscovery" | "initialLiquidity" | "txns"
+  | "change5m" | "change15m" | "links" | "contract" | "launched";
 
 const HEAD: Record<Column, { label: string; sort?: string; align?: "right" | "left" | "center"; className?: string }> = {
   price: { label: "Price", align: "right" },
+  change5m: { label: "5m", sort: "priceChange5m", align: "right", className: "hidden lg:table-cell" },
+  change15m: { label: "15m", sort: "priceChange15m", align: "right", className: "hidden lg:table-cell" },
   change1h: { label: "1h", sort: "priceChange1h", align: "right" },
   change24h: { label: "24h", sort: "priceChange24h", align: "right" },
   change7d: { label: "7d", sort: "priceChange7d", align: "right", className: "hidden xl:table-cell" },
@@ -32,6 +35,9 @@ const HEAD: Record<Column, { label: string; sort?: string; align?: "right" | "le
   sinceDiscovery: { label: "Since found", align: "right" },
   initialLiquidity: { label: "Initial liq.", align: "right", className: "hidden lg:table-cell" },
   txns: { label: "Buys/Sells 24h", align: "right", className: "hidden 2xl:table-cell" },
+  links: { label: "Links", align: "center", className: "hidden xl:table-cell" },
+  contract: { label: "Contract", align: "left", className: "hidden 2xl:table-cell" },
+  launched: { label: "Launched", sort: "launchedAt", align: "right", className: "hidden md:table-cell" },
 };
 
 export const DEFAULT_COLUMNS: Column[] = ["price", "change1h", "change24h", "change7d", "mcap", "fdv", "liquidity", "volume24h", "holders", "age", "trend", "risk", "spark"];
@@ -81,6 +87,8 @@ function Row({ token, columns, extraColumn, rank }: { token: Token; columns: Col
   const cell = (c: Column): React.ReactNode => {
     switch (c) {
       case "price": return <Price v={t.priceUsd} />;
+      case "change5m": return <Change v={t.priceChange5m} />;
+      case "change15m": return <Change v={t.priceChange15m} />;
       case "change1h": return <Change v={t.priceChange1h} />;
       case "change24h": return <Change v={t.priceChange24h} />;
       case "change7d": return <Change v={t.priceChange7d} />;
@@ -97,6 +105,9 @@ function Row({ token, columns, extraColumn, rank }: { token: Token; columns: Col
       case "spark": return <Sparkline data={t.sparkline} />;
       case "sinceDiscovery": return <Change v={t.sinceDiscoveryPct} />;
       case "initialLiquidity": return <span className="num">{fmtUsd(t.initialLiquidity)}</span>;
+      case "links": return t.websites.length + t.socials.length ? <SocialLinks websites={t.websites} socials={t.socials} className="justify-center" /> : <NA why="No website or social links in provider metadata." />;
+      case "contract": return <ContractBadges t={t} />;
+      case "launched": return t.launchedAt ? <span className="num text-[11px] text-muted-foreground" title={new Date(t.launchedAt).toLocaleString()}>{new Date(t.launchedAt).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span> : <NA why="No pool creation time reported." />;
       case "txns": return <span className="num text-muted-foreground"><span className="text-up">{fmtNum(t.buys24h)}</span>/<span className="text-down">{fmtNum(t.sells24h)}</span></span>;
     }
   };

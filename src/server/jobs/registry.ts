@@ -10,6 +10,8 @@ import * as news from "../services/news";
 import * as alerts from "../services/alerts";
 import { runScheduledAnalyses } from "../ai/tokenAnalysis";
 import { refineSentiment, summarizeNews } from "../ai/newsAndSentiment";
+import { runPaperTrading } from "../paper/engine";
+import { commentOnDecisions } from "../paper/commentary";
 
 export interface JobDef {
   name: string;
@@ -26,6 +28,7 @@ export const JOBS: JobDef[] = [
   { name: "discovery.birdeye", label: "Discover: Birdeye", description: "New Solana listings (needs BIRDEYE_API_KEY).", defaultInterval: 300, run: discovery.discoverBirdeye },
   { name: "discovery.social", label: "Discover: social cashtags", description: "Looks up untracked $TICKERS discussed by several distinct authors.", defaultInterval: 300, run: discovery.discoverFromSocial },
   { name: "market.update", label: "Market data refresh", description: "Price, liquidity, volume and changes for tracked tokens (DexScreener).", defaultInterval: 60, run: market.updateMarketData },
+  { name: "market.shortterm", label: "15-minute change", description: "Provider-reported 15-minute change for the most active pools (GeckoTerminal).", defaultInterval: 180, run: () => market.updateShortTermFromGeckoterminal(2) },
   { name: "market.coingecko", label: "CoinGecko meme category", description: "Established memecoins and verified 7-day change.", defaultInterval: 900, run: market.updateFromCoingecko },
   { name: "market.holders", label: "Holder data", description: "Holder counts and distribution (GeckoTerminal, Birdeye).", defaultInterval: 300, run: () => market.updateHolders(12) },
   { name: "security.scan", label: "Security scan", description: "GoPlus, RugCheck and Honeypot.is contract checks.", defaultInterval: 300, run: () => security.runSecurityScan(30) },
@@ -41,6 +44,8 @@ export const JOBS: JobDef[] = [
   { name: "ai.analyze", label: "AI token analysis", description: "Briefings for trending and new tokens.", defaultInterval: 1800, run: () => runScheduledAnalyses(env().AI_ANALYSES_PER_RUN) },
   { name: "ai.news", label: "AI news summaries", description: "Summaries of new articles from feed excerpts.", defaultInterval: 900, run: () => summarizeNews(env().AI_NEWS_PER_RUN) },
   { name: "ai.sentiment", label: "AI sentiment", description: "Refines lexicon sentiment for high-engagement posts.", defaultInterval: 900, run: () => refineSentiment(50) },
+  { name: "paper.trade", label: "Paper trading agent", description: "Simulated entries and exits for each strategy (virtual money only).", defaultInterval: 300, run: runPaperTrading },
+  { name: "paper.commentary", label: "Paper trading AI commentary", description: "Claude explains recent simulated decisions (needs ANTHROPIC_API_KEY).", defaultInterval: 600, run: () => commentOnDecisions(3) },
   { name: "alerts.evaluate", label: "Alerts", description: "Evaluates user alert rules and delivers notifications.", defaultInterval: 60, run: alerts.evaluateAlerts },
 ];
 

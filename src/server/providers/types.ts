@@ -19,6 +19,11 @@ export interface MarketSnapshot {
   priceChange6h?: number;
   priceChange24h?: number;
   priceChange7d?: number;
+  priceChange5m?: number;
+  priceChange15m?: number;
+  volume5m?: number;
+  buys5m?: number;
+  sells5m?: number;
   buys1h?: number;
   sells1h?: number;
   buys24h?: number;

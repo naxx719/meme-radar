@@ -12,6 +12,7 @@ import { NativeSelect, Label, Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { CardGridSkeleton, EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
+import { DiscoveryOverview, EstablishedTrending } from "./overview";
 
 interface Resp {
   total: number;
@@ -50,7 +51,7 @@ export function View() {
   const [minVol, setMinVol] = useState("");
   const [risk, setRisk] = useState<string[]>([]);
   const [page, setPage] = useState(1);
-  const [view, setView] = useState<"table" | "cards">("table");
+  const [view, setView] = useState<"table" | "cards">("cards");
   const [showFilters, setShowFilters] = useState(true);
 
   const url = `/api/new-launches${qs({ chain, maxAgeHours: age, sort, minLiquidity: minLiq, maxLiquidity: maxLiq, minMcap, maxMcap, minVolume: minVol, risk: risk.join(","), page })}`;
@@ -72,8 +73,8 @@ export function View() {
   return (
     <div>
       <PageHeader
-        title="New Launches"
-        description="Tokens first seen by discovery jobs on DexScreener, GeckoTerminal, Birdeye and social cashtags. Each address is verified against DEX pair data and de-duplicated per chain before it appears here. New tokens carry the highest risk; check the risk label on each."
+        title="New Coin Discovery"
+        description="Newly launched tokens found automatically on Solana, Ethereum, Base and BNB Chain by DexScreener, GeckoTerminal, Birdeye and social-cashtag discovery jobs. Every address is verified against DEX pair data and de-duplicated per chain. Established coins that are trending are listed separately below. New tokens carry the highest risk."
         actions={
           <>
             <ChainFilter value={chain} onChange={(v) => { setChain(v); setPage(1); }} />
@@ -84,6 +85,8 @@ export function View() {
           </>
         }
       />
+      <DiscoveryOverview chain={chain} />
+      <h2 className="mb-2 mt-5 text-sm font-semibold">Newly launched</h2>
       {showFilters && (
         <div className="panel mb-4 grid grid-cols-2 gap-3 p-3 md:grid-cols-4 xl:grid-cols-8">
           <div>
@@ -152,7 +155,7 @@ export function View() {
         <div className="panel overflow-hidden">
           <TokenTable
             tokens={data.items}
-            columns={["price", "change1h", "change24h", "mcap", "liquidity", "initialLiquidity", "volume24h", "age", "discovered", "trend", "risk", "spark"]}
+            columns={["price", "change5m", "change1h", "change24h", "mcap", "liquidity", "initialLiquidity", "volume24h", "txns", "launched", "age", "links", "trend", "risk", "spark"]}
             extraColumn={{
               label: "Found via",
               render: (t) => (
@@ -176,6 +179,7 @@ export function View() {
           <div className="panel mt-3"><Pager page={data.page} pageSize={data.pageSize} total={data.total} onPage={setPage} /></div>
         </>
       )}
+      <EstablishedTrending chain={chain} />
     </div>
   );
 }

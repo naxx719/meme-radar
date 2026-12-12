@@ -17,7 +17,7 @@ interface Trigger {
 export const ALERT_DEFAULTS: Record<AlertType, Record<string, unknown>> = {
   NEW_TOKEN: { minLiquidity: 10000 },
   VOLUME_SPIKE: { multiplier: 5, minVolume1h: 10000 },
-  LIQUIDITY_DROP: { dropPct: 30 },
+  LIQUIDITY_DROP: { dropPct: 30, direction: "drop" },
   MCAP_MILESTONE: {},
   PRICE_CHANGE: { pct: 25, window: "1h", direction: "both" },
   SOCIAL_SPIKE: { minMentions1h: 10 },
@@ -63,18 +63,26 @@ async function evaluate(rule: AlertRule, since: Date): Promise<Trigger[]> {
       break;
     }
     case "LIQUIDITY_DROP": {
+      // "Liquidity change": a drop from the 6h peak and/or a rise from the 6h low.
+      const dir = String(p.direction ?? "drop");
+      const thr = Number(p.dropPct);
       const tokens = await prisma.token.findMany({ where: { ...where, lastMarketUpdateAt: { gt: since }, liquidityUsd: { not: null } }, select: { id: true, symbol: true, name: true, liquidityUsd: true }, take: ids ? 500 : 300, orderBy: { volume24h: { sort: "desc", nulls: "last" } } });
       if (!tokens.length) break;
-      const peaks = await prisma.$queryRaw<{ tokenId: string; peak: number }[]>`
-        SELECT "tokenId", MAX("liquidityUsd") AS peak FROM "TokenLiquidityPoint"
+      const range = await prisma.$queryRaw<{ tokenId: string; peak: number; low: number }[]>`
+        SELECT "tokenId", MAX("liquidityUsd") AS peak, MIN("liquidityUsd") AS low FROM "TokenLiquidityPoint"
         WHERE "tokenId" = ANY(${tokens.map((t) => t.id)}) AND ts >= now() - interval '6 hours' GROUP BY "tokenId"`;
-      const peakMap = new Map(peaks.map((x) => [x.tokenId, x.peak]));
+      const rangeMap = new Map(range.map((x) => [x.tokenId, x]));
       for (const t of tokens) {
-        const peak = peakMap.get(t.id);
-        if (!peak || peak < 5000 || t.liquidityUsd === null) continue;
-        const drop = ((peak - t.liquidityUsd) / peak) * 100;
-        if (drop >= Number(p.dropPct))
-          out.push({ tokenId: t.id, title: `Liquidity drop: ${tokenLabel(t)}`, body: `Liquidity fell ${drop.toFixed(0)}% from ${fmtUsd(peak)} to ${fmtUsd(t.liquidityUsd)} within 6h.`, key: `liq:${t.id}:${hourBucket()}` });
+        const r = rangeMap.get(t.id);
+        if (!r || t.liquidityUsd === null) continue;
+        if (dir !== "rise" && r.peak >= 5000) {
+          const drop = ((r.peak - t.liquidityUsd) / r.peak) * 100;
+          if (drop >= thr) out.push({ tokenId: t.id, title: `Liquidity drop: ${tokenLabel(t)}`, body: `Liquidity fell ${drop.toFixed(0)}% from ${fmtUsd(r.peak)} to ${fmtUsd(t.liquidityUsd)} within 6h.`, key: `liq:${t.id}:${hourBucket()}` });
+        }
+        if (dir !== "drop" && r.low >= 1000) {
+          const rise = ((t.liquidityUsd - r.low) / r.low) * 100;
+          if (rise >= thr) out.push({ tokenId: t.id, title: `Liquidity increase: ${tokenLabel(t)}`, body: `Liquidity rose ${rise.toFixed(0)}% from ${fmtUsd(r.low)} to ${fmtUsd(t.liquidityUsd)} within 6h.`, key: `liqup:${t.id}:${hourBucket()}` });
+        }
       }
       break;
     }
@@ -91,7 +99,7 @@ async function evaluate(rule: AlertRule, since: Date): Promise<Trigger[]> {
       break;
     }
     case "PRICE_CHANGE": {
-      const field = p.window === "24h" ? "priceChange24h" : "priceChange1h";
+      const field = ({ "5m": "priceChange5m", "15m": "priceChange15m", "24h": "priceChange24h" } as const)[String(p.window) as "5m" | "15m" | "24h"] ?? "priceChange1h";
       const thr = Number(p.pct);
       const dir = String(p.direction);
       const cond: Prisma.TokenWhereInput = dir === "up" ? { [field]: { gte: thr } } : dir === "down" ? { [field]: { lte: -thr } } : { OR: [{ [field]: { gte: thr } }, { [field]: { lte: -thr } }] };

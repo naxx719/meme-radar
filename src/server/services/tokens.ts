@@ -8,6 +8,7 @@ const MARKET_FIELDS = [
   "priceUsd", "marketCap", "fdv", "liquidityUsd", "volume1h", "volume6h", "volume24h",
   "priceChange1h", "priceChange6h", "priceChange24h", "priceChange7d",
   "buys1h", "sells1h", "buys24h", "sells24h", "holders",
+  "priceChange5m", "priceChange15m", "volume5m", "buys5m", "sells5m",
 ] as const;
 
 const POINT_MIN_INTERVAL_MS = 50_000;
@@ -56,6 +57,12 @@ export async function upsertTokenFromSnapshot(s: MarketSnapshot, opts: UpsertOpt
     }
   }
   const hasMarket = market.priceUsd !== undefined || market.liquidityUsd !== undefined;
+  // Short-window fields describe "right now": when the primary market source omits them,
+  // clear the old value instead of keeping a stale number.
+  const cleared: Record<string, null> = {};
+  if (hasMarket && !opts.fillOnly && s.source === "dexscreener") {
+    for (const f of ["priceChange5m", "volume5m", "buys5m", "sells5m"] as const) if (market[f] === undefined) cleared[f] = null;
+  }
   const meta = opts.meta ?? {};
   const websites = s.websites?.length ? s.websites : meta.websites?.length ? meta.websites : undefined;
   const socials = s.socials?.length ? s.socials : meta.socials?.length ? meta.socials : undefined;
@@ -89,7 +96,7 @@ export async function upsertTokenFromSnapshot(s: MarketSnapshot, opts: UpsertOpt
     });
     created = true;
   } else {
-    const data: Prisma.TokenUpdateInput = { ...market };
+    const data: Prisma.TokenUpdateInput = { ...cleared, ...market };
     if (hasMarket && !opts.fillOnly) {
       data.marketSource = s.source;
       data.lastMarketUpdateAt = now;
@@ -144,6 +151,18 @@ export async function upsertTokenFromSnapshot(s: MarketSnapshot, opts: UpsertOpt
     });
   }
   return { token, created };
+}
+
+/** Change vs. our own price point closest to `minutes` ago (±window), or null if no such point. */
+export async function priceChangeFromHistory(tokenId: string, currentPrice: number, minutes: number, windowMinutes: number, now = new Date()): Promise<number | null> {
+  const target = now.getTime() - minutes * 60000;
+  const rows = await prisma.$queryRaw<{ priceUsd: number }[]>`
+    SELECT "priceUsd" FROM "TokenPricePoint"
+    WHERE "tokenId" = ${tokenId} AND ts BETWEEN ${new Date(target - windowMinutes * 60000)} AND ${new Date(target + windowMinutes * 60000)}
+    ORDER BY abs(extract(epoch FROM ts) - ${target / 1000}) LIMIT 1`;
+  const p = rows[0];
+  if (!p || p.priceUsd <= 0) return null;
+  return ((currentPrice - p.priceUsd) / p.priceUsd) * 100;
 }
 
 /** 7-day change from our own price history (only when ≥7 days of data exist). */

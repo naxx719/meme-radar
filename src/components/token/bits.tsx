@@ -218,3 +218,93 @@ export function TokenIdentity({ t, size = 28, showAddress = true, className }: {
     </div>
   );
 }
+
+/** Explicit "unavailable" marker with the reason on hover. Never a substitute number. */
+export function NA({ why, className }: { why: string; className?: string }) {
+  return (
+    <span className={cn("num cursor-help text-muted-foreground/70", className)} title={`Unavailable: ${why}`}>
+      n/a
+    </span>
+  );
+}
+
+interface TxnFields {
+  buys5m?: number | null;
+  sells5m?: number | null;
+  buys1h?: number | null;
+  sells1h?: number | null;
+  buys24h?: number | null;
+  sells24h?: number | null;
+}
+
+/** Buy vs. sell transaction counts for the shortest window that has trades. */
+export function BuySellBar({ t, className }: { t: TxnFields; className?: string }) {
+  const windows: [string, number | null | undefined, number | null | undefined][] = [
+    ["1h", t.buys1h, t.sells1h],
+    ["24h", t.buys24h, t.sells24h],
+  ];
+  const w = windows.find(([, b, s]) => (b ?? 0) + (s ?? 0) > 0);
+  if (!w) {
+    return (
+      <div className={cn("text-[10.5px] text-muted-foreground", className)}>
+        Buys / sells <NA why="No transaction counts reported by the DEX data provider." />
+      </div>
+    );
+  }
+  const [label, b0, s0] = w;
+  const b = b0 ?? 0;
+  const s = s0 ?? 0;
+  const buyPct = (b / (b + s)) * 100;
+  const m5 = (t.buys5m ?? 0) + (t.sells5m ?? 0) > 0 ? `${t.buys5m ?? 0}/${t.sells5m ?? 0} in 5m · ` : "";
+  return (
+    <div className={cn("text-[10.5px]", className)} title={`${b} buys and ${s} sells in the last ${label} (transaction counts, not wallets).`}>
+      <div className="mb-1 flex justify-between">
+        <span className="text-up">
+          {b.toLocaleString()} buys <span className="text-muted-foreground">({buyPct.toFixed(0)}%)</span>
+        </span>
+        <span className="text-muted-foreground">{m5}{label}</span>
+        <span className="text-down">{s.toLocaleString()} sells</span>
+      </div>
+      <div className="flex h-1.5 overflow-hidden rounded-full bg-down/40">
+        <div className="h-full bg-up" style={{ width: `${buyPct}%` }} />
+      </div>
+    </div>
+  );
+}
+
+interface ContractFields {
+  chainId: string;
+  contractVerified?: boolean | null;
+  mintRevoked?: boolean | null;
+  freezeRevoked?: boolean | null;
+  honeypot?: boolean | null;
+  lpLockedPct?: number | null;
+}
+
+/** Compact contract facts as reported by security providers; "not checked" when nothing is known. */
+export function ContractBadges({ t, className }: { t: ContractFields; className?: string }) {
+  const items: { label: string; good: boolean; title: string }[] = [];
+  if (t.honeypot === true) items.push({ label: "Honeypot", good: false, title: "A security provider reported that this token cannot be sold." });
+  if (t.chainId === "solana") {
+    if (t.mintRevoked !== null && t.mintRevoked !== undefined) items.push({ label: t.mintRevoked ? "Mint off" : "Mint on", good: t.mintRevoked, title: t.mintRevoked ? "Mint authority revoked: no new supply can be created." : "Mint authority still active: new supply can be created." });
+    if (t.freezeRevoked !== null && t.freezeRevoked !== undefined) items.push({ label: t.freezeRevoked ? "Freeze off" : "Freeze on", good: t.freezeRevoked, title: t.freezeRevoked ? "Freeze authority revoked." : "Freeze authority active: holder accounts can be frozen." });
+  } else if (t.contractVerified !== null && t.contractVerified !== undefined) {
+    items.push({ label: t.contractVerified ? "Verified" : "Unverified", good: t.contractVerified, title: t.contractVerified ? "Contract source code is verified on the block explorer (this does not mean the contract is safe)." : "Contract source code is not verified on the block explorer." });
+  }
+  if (t.lpLockedPct !== null && t.lpLockedPct !== undefined) items.push({ label: `LP ${t.lpLockedPct.toFixed(0)}% locked`, good: t.lpLockedPct >= 80, title: "Share of liquidity-pool tokens locked or burned, as reported by a security provider." });
+  if (!items.length)
+    return (
+      <span className={cn("text-[10px] text-muted-foreground/70", className)} title="No security provider has reported contract checks for this token yet.">
+        contract not checked
+      </span>
+    );
+  return (
+    <span className={cn("flex min-w-0 flex-wrap gap-1", className)}>
+      {items.slice(0, 3).map((i) => (
+        <span key={i.label} title={i.title} className={cn("rounded border px-1 py-px text-[9.5px] leading-tight", i.good ? "border-up/25 text-up" : "border-down/30 text-down")}>
+          {i.label}
+        </span>
+      ))}
+    </span>
+  );
+}

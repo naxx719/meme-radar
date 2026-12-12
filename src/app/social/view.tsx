@@ -13,6 +13,7 @@ import { CompactList } from "@/components/token/CompactList";
 import { TokenTable } from "@/components/token/TokenTable";
 import { PostItem, type Post } from "@/components/feed/PostItem";
 import { EmptyState, ErrorState, SourcePill, TableSkeleton } from "@/components/states";
+import { SocialRadar, SourceClassBadge } from "./radar";
 
 interface Resp {
   sources: SourceStatus[];
@@ -22,7 +23,7 @@ interface Resp {
   sentiment: Record<string, number>;
   emerging: { symbol: string; mentions: number; authors: number; firstSeen: string }[];
   posts: Post[];
-  news: { id: string; title: string; url: string; source: string; publishedAt: string; duplicateCount: number }[];
+  news: { id: string; title: string; url: string; source: string; sourceType: string; credibility: number; misleadingFlags: string[]; publishedAt: string; duplicateCount: number }[];
 }
 
 const COLORS: Record<string, string> = { X: "hsl(210 10% 75%)", REDDIT: "hsl(16 90% 55%)", YOUTUBE: "hsl(0 75% 55%)", TELEGRAM: "hsl(200 80% 55%)", DISCORD: "hsl(235 70% 65%)", NEWS: "hsl(45 80% 55%)" };
@@ -57,8 +58,8 @@ export function View() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Social Intelligence"
-        description="Public mentions from configured platforms, matched to tokens by contract address or unambiguous cashtag. Duplicates and spam-like posts are detected and excluded from counts. Only official APIs and public channels are used; private communities are never accessed."
+        title="Social Media Radar"
+        description="Public mentions from X, Reddit, YouTube, public Telegram channels and Discord channels the bot was invited to, plus public news feeds. Mentions are matched to tokens by contract address or unambiguous cashtag; duplicates and spam-like posts are excluded from counts. Every item links to its original source. Only official APIs and public channels are used; private communities are never accessed. Social posts are unverified claims."
         actions={<ChainFilter value={chain} onChange={setChain} />}
       />
       {data && (
@@ -97,6 +98,8 @@ export function View() {
             </Panel>
           </div>
 
+          <SocialRadar chain={chain} />
+
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel title="Fastest-growing attention" icon={Zap} info="Last-hour mentions relative to the previous 23h hourly average. Requires ≥3 genuine mentions in the hour.">
               {isLoading && !data ? <TableSkeleton rows={5} /> : <CompactList tokens={data?.fastest ?? []} metric={(t) => <span className="num text-warn">{String(t.attentionRatio)}×</span>} empty="No unusual spikes right now." />}
@@ -123,7 +126,7 @@ export function View() {
                   {data.news.map((n) => (
                     <li key={n.id} className="px-3 py-2">
                       <a href={n.url} target="_blank" rel="noopener noreferrer" className="line-clamp-2 text-xs hover:text-primary">{n.title}</a>
-                      <div className="mt-0.5 text-[10px] text-muted-foreground">{n.source} · {fmtTimeAgo(n.publishedAt)}{n.duplicateCount > 0 && ` · reported by ${n.duplicateCount + 1} outlets`}</div>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] text-muted-foreground"><SourceClassBadge c={["reddit", "x", "youtube"].includes(n.sourceType) || n.misleadingFlags.length || n.credibility < 0.5 ? "unverified" : "published"} /> {n.source} · {fmtTimeAgo(n.publishedAt)}{n.duplicateCount > 0 && ` · reported by ${n.duplicateCount + 1} outlets`}</div>
                     </li>
                   ))}
                 </ul>

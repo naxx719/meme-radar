@@ -73,6 +73,11 @@ export function normalizeGtPools(res: GtPoolsResponse, source: string): MarketSn
       priceChange1h: num(a.price_change_percentage?.h1),
       priceChange6h: num(a.price_change_percentage?.h6),
       priceChange24h: num(a.price_change_percentage?.h24),
+      priceChange5m: num(a.price_change_percentage?.m5),
+      priceChange15m: num(a.price_change_percentage?.m15),
+      volume5m: num(a.volume_usd?.m5),
+      buys5m: num(a.transactions?.m5?.buys),
+      sells5m: num(a.transactions?.m5?.sells),
       buys1h: num(a.transactions?.h1?.buys),
       sells1h: num(a.transactions?.h1?.sells),
       buys24h: num(a.transactions?.h24?.buys),
@@ -99,6 +104,14 @@ export async function trendingPools(chainId: string): Promise<MarketSnapshot[]> 
   const chain = getChain(chainId);
   if (!chain) return [];
   const res = await fetchJson<GtPoolsResponse>(`${BASE}/networks/${chain.geckoterminalId}/trending_pools?include=base_token,quote_token,dex&duration=1h`, { headers: HEADERS });
+  return res ? normalizeGtPools(res, "geckoterminal") : [];
+}
+
+/** Up to 30 pools on one network in a single call (/pools/multi). Used for 15-minute change. */
+export async function multiPools(chainId: string, pools: string[]): Promise<MarketSnapshot[]> {
+  const chain = getChain(chainId);
+  if (!chain || !pools.length) return [];
+  const res = await fetchJson<GtPoolsResponse>(`${BASE}/networks/${chain.geckoterminalId}/pools/multi/${pools.slice(0, 30).join(",")}?include=base_token,quote_token,dex`, { headers: HEADERS });
   return res ? normalizeGtPools(res, "geckoterminal") : [];
 }
 

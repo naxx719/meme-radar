@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Bot, Clock, ExternalLink, Flame, History, Layers, Loader2, MessagesSquare, Newspaper, RefreshCw, Shield, ShieldAlert, Users } from "lucide-react";
+import { Activity, ArrowLeft, Bot, Clock, ExternalLink, Flame, History, Layers, Loader2, MessagesSquare, Newspaper, RefreshCw, Shield, ShieldAlert, Users } from "lucide-react";
 import { toast } from "sonner";
 import { useApi, send } from "@/lib/api";
 import type { RiskLevel, Token, TrendComponent } from "@/lib/types";
@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/states";
+import { HoldersSentimentPanel, MarketHistoryPanel } from "@/components/detail/MarketHistoryPanel";
 import { ScoreBar, StackedBars } from "@/components/charts/Bars";
 import { RiskPanel, type RiskData } from "@/components/detail/RiskPanel";
 import { AiAnalysisPanel, type AnalysisData } from "@/components/detail/AiAnalysisPanel";
@@ -25,6 +26,8 @@ import { ChartPanel } from "@/components/detail/ChartPanel";
 import { PostItem, type Post } from "@/components/feed/PostItem";
 
 interface Detail {
+  holderDistribution: { ts: string; source: string; holderCount: number | null; top10Pct: number | null; buckets: Record<string, number> } | null;
+  sentiment7d: Record<string, number>;
   token: Token & { description: string | null; primaryPairAddress: string | null; dexId: string | null; buys1h: number | null; sells1h: number | null; volume6h: number | null; holdersCheckedAt: string | null; securityCheckedAt: string | null };
   stale: "fresh" | "stale" | "no_data";
   milestone: { milestone: number; pctToGo: number } | null;
@@ -33,6 +36,7 @@ interface Detail {
   history: {
     price: { t: string; p: number }[];
     liquidity: { t: string; l: number }[];
+    volume: { t: string; v: number }[];
     holders: { ts: string; holderCount: number | null; top10Pct: number | null; topHolderPct: number | null; source: string }[];
     trend: { ts: string; score: number }[];
     risk: { createdAt: string; level: RiskLevel; score: number }[];
@@ -141,6 +145,8 @@ function Loaded({ d, base, refresh }: { d: Detail; base: string; refresh: () => 
           <div>
             <Price v={t.priceUsd} className="px-0 text-3xl font-semibold" />
             <div className="mt-1 flex gap-3 text-xs">
+              <span className="text-muted-foreground">5m <Change v={t.priceChange5m} /></span>
+              <span className="text-muted-foreground">15m <Change v={t.priceChange15m} /></span>
               <span className="text-muted-foreground">1h <Change v={t.priceChange1h} /></span>
               <span className="text-muted-foreground">6h <Change v={t.priceChange6h} /></span>
               <span className="text-muted-foreground">24h <Change v={t.priceChange24h} /></span>
@@ -179,7 +185,16 @@ function Loaded({ d, base, refresh }: { d: Detail; base: string; refresh: () => 
         </Panel>
       </div>
 
-      <Panel title="Analysis" icon={Bot} info="Structured summary built only from the facts on this page. Each statement is tagged FACT, ESTIMATE or INTERPRETATION.">
+      <div className="grid gap-4 xl:grid-cols-3">
+        <Panel title="Liquidity & volume history" icon={Activity} className="xl:col-span-2" info="Recorded by MemeRadar from provider snapshots. Gaps mean no snapshot was taken (e.g. the token was not being refreshed).">
+          <MarketHistoryPanel liquidity={d.history.liquidity} volume={d.history.volume} />
+        </Panel>
+        <Panel title="Holders & sentiment" icon={Users}>
+          <HoldersSentimentPanel dist={d.holderDistribution} holders={t.holders} top10Pct={t.top10HolderPct} sentiment={d.sentiment7d} />
+        </Panel>
+      </div>
+
+      <Panel title="AI research summary" icon={Bot} info="Structured summary built only from the facts on this page. Each statement is tagged FACT, ESTIMATE or INTERPRETATION.">
         <AiAnalysisPanel analysis={d.analysis} ai={d.ai} endpoint={`${base}/analyze`} onDone={refresh} />
       </Panel>
 

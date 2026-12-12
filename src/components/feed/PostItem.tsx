@@ -40,7 +40,8 @@ export function PostItem({ p }: { p: Post }) {
         <Badge className="text-[10px]">{SOCIAL_SOURCE_LABELS[p.source] ?? p.source}</Badge>
         {p.channel && <span className="truncate">{p.channel}</span>}
         {p.author && <span className="truncate">· {p.author}</span>}
-        <span>· {fmtTimeAgo(p.publishedAt)}</span>
+        <time dateTime={p.publishedAt} title={new Date(p.publishedAt).toLocaleString()}>· {fmtTimeAgo(p.publishedAt)}</time>
+        <span className="rounded border border-warn/30 px-1 text-[9.5px] text-warn" title="Social posts are unverified claims made by third parties.">unverified</span>
         {p.sentimentLabel && (
           <Tip content={`Sentiment estimated by ${p.sentimentMethod === "llm" ? "the AI model" : "a keyword lexicon"}; treat as approximate.`}>
             <Badge variant={SENT[p.sentimentLabel as keyof typeof SENT] ?? "default"} className="text-[10px]">

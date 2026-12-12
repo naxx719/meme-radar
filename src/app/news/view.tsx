@@ -1,4 +1,5 @@
 "use client";
+import { SourceClassBadge } from "@/app/social/radar";
 import Link from "next/link";
 import { useState } from "react";
 import { AlertTriangle, Bot, ExternalLink, Layers, Newspaper, Search } from "lucide-react";
@@ -125,6 +126,7 @@ function ArticleRow({ a }: { a: Article }) {
           <Badge variant={a.category === "SECURITY_INCIDENT" ? "down" : a.category === "REGULATORY" ? "warn" : "default"} className="text-[10px]">
             {NEWS_CATEGORY_LABELS[a.category] ?? a.category}
           </Badge>
+          <SourceClassBadge c={["reddit", "x", "youtube", "telegram", "discord"].includes(a.sourceType) || a.misleadingFlags.length > 0 || a.credibility < 0.5 ? "unverified" : "published"} />
           <Tip content={`${cred} (credibility ${Math.round(a.credibility * 100)}%). Based on a static source list, not fact-checking.`}>
             <span className={cn(a.credibility < 0.5 && "text-warn")}>{a.source}</span>
           </Tip>

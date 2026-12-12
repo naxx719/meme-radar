@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "../db";
-import { assessRisk, RISK_ENGINE_VERSION, type RiskResult } from "../analysis/risk";
+import { assessRisk, contractFacts, RISK_ENGINE_VERSION, type RiskResult } from "../analysis/risk";
 import { checkImpersonation } from "../analysis/impersonation";
 import { latestSecuritySignals } from "./security";
 import type { Prisma, Token } from "@/generated/prisma/client";
@@ -32,7 +32,7 @@ export async function assessToken(token: Token, social?: { genuine: number; spam
   ]);
   const socials = (token.socials as unknown[] | null) ?? [];
   const websites = (token.websites as unknown[] | null) ?? [];
-  return assessRisk({
+  const result = assessRisk({
     symbol: token.symbol,
     name: token.name,
     launchedAt: token.launchedAt,
@@ -51,6 +51,8 @@ export async function assessToken(token: Token, social?: { genuine: number; spam
     social: social ? { mentions24h: social.genuine, spamMentions24h: social.spam } : null,
     impersonation: checkImpersonation(token),
   });
+  result.contract = contractFacts(security, result.factors, holder?.top10Pct);
+  return result;
 }
 
 /** Persist an assessment. New rows are written when the result changes or every 6h (history). */
@@ -62,7 +64,18 @@ export async function saveAssessment(token: Token, r: RiskResult) {
       data: { tokenId: token.id, level: r.level, score: r.score, coverage: r.coverage, factors: r.factors as unknown as Prisma.InputJsonValue, checks: { groups: r.checks, summary: r.summary } as unknown as Prisma.InputJsonValue, engineVersion: RISK_ENGINE_VERSION },
     });
   }
-  await prisma.token.update({ where: { id: token.id }, data: { riskLevel: r.level, riskScore: r.score, riskUpdatedAt: new Date() } });
+  const c = r.contract;
+  await prisma.token.update({
+    where: { id: token.id },
+    data: {
+      riskLevel: r.level,
+      riskScore: r.score,
+      riskUpdatedAt: new Date(),
+      ...(c
+        ? { contractVerified: c.contractVerified, mintRevoked: c.mintRevoked, freezeRevoked: c.freezeRevoked, honeypot: c.honeypot, lpLockedPct: c.lpLockedPct, riskFlags: c.riskFlags, ...(c.top10HolderPct !== null ? { top10HolderPct: c.top10HolderPct } : {}) }
+        : {}),
+    },
+  });
   return { changed, previousLevel: last?.level ?? null };
 }
 

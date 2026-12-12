@@ -75,6 +75,10 @@ export function normalizeDsPair(p: DsPair): MarketSnapshot | null {
     priceChange1h: num(p.priceChange?.h1),
     priceChange6h: num(p.priceChange?.h6),
     priceChange24h: num(p.priceChange?.h24),
+    priceChange5m: num(p.priceChange?.m5),
+    volume5m: num(p.volume?.m5),
+    buys5m: num(p.txns?.m5?.buys),
+    sells5m: num(p.txns?.m5?.sells),
     buys1h: num(p.txns?.h1?.buys),
     sells1h: num(p.txns?.h1?.sells),
     buys24h: num(p.txns?.h24?.buys),
@@ -111,6 +115,9 @@ export function aggregateDsPairs(pairs: DsPair[]): Map<string, { snapshot: Marke
       return vals.length ? vals.reduce((a, b) => a + b, 0) : undefined;
     };
     main.liquidityUsd = sum("liquidityUsd");
+    main.volume5m = sum("volume5m");
+    main.buys5m = sum("buys5m");
+    main.sells5m = sum("sells5m");
     main.volume1h = sum("volume1h");
     main.volume6h = sum("volume6h");
     main.volume24h = sum("volume24h");

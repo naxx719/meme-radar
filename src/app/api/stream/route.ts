@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
           if (ids.length) {
             const tokens = await prisma.token.findMany({
               where: { id: { in: ids }, lastMarketUpdateAt: { gt: lastTick } },
-              select: { id: true, priceUsd: true, priceChange1h: true, priceChange24h: true, marketCap: true, fdv: true, liquidityUsd: true, volume24h: true, volume1h: true, holders: true, lastMarketUpdateAt: true, trendScore: true, riskLevel: true },
+              select: { id: true, priceUsd: true, priceChange5m: true, priceChange15m: true, priceChange1h: true, priceChange24h: true, buys1h: true, sells1h: true, marketCap: true, fdv: true, liquidityUsd: true, volume24h: true, volume1h: true, holders: true, lastMarketUpdateAt: true, trendScore: true, riskLevel: true },
             });
             lastTick = new Date();
             if (tokens.length) send("tick", tokens);
