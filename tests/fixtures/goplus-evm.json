@@ -1,0 +1,29 @@
+{
+  "is_open_source": "1",
+  "is_proxy": "0",
+  "is_mintable": "1",
+  "owner_address": "0x1234567890123456789012345678901234567890",
+  "can_take_back_ownership": "0",
+  "owner_change_balance": "0",
+  "hidden_owner": "0",
+  "selfdestruct": "0",
+  "is_honeypot": "0",
+  "buy_tax": "0.03",
+  "sell_tax": "0.12",
+  "cannot_sell_all": "0",
+  "transfer_pausable": "0",
+  "is_blacklisted": "1",
+  "holder_count": "2150",
+  "creator_percent": "0.05",
+  "dex": [{ "name": "UniswapV2", "liquidity": "85000", "pair": "0xpairpairpairpairpairpairpairpairpairpair" }],
+  "holders": [
+    { "address": "0xpairpairpairpairpairpairpairpairpairpair", "percent": "0.40", "is_contract": 1, "is_locked": 0 },
+    { "address": "0x000000000000000000000000000000000000dead", "percent": "0.10", "is_locked": 0 },
+    { "address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "percent": "0.20", "is_locked": 0 },
+    { "address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "percent": "0.05", "is_locked": 0 }
+  ],
+  "lp_holders": [
+    { "address": "0x000000000000000000000000000000000000dead", "percent": "0.9", "is_locked": 0 },
+    { "address": "0xcccccccccccccccccccccccccccccccccccccccc", "percent": "0.1", "is_locked": 0 }
+  ]
+}

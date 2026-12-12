@@ -1,0 +1,40 @@
+[
+  {
+    "chainId": "base",
+    "dexId": "uniswap",
+    "url": "https://dexscreener.com/base/0xpool1",
+    "pairAddress": "0xpool1",
+    "baseToken": { "address": "0xABCDEFabcdefABCDEFabcdefABCDEFabcdefABCD", "name": "Frog Base", "symbol": "FROG" },
+    "quoteToken": { "address": "0x4200000000000000000000000000000000000006", "name": "Wrapped Ether", "symbol": "WETH" },
+    "priceNative": "0.0000000041",
+    "priceUsd": "0.00001234",
+    "txns": { "m5": { "buys": 3, "sells": 1 }, "h1": { "buys": 120, "sells": 80 }, "h6": { "buys": 500, "sells": 300 }, "h24": { "buys": 1500, "sells": 1100 } },
+    "volume": { "h24": 250000, "h6": 90000, "h1": 30000, "m5": 1200 },
+    "priceChange": { "m5": 0.5, "h1": 12.3, "h6": 30.1, "h24": 145.2 },
+    "liquidity": { "usd": 85000, "base": 3400000000, "quote": 14.2 },
+    "fdv": 1234000,
+    "marketCap": 1234000,
+    "pairCreatedAt": 1797062400000,
+    "info": {
+      "imageUrl": "https://cdn.dexscreener.com/frog.png",
+      "websites": [{ "label": "Website", "url": "https://frog.example" }],
+      "socials": [{ "type": "twitter", "url": "https://x.com/frogbase" }, { "type": "telegram", "url": "https://t.me/frogbase" }]
+    }
+  },
+  {
+    "chainId": "base",
+    "dexId": "aerodrome",
+    "url": "https://dexscreener.com/base/0xpool2",
+    "pairAddress": "0xpool2",
+    "baseToken": { "address": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd", "name": "Frog Base", "symbol": "FROG" },
+    "quoteToken": { "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "name": "USD Coin", "symbol": "USDC" },
+    "priceUsd": "0.00001236",
+    "txns": { "h1": { "buys": 10, "sells": 5 }, "h24": { "buys": 100, "sells": 90 } },
+    "volume": { "h24": 30000, "h6": 9000, "h1": 2000 },
+    "priceChange": { "h1": 12.0, "h6": 29.0, "h24": 140.0 },
+    "liquidity": { "usd": 15000 },
+    "fdv": 1236000,
+    "marketCap": 1236000,
+    "pairCreatedAt": 1797058800000
+  }
+]

@@ -1,0 +1,536 @@
+// MemeRadar database schema.
+// History tables (price, liquidity, holders, trend, risk, AI analysis) are append-only so
+// token development can be inspected over time.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Reference data ─────────────────────────────
+
+model Chain {
+  id              String   @id // internal slug, e.g. "solana", "ethereum"
+  name            String
+  shortName       String
+  isEvm           Boolean
+  evmChainId      Int?
+  dexscreenerId   String
+  geckoterminalId String
+  coingeckoId     String? // CoinGecko asset platform id
+  explorerUrl     String
+  nativeSymbol    String
+  enabled         Boolean  @default(true)
+  tokens          Token[]
+  createdAt       DateTime @default(now())
+}
+
+enum TokenStatus {
+  ACTIVE
+  DORMANT // no meaningful liquidity/volume for a long time: polled less often
+}
+
+enum RiskLevel {
+  LOW
+  MODERATE
+  HIGH
+  INSUFFICIENT_DATA
+}
+
+model Token {
+  id          String  @id @default(cuid())
+  chainId     String
+  chain       Chain   @relation(fields: [chainId], references: [id])
+  address     String // EVM: lowercase hex. Solana: base58 as-is (case sensitive)
+  name        String
+  symbol      String
+  logoUrl     String?
+  description String?
+  websites    Json? // [{ label, url }]
+  socials     Json? // [{ type, url }]
+  coingeckoId String?
+
+  status    TokenStatus @default(ACTIVE)
+  isMock    Boolean     @default(false) // development-only mock rows (clearly labelled in UI)
+  verified  Boolean     @default(false) // address format validated AND seen on a DEX by a provider
+
+  // Discovery
+  discoveredAt    DateTime  @default(now())
+  discoverySource String // first source that found the token
+  launchedAt      DateTime? // earliest known pair creation time
+
+  // Latest market data (denormalised from the most recent snapshot)
+  primaryPairAddress String?
+  dexId              String?
+  priceUsd           Float?
+  marketCap          Float?
+  fdv                Float?
+  liquidityUsd       Float?
+  volume1h           Float?
+  volume6h           Float?
+  volume24h          Float?
+  priceChange1h      Float?
+  priceChange6h      Float?
+  priceChange24h     Float?
+  priceChange7d      Float? // only when actually known (CoinGecko or ≥7d of own history)
+  buys24h            Int?
+  sells24h           Int?
+  buys1h             Int?
+  sells1h            Int?
+  holders            Int?
+  marketSource       String?
+  lastMarketUpdateAt DateTime?
+
+  // Values captured when first discovered (for "performance since discovery")
+  priceAtDiscovery     Float?
+  marketCapAtDiscovery Float?
+  initialLiquidity     Float?
+
+  // Latest derived scores
+  trendScore      Float?
+  trendUpdatedAt  DateTime?
+  riskLevel       RiskLevel?
+  riskScore       Int?
+  riskUpdatedAt   DateTime?
+  securityCheckedAt DateTime?
+  holdersCheckedAt  DateTime?
+  lastAnalyzedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pairs           Pair[]
+  pricePoints     TokenPricePoint[]
+  liquidityPoints TokenLiquidityPoint[]
+  holderSnapshots TokenHolderSnapshot[]
+  mentions        SocialMention[]
+  newsLinks       NewsTokenLink[]
+  riskAssessments RiskAssessment[]
+  securityReports SecurityReport[]
+  analyses        AiAnalysis[]
+  trendScores     TrendScore[]
+  discoveries     DiscoveryEvent[]
+  watchlistItems  WatchlistItem[]
+  alertRules      AlertRule[]
+  notifications   Notification[]
+
+  @@unique([chainId, address])
+  @@index([discoveredAt])
+  @@index([launchedAt])
+  @@index([volume24h])
+  @@index([liquidityUsd])
+  @@index([marketCap])
+  @@index([trendScore])
+  @@index([priceChange24h])
+  @@index([symbol])
+  @@index([lastMarketUpdateAt])
+}
+
+model Pair {
+  id            String    @id @default(cuid())
+  tokenId       String
+  token         Token     @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  chainId       String
+  pairAddress   String
+  dexId         String?
+  quoteSymbol   String?
+  url           String?
+  liquidityUsd  Float?
+  volume24h     Float?
+  pairCreatedAt DateTime?
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([chainId, pairAddress])
+  @@index([tokenId])
+}
+
+model DiscoveryEvent {
+  id           String   @id @default(cuid())
+  tokenId      String
+  token        Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  source       String // dexscreener-profiles, geckoterminal-new-pools, social-cashtag, manual-scan, ...
+  discoveredAt DateTime @default(now())
+  detail       Json?
+
+  @@unique([tokenId, source])
+  @@index([discoveredAt])
+}
+
+// ───────────────────────────── Market history ─────────────────────────────
+
+model TokenPricePoint {
+  id        BigInt   @id @default(autoincrement())
+  tokenId   String
+  token     Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  ts        DateTime
+  priceUsd  Float
+  marketCap Float?
+  fdv       Float?
+  volume24h Float?
+  volume1h  Float?
+  source    String
+
+  @@index([tokenId, ts])
+}
+
+model TokenLiquidityPoint {
+  id           BigInt   @id @default(autoincrement())
+  tokenId      String
+  token        Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  ts           DateTime
+  liquidityUsd Float
+  source       String
+
+  @@index([tokenId, ts])
+}
+
+model TokenHolderSnapshot {
+  id          BigInt   @id @default(autoincrement())
+  tokenId     String
+  token       Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  ts          DateTime @default(now())
+  holderCount Int?
+  top10Pct    Float? // % of supply held by top 10 (provider definition, see `source`)
+  topHolderPct Float?
+  creatorPct  Float?
+  source      String
+  raw         Json?
+
+  @@index([tokenId, ts])
+}
+
+// ───────────────────────────── Social ─────────────────────────────
+
+enum SocialSource {
+  X
+  REDDIT
+  YOUTUBE
+  TELEGRAM
+  DISCORD
+  NEWS
+}
+
+model SocialPost {
+  id              String       @id @default(cuid())
+  source          SocialSource
+  externalId      String
+  url             String?
+  channel         String? // subreddit, telegram channel, discord channel, youtube channel
+  author          String?
+  authorId        String?
+  authorFollowers Int?
+  authorCreatedAt DateTime?
+  title           String?
+  text            String
+  publishedAt     DateTime
+  collectedAt     DateTime     @default(now())
+  likes           Int?
+  comments        Int?
+  shares          Int?
+  views           Int?
+  engagementScore Float        @default(0)
+  sentiment       Float? // -1 … 1
+  sentimentLabel  String? // positive | neutral | negative
+  sentimentMethod String? // lexicon | ai
+  contentHash     String // hash of normalised text, for exact-duplicate detection
+  isDuplicate     Boolean      @default(false) // exact/near duplicate of an earlier post
+  duplicateOfId   String?
+  spamScore       Float        @default(0) // 0 … 1, ≥ 0.6 is excluded from "genuine" counts
+  spamReasons     String[]
+  cashtags        String[]
+  addresses       String[]
+  mentions        SocialMention[]
+
+  @@unique([source, externalId])
+  @@index([publishedAt])
+  @@index([contentHash])
+}
+
+enum MentionMatch {
+  ADDRESS // contract address present in the post: high confidence
+  CASHTAG // $SYMBOL matched a known token: ambiguous when several tokens share a symbol
+  UNRESOLVED // $SYMBOL not matched to any tracked token yet (candidate for discovery)
+}
+
+model SocialMention {
+  id          String       @id @default(cuid())
+  postId      String
+  post        SocialPost   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tokenId     String?
+  token       Token?       @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  symbol      String // upper-case symbol as written
+  matchType   MentionMatch
+  confidence  Float
+  publishedAt DateTime
+  source      SocialSource
+  authorKey   String? // source:author, used for unique-author counts
+  genuine     Boolean // false when the post is duplicate or spammy
+
+  @@unique([postId, symbol, tokenId])
+  @@index([tokenId, publishedAt])
+  @@index([symbol, publishedAt])
+  @@index([matchType, publishedAt])
+}
+
+// ───────────────────────────── News ─────────────────────────────
+
+enum NewsCategory {
+  NEW_LAUNCH
+  EXCHANGE_LISTING
+  TOKEN_MIGRATION
+  PARTNERSHIP
+  COMMUNITY
+  SECURITY_INCIDENT
+  REGULATORY
+  MARKET_TRENDS
+}
+
+model NewsArticle {
+  id            String        @id @default(cuid())
+  url           String        @unique
+  source        String // publisher / feed name
+  sourceType    String // rss | cryptopanic | reddit | x | youtube | official
+  title         String
+  summary       String? // original snippet from the feed
+  aiSummary     String?
+  aiSummaryModel String?
+  category      NewsCategory  @default(MARKET_TRENDS)
+  categoryMethod String       @default("rules") // rules | ai
+  imageUrl      String?
+  author        String?
+  publishedAt   DateTime
+  collectedAt   DateTime      @default(now())
+  titleHash     String
+  duplicateOfId String? // set when this story duplicates an earlier one
+  duplicateCount Int          @default(0) // number of later duplicates folded into this one
+  misleadingFlags String[] // reasons the item may be misleading (promotional, unverified, ...)
+  credibility   Float         @default(0.5)
+  tokens        NewsTokenLink[]
+
+  @@index([publishedAt])
+  @@index([category, publishedAt])
+  @@index([titleHash])
+}
+
+model NewsTokenLink {
+  articleId String
+  article   NewsArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tokenId   String
+  token     Token       @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  matchType String // address | cashtag | name
+
+  @@id([articleId, tokenId])
+  @@index([tokenId])
+}
+
+// ───────────────────────────── Risk, security, AI, trends ─────────────────────────────
+
+model SecurityReport {
+  id        String   @id @default(cuid())
+  tokenId   String
+  token     Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  provider  String // goplus | rugcheck | honeypot_is | birdeye | geckoterminal
+  fetchedAt DateTime @default(now())
+  ok        Boolean
+  error     String?
+  data      Json?
+
+  @@index([tokenId, provider, fetchedAt])
+}
+
+model RiskAssessment {
+  id            String    @id @default(cuid())
+  tokenId       String
+  token         Token     @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  createdAt     DateTime  @default(now())
+  level         RiskLevel
+  score         Int // 0 … 100, higher = more detected risk
+  coverage      Float // share of check groups that had data (0 … 1)
+  factors       Json // RiskFactor[] (see src/server/analysis/risk.ts)
+  checks        Json // which check groups ran and with which provider/timestamp
+  engineVersion String
+
+  @@index([tokenId, createdAt])
+}
+
+model TrendScore {
+  id         BigInt   @id @default(autoincrement())
+  tokenId    String
+  token      Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  ts         DateTime @default(now())
+  score      Float
+  coverage   Float
+  components Json // TrendComponent[] (transparent breakdown)
+  flags      String[]
+  mentions1h Int
+  mentions24h Int
+  uniqueAuthors1h Int
+  uniqueSources24h Int
+
+  @@index([tokenId, ts])
+  @@index([ts])
+}
+
+enum AnalysisStatus {
+  OK
+  FAILED
+  SKIPPED
+}
+
+model AiAnalysis {
+  id        String         @id @default(cuid())
+  tokenId   String
+  token     Token          @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  createdAt DateTime       @default(now())
+  provider  String // anthropic | rules (no LLM configured)
+  model     String?
+  status    AnalysisStatus
+  error     String?
+  inputHash String
+  input     Json // the exact facts given to the model (for auditability)
+  sections  Json? // { whatItIs: Statement[], ... }
+  trigger   String // scheduled | manual
+
+  @@index([tokenId, createdAt])
+}
+
+// ───────────────────────────── Users, watchlists, alerts ─────────────────────────────
+
+model User {
+  id            String          @id // random id stored in an httpOnly cookie (no auth system yet)
+  createdAt     DateTime        @default(now())
+  lastSeenAt    DateTime        @default(now())
+  preference    UserPreference?
+  watchlists    Watchlist[]
+  alertRules    AlertRule[]
+  notifications Notification[]
+}
+
+model UserPreference {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data      Json // { defaultChains, minLiquidity, hideHighRisk, telegramChatId, email, ... }
+  updatedAt DateTime @updatedAt
+}
+
+model Watchlist {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  createdAt DateTime        @default(now())
+  items     WatchlistItem[]
+
+  @@index([userId])
+}
+
+model WatchlistItem {
+  id          String    @id @default(cuid())
+  watchlistId String
+  watchlist   Watchlist @relation(fields: [watchlistId], references: [id], onDelete: Cascade)
+  tokenId     String
+  token       Token     @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  addedAt     DateTime  @default(now())
+  priceWhenAdded Float?
+  buyPrice    Float? // hypothetical entry price (USD per token)
+  amount      Float? // hypothetical token amount
+  notes       String?
+
+  @@unique([watchlistId, tokenId])
+}
+
+enum AlertType {
+  NEW_TOKEN
+  VOLUME_SPIKE
+  LIQUIDITY_DROP
+  MCAP_MILESTONE
+  PRICE_CHANGE
+  SOCIAL_SPIKE
+  NEWS
+  RISK_WARNING
+  WHALE_MOVEMENT
+}
+
+model AlertRule {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type            AlertType
+  name            String
+  tokenId         String?
+  token           Token?    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  scope           String    @default("token") // token | watchlist | all
+  chainId         String?
+  params          Json // type-specific thresholds
+  channels        String[]  @default(["web"]) // web | email | telegram
+  enabled         Boolean   @default(true)
+  cooldownMinutes Int       @default(60)
+  lastCheckedAt   DateTime?
+  lastTriggeredAt DateTime?
+  createdAt       DateTime  @default(now())
+  notifications   Notification[]
+
+  @@index([userId])
+  @@index([enabled, type])
+}
+
+model Notification {
+  id        String     @id @default(cuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ruleId    String?
+  rule      AlertRule? @relation(fields: [ruleId], references: [id], onDelete: SetNull)
+  tokenId   String?
+  token     Token?     @relation(fields: [tokenId], references: [id], onDelete: SetNull)
+  type      AlertType
+  title     String
+  body      String
+  data      Json?
+  dedupeKey String
+  createdAt DateTime   @default(now())
+  readAt    DateTime?
+  deliveries Json? // { web: "ok", telegram: "ok" | "error: …", email: "not_configured" }
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, createdAt])
+}
+
+// ───────────────────────────── Operations ─────────────────────────────
+
+model DataSourceStatus {
+  id                  String    @id // e.g. "dexscreener", "reddit"
+  label               String
+  configured          Boolean   @default(true) // false when a required API key is missing
+  lastAttemptAt       DateTime?
+  lastSuccessAt       DateTime?
+  lastErrorAt         DateTime?
+  lastError           String?
+  consecutiveFailures Int       @default(0)
+  lastItemCount       Int?
+  lastDurationMs      Int?
+  meta                Json? // provider cursors (e.g. telegram update offset)
+  updatedAt           DateTime  @updatedAt
+}
+
+model JobConfig {
+  id              String   @id // job name
+  intervalSeconds Int
+  enabled         Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+}
+
+model JobRun {
+  id         String    @id @default(cuid())
+  job        String
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  status     String // running | ok | error | skipped
+  stats      Json?
+  error      String?
+
+  @@index([job, startedAt])
+}
