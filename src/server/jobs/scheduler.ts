@@ -3,26 +3,11 @@ import { prisma } from "../db";
 import { withDeadline } from "../http";
 import { ensureChains } from "../services/bootstrap";
 import { checkJobHealth, noteSchedulerPass } from "../ops";
-import { dueJobs, ensureJobConfigs, pruneJobRuns, recoverStaleRuns, runJob, type JobTrigger } from "./runner";
+import { orderJobs } from "./order";
+import { dueJobsWithLag, ensureJobConfigs, pruneJobRuns, recoverStaleRuns, runJob, type JobTrigger } from "./runner";
 
 const LEASE_ID = "__visitor_tick"; // kept for compatibility with existing rows; shared by every trigger
 const MIN_GAP_SECONDS = 45;
-
-// Fresh market data and discovery first; slower enrichment after.
-export const PRIORITY = [
-  "market.update",
-  "discovery.dexscreener",
-  "discovery.jupiter",
-  "discovery.geckoterminal",
-  "discovery.pumpfun",
-  "market.jupiter",
-  "quality.check",
-  "market.shortterm",
-  "risk.assess",
-  "trend.compute",
-  "paper.trade",
-  "alerts.evaluate",
-];
 
 /**
  * Acquire the scheduler lease. The row's updatedAt holds the lease expiry: a pass may start
@@ -60,8 +45,7 @@ export async function runSchedulerPass(o: PassOptions) {
     await ensureJobConfigs();
     await recoverStaleRuns(10);
     if (Math.random() < 0.05) await pruneJobRuns();
-    const due = await dueJobs();
-    const ordered = [...PRIORITY.filter((j) => due.includes(j)), ...due.filter((j) => !PRIORITY.includes(j))];
+    const ordered = orderJobs(await dueJobsWithLag());
     const started = Date.now();
     const ran: Record<string, string> = {};
     await withDeadline(o.deadlineMs, async () => {

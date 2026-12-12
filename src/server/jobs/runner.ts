@@ -78,6 +78,19 @@ export async function runJob(name: string, trigger: JobTrigger = "schedule") {
   }
 }
 
+/** Due jobs with how overdue each is (time since last start ÷ interval; ≥ 1). */
+export async function dueJobsWithLag(): Promise<{ name: string; lag: number }[]> {
+  const configs = await prisma.jobConfig.findMany();
+  const last = await prisma.$queryRaw<{ job: string; started: Date }[]>`
+    SELECT job, MAX("startedAt") AS started FROM "JobRun" GROUP BY job`;
+  const lastMap = new Map(last.map((l) => [l.job, l.started.getTime()]));
+  const now = Date.now();
+  return configs
+    .filter((c) => c.enabled && getJob(c.id))
+    .map((c) => ({ name: c.id, lag: (now - (lastMap.get(c.id) ?? 0)) / (c.intervalSeconds * 1000) }))
+    .filter((j) => j.lag >= 1);
+}
+
 /** Jobs whose interval has elapsed since their last start. */
 export async function dueJobs(): Promise<string[]> {
   const configs = await prisma.jobConfig.findMany();
