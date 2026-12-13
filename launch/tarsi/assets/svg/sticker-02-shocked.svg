@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(51.19999999999999 4) scale(0.8)">
+  <defs>
+    <radialGradient id="iris" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset=".55" stop-color="#FFB224"/>
+      <stop offset="1" stop-color="#E07A00"/>
+    </radialGradient>
+    <radialGradient id="furG" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#E8C49A"/>
+      <stop offset="1" stop-color="#C99A6B"/>
+    </radialGradient>
+  </defs>
+  <!-- ears -->
+  <ellipse cx="96" cy="120" rx="66" ry="84" transform="rotate(-28 96 120)" fill="#C99A6B"/>
+  <ellipse cx="100" cy="126" rx="38" ry="54" transform="rotate(-28 100 126)" fill="#E9A08F"/>
+  <ellipse cx="416" cy="120" rx="66" ry="84" transform="rotate(28 416 120)" fill="#C99A6B"/>
+  <ellipse cx="412" cy="126" rx="38" ry="54" transform="rotate(28 412 126)" fill="#E9A08F"/>
+  <!-- head -->
+  <ellipse cx="256" cy="280" rx="200" ry="168" fill="url(#furG)"/>
+  <path d="M226 128 Q256 104 286 128 Q256 120 226 128Z" fill="#8A5F3C" opacity=".5"/>
+  
+    <circle cx="172" cy="250" r="94" fill="#8A5F3C"/>
+    <clipPath id="clip172"><circle cx="172" cy="250" r="80"/></clipPath>
+    <g clip-path="url(#clip172)">
+      <circle cx="172" cy="250" r="80" fill="url(#iris)"/>
+      <circle cx="172" cy="250" r="80" fill="none" stroke="#E07A00" stroke-width="10" opacity=".55"/>
+      <circle cx="172" cy="250" r="14" fill="#120B06"/>
+      <circle cx="161.1" cy="235.7" r="9" fill="#fff"/>
+      <circle cx="182.3" cy="258.9" r="4" fill="#fff" opacity=".85"/>
+      
+    </g>
+    <circle cx="172" cy="250" r="80" fill="none" stroke="#120B06" stroke-width="6"/>
+    
+  
+    <circle cx="340" cy="250" r="94" fill="#8A5F3C"/>
+    <clipPath id="clip340"><circle cx="340" cy="250" r="80"/></clipPath>
+    <g clip-path="url(#clip340)">
+      <circle cx="340" cy="250" r="80" fill="url(#iris)"/>
+      <circle cx="340" cy="250" r="80" fill="none" stroke="#E07A00" stroke-width="10" opacity=".55"/>
+      <circle cx="340" cy="250" r="14" fill="#120B06"/>
+      <circle cx="329.1" cy="235.7" r="9" fill="#fff"/>
+      <circle cx="350.3" cy="258.9" r="4" fill="#fff" opacity=".85"/>
+      
+    </g>
+    <circle cx="340" cy="250" r="80" fill="none" stroke="#120B06" stroke-width="6"/>
+    
+  <!-- nose -->
+  <path d="M244 330 Q256 322 268 330 Q262 342 256 342 Q250 342 244 330Z" fill="#120B06"/>
+  <ellipse cx="256" cy="368" rx="13" ry="17" fill="#120B06"/>
+  <rect x="30" y="456" width="452" height="22" rx="11" fill="#8A5F3C"/>
+      <path d="M123 452 L123 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="123" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/>
+      <path d="M141 452 L141 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="141" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/>
+      <path d="M159 452 L159 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="159" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/>
+      <path d="M177 452 L177 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="177" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/><ellipse cx="150" cy="448" rx="44" ry="20" fill="#C99A6B" stroke="#8A5F3C" stroke-width="3"/>
+      <path d="M389 452 L389 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="389" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/>
+      <path d="M371 452 L371 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="371" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/>
+      <path d="M353 452 L353 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="353" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/>
+      <path d="M335 452 L335 482" stroke="#C99A6B" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="335" cy="486" r="9" fill="#E8C49A" stroke="#8A5F3C" stroke-width="3"/><ellipse cx="362" cy="448" rx="44" ry="20" fill="#C99A6B" stroke="#8A5F3C" stroke-width="3"/></g><text x="256" y="490" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="900" font-size="54" fill="#FFF4E0" stroke="#120B06" stroke-width="10" paint-order="stroke">WHAT</text></svg>

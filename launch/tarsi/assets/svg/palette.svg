@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="320" viewBox="0 0 1400 320"><rect width="1400" height="320" fill="#fff"/><rect x="20" y="20" width="100" height="200" rx="14" fill="#140F2A" stroke="#0003"/>
+  <text x="70" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">midnight</text>
+  <text x="70" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#140F2A</text><rect x="134" y="20" width="100" height="200" rx="14" fill="#2A1F55" stroke="#0003"/>
+  <text x="184" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">dusk</text>
+  <text x="184" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#2A1F55</text><rect x="248" y="20" width="100" height="200" rx="14" fill="#FFB224" stroke="#0003"/>
+  <text x="298" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">amber</text>
+  <text x="298" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#FFB224</text><rect x="362" y="20" width="100" height="200" rx="14" fill="#E07A00" stroke="#0003"/>
+  <text x="412" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">amberDeep</text>
+  <text x="412" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#E07A00</text><rect x="476" y="20" width="100" height="200" rx="14" fill="#C99A6B" stroke="#0003"/>
+  <text x="526" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">fur</text>
+  <text x="526" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#C99A6B</text><rect x="590" y="20" width="100" height="200" rx="14" fill="#E8C49A" stroke="#0003"/>
+  <text x="640" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">furLight</text>
+  <text x="640" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#E8C49A</text><rect x="704" y="20" width="100" height="200" rx="14" fill="#8A5F3C" stroke="#0003"/>
+  <text x="754" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">furDark</text>
+  <text x="754" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#8A5F3C</text><rect x="818" y="20" width="100" height="200" rx="14" fill="#E9A08F" stroke="#0003"/>
+  <text x="868" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">pink</text>
+  <text x="868" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#E9A08F</text><rect x="932" y="20" width="100" height="200" rx="14" fill="#3DDC97" stroke="#0003"/>
+  <text x="982" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">moss</text>
+  <text x="982" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#3DDC97</text><rect x="1046" y="20" width="100" height="200" rx="14" fill="#FF5A6E" stroke="#0003"/>
+  <text x="1096" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">red</text>
+  <text x="1096" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#FF5A6E</text><rect x="1160" y="20" width="100" height="200" rx="14" fill="#FFF4E0" stroke="#0003"/>
+  <text x="1210" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">cream</text>
+  <text x="1210" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#FFF4E0</text><rect x="1274" y="20" width="100" height="200" rx="14" fill="#120B06" stroke="#0003"/>
+  <text x="1324" y="252" text-anchor="middle" font-family="'Inter Display','Inter',Arial,sans-serif" font-weight="700" font-size="17" fill="#222">ink</text>
+  <text x="1324" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" fill="#555">#120B06</text></svg>
