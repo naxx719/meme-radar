@@ -240,6 +240,53 @@ assets["meme-3am"] = svg(
   nightBg(1200, 1200)
 );
 
+// 7b. More memes
+const caption = (x, y, size, text) =>
+  `<text x="${x}" y="${y}" text-anchor="middle" font-family="${FONT}" font-weight="900" font-size="${size}" fill="${C.cream}" stroke="${C.ink}" stroke-width="10" paint-order="stroke">${text}</text>`;
+assets["meme-eyes-vs-brain"] = svg(
+  1200,
+  1200,
+  `${caption(600, 130, 76, "size comparison")}
+   <g transform="translate(345 220)">${tarsi({ pupil: 30 })}</g>
+   <circle cx="517" cy="470" r="104" fill="none" stroke="${C.moss}" stroke-width="8" stroke-dasharray="18 12"/>
+   <line x1="300" y1="400" x2="430" y2="430" stroke="${C.moss}" stroke-width="6" stroke-linecap="round"/>
+   <ellipse cx="600" cy="920" rx="104" ry="86" fill="${C.pink}" stroke="${C.ink}" stroke-width="7"/>
+   <path d="M530 900 q25 -35 50 0 q25 35 50 0 q20 -25 30 -5 M540 950 q30 -20 60 0 q30 20 60 0" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
+   ${caption(190, 390, 48, "one (1) eye")}
+   ${caption(600, 800, 48, "his entire brain")}
+   ${caption(600, 1140, 56, "he's just like us")}`,
+  nightBg(1200, 1200)
+);
+assets["meme-dev-when-moon"] = svg(
+  1200,
+  1200,
+  `${caption(600, 150, 64, "someone in the chat:")}
+   ${caption(600, 240, 80, "\"dev when moon\"")}
+   <g transform="translate(225 330) scale(1.47)">${tarsi({ lid: 0.45, mouth: "flat", look: [18, 10] })}</g>
+   ${caption(600, 1150, 96, "sir.")}`,
+  nightBg(1200, 1200)
+);
+// Tarsi Facts card series (Mon/Fri posts)
+const FACT_CARDS = [
+  ["Each of his eyes is about", "as big as his whole brain."],
+  ["He can't move his eyes.", "He turns his whole head instead."],
+  ["He can turn his head", "almost 180° each way."],
+  ["He's nocturnal.", "Does his best work at 3am."],
+];
+FACT_CARDS.forEach(([a, b], i) => {
+  assets[`fact-card-0${i + 1}`] = svg(
+    1200,
+    675,
+    `<rect x="40" y="40" width="1120" height="595" rx="32" fill="#ffffff0d" stroke="${C.amber}" stroke-width="4"/>
+     <text x="90" y="150" font-family="${FONT}" font-weight="900" font-size="44" fill="${C.amber}">TARSI FACT #${i + 1}</text>
+     <text x="90" y="300" font-family="${FONT}" font-weight="800" font-size="60" fill="${C.cream}">${a}</text>
+     <text x="90" y="380" font-family="${FONT}" font-weight="800" font-size="60" fill="${C.cream}">${b}</text>
+     <text x="90" y="590" font-family="${FONT}" font-weight="700" font-size="34" fill="${C.furLight}">$TARSI · the tarsier who never blinks</text>
+     <g transform="translate(900 395) scale(0.48)">${tarsi({ hands: false, pupil: 34 })}</g>`,
+    nightBg(1200, 675)
+  );
+});
+
 // 8. Brand colour swatch sheet
 const sw = Object.entries(C);
 assets["palette"] = svg(

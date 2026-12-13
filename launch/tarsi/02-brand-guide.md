@@ -47,6 +47,8 @@
 | `sticker-01…08.png` | 512×512 transparent | Telegram sticker pack (@Stickers bot), reaction images |
 | `post-announcement.png` | 1200×675 | Launch tweet (paste the CA in the SVG first) |
 | `meme-3am.png` | 1200×1200 | First meme / pinned community template |
+| `meme-eyes-vs-brain.png`, `meme-dev-when-moon.png` | 1200×1200 | Memes for the calendar |
+| `fact-card-01…04.png` | 1200×675 | Tarsi Facts series (Mon/Fri) |
 | `palette.png` | n/a | Reference |
 
 ![stickers](assets/png/sticker-sheet.png)

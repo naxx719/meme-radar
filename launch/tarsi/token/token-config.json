@@ -1,0 +1,35 @@
+{
+  "_comment": "Prepared launch configuration for $TARSI. Filled into pump.fun's create form by the owner on launch day. Contains NO keys. Signing happens only in the owner's wallet.",
+  "chain": "solana",
+  "venue": "pump.fun",
+  "fallbackVenue": "bonk.fun",
+  "name": "Tarsi",
+  "symbol": "TARSI",
+  "description": "The tarsier who never blinks. Eyes bigger than his brain. Fair launch on Solana: no presale, no team bags, no promises. Only stare. 👁️👁️",
+  "image": "../assets/png/token-icon.png",
+  "banner": "../assets/png/dex-header.png",
+  "links": {
+    "x": "TODO: https://x.com/<handle>",
+    "telegram": "TODO: https://t.me/<group>",
+    "website": "TODO (optional)"
+  },
+  "supply": 1000000000,
+  "decimals": 6,
+  "mintAuthority": "revoked (pump.fun standard)",
+  "freezeAuthority": "revoked (pump.fun standard)",
+  "presale": false,
+  "teamAllocationPct": 0,
+  "devBuy": {
+    "decisionBy": "owner",
+    "recommendedPct": "1-2",
+    "recommendedSol": "0.3-0.6",
+    "disclosure": "Announced in the launch tweet; held at least 30 days"
+  },
+  "launchWallet": {
+    "type": "fresh wallet used only for this launch",
+    "publicKey": "TODO: owner fills in the PUBLIC address only (never the seed phrase or private key)",
+    "fundWith": "only network fees (~0.05 SOL) plus the chosen dev buy"
+  },
+  "proposedLaunch": "2027-01-13T15:00:00Z",
+  "maxAllowedSpendWithoutNewApproval": "0 SOL"
+}

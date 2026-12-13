@@ -1,0 +1,11 @@
+{
+  "name": "Tarsi",
+  "symbol": "TARSI",
+  "description": "The tarsier who never blinks. Eyes bigger than his brain. Fair launch on Solana: no presale, no team bags, no promises. Only stare. 👁️👁️",
+  "image": "TODO: IPFS/Arweave URI of token-icon.png (pump.fun uploads this automatically)",
+  "showName": true,
+  "twitter": "TODO",
+  "telegram": "TODO",
+  "website": "TODO",
+  "properties": { "files": [{ "uri": "TODO", "type": "image/png" }], "category": "image" }
+}
