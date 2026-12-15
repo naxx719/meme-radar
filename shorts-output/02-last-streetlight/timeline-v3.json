@@ -1,0 +1,542 @@
+{
+ "total": 71.537,
+ "fps": 30,
+ "phrases": [
+  {
+   "scene": "hook",
+   "i": 0,
+   "text": "In this town, the streetlights go out at exactly eleven eleven every night.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/hook_0.wav",
+   "dur": 3.361291666666667,
+   "start": 0.2,
+   "end": 3.561
+  },
+  {
+   "scene": "hook",
+   "i": 1,
+   "text": "And you do not want to be outside when the last one does.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/hook_1.wav",
+   "dur": 2.1147916666666666,
+   "start": 4.693,
+   "end": 6.808
+  },
+  {
+   "scene": "rule",
+   "i": 0,
+   "text": "It starts at the far end of Main Street.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/rule_0.wav",
+   "dur": 1.5607083333333334,
+   "start": 7.913,
+   "end": 9.474
+  },
+  {
+   "scene": "rule",
+   "i": 1,
+   "text": "One light. Then the next. Then the next.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/rule_1.wav",
+   "dur": 1.6030833333333334,
+   "start": 10.097,
+   "end": 11.7
+  },
+  {
+   "scene": "rule",
+   "i": 2,
+   "text": "Everyone has to be home before it reaches their door.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/rule_2.wav",
+   "dur": 2.327,
+   "start": 12.476,
+   "end": 14.803
+  },
+  {
+   "scene": "dale",
+   "i": 0,
+   "text": "Nobody knows what happens if you're not.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/dale_0.wav",
+   "dur": 1.6598333333333333,
+   "start": 16.027,
+   "end": 17.687
+  },
+  {
+   "scene": "dale",
+   "i": 1,
+   "text": "Old Mr. Dale says he saw it once, back in nineteen eighty-seven.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/dale_1.wav",
+   "dur": 3.1062083333333335,
+   "start": 18.265,
+   "end": 21.371
+  },
+  {
+   "scene": "dale",
+   "i": 2,
+   "text": "He hasn't said a single word since.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/dale_2.wav",
+   "dur": 1.4486666666666668,
+   "start": 22.682,
+   "end": 24.131
+  },
+  {
+   "scene": "dale",
+   "i": 3,
+   "text": "He just stares at the lamps... and locks his door before dark.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/dale_3.wav",
+   "dur": 2.6138333333333335,
+   "start": 24.751,
+   "end": 27.365
+  },
+  {
+   "scene": "bus",
+   "i": 0,
+   "text": "Tonight, I missed the last bus.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/bus_0.wav",
+   "dur": 1.216125,
+   "start": 28.724,
+   "end": 29.94
+  },
+  {
+   "scene": "bus",
+   "i": 1,
+   "text": "It's eleven oh nine.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/bus_1.wav",
+   "dur": 0.933875,
+   "start": 30.663,
+   "end": 31.597
+  },
+  {
+   "scene": "bus",
+   "i": 2,
+   "text": "And I'm six blocks from home.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/bus_2.wav",
+   "dur": 1.2609166666666667,
+   "start": 32.003,
+   "end": 33.264
+  },
+  {
+   "scene": "bus",
+   "i": 3,
+   "text": "Six blocks. Two minutes. I can make it.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/bus_3.wav",
+   "dur": 1.6672916666666666,
+   "start": 33.968,
+   "end": 35.635
+  },
+  {
+   "scene": "start",
+   "i": 0,
+   "text": "Eleven eleven.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/start_0.wav",
+   "dur": 0.7992916666666666,
+   "start": 36.945,
+   "end": 37.744
+  },
+  {
+   "scene": "start",
+   "i": 1,
+   "text": "Behind me, the lights start going out.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/start_1.wav",
+   "dur": 1.582125,
+   "start": 38.383,
+   "end": 39.965
+  },
+  {
+   "scene": "start",
+   "i": 2,
+   "text": "Click. Click. Click.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/start_2.wav",
+   "dur": 0.8509583333333334,
+   "start": 40.819,
+   "end": 41.67
+  },
+  {
+   "scene": "run",
+   "i": 0,
+   "text": "I run.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/run_0.wav",
+   "dur": 0.5146666666666667,
+   "start": 42.416,
+   "end": 42.931
+  },
+  {
+   "scene": "run",
+   "i": 1,
+   "text": "Past the bakery. Past the old bus stop.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/run_1.wav",
+   "dur": 1.8575416666666666,
+   "start": 43.39,
+   "end": 45.248
+  },
+  {
+   "scene": "run",
+   "i": 2,
+   "text": "Three lights left.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/run_2.wav",
+   "dur": 0.84275,
+   "start": 46.194,
+   "end": 47.037
+  },
+  {
+   "scene": "run",
+   "i": 3,
+   "text": "Two.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/run_3.wav",
+   "dur": 0.43233333333333335,
+   "start": 48.079,
+   "end": 48.511
+  },
+  {
+   "scene": "run",
+   "i": 4,
+   "text": "My porch light is still on. My front door is right there.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/run_4.wav",
+   "dur": 2.6170833333333334,
+   "start": 49.119,
+   "end": 51.736
+  },
+  {
+   "scene": "run",
+   "i": 5,
+   "text": "One.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/run_5.wav",
+   "dur": 0.41825,
+   "start": 53.235,
+   "end": 53.653
+  },
+  {
+   "scene": "door",
+   "i": 0,
+   "text": "I grab the handle.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/door_0.wav",
+   "dur": 0.90125,
+   "start": 54.488,
+   "end": 55.389
+  },
+  {
+   "scene": "door",
+   "i": 1,
+   "text": "It's locked.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/door_1.wav",
+   "dur": 0.635,
+   "start": 56.357,
+   "end": 56.992
+  },
+  {
+   "scene": "voice",
+   "i": 0,
+   "text": "And then, from inside my house...",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/voice_0.wav",
+   "dur": 1.4515833333333332,
+   "start": 58.177,
+   "end": 59.629
+  },
+  {
+   "scene": "voice",
+   "i": 1,
+   "text": "I hear my own voice.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/voice_1.wav",
+   "dur": 1.051,
+   "start": 60.751,
+   "end": 61.802
+  },
+  {
+   "scene": "voice",
+   "i": 2,
+   "text": "Go away. We're all home already.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/voice_2.wav",
+   "dur": 1.5266666666666666,
+   "start": 62.964,
+   "end": 64.491
+  },
+  {
+   "scene": "cta",
+   "i": 0,
+   "text": "Would you knock again?",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/cta_0.wav",
+   "dur": 0.9276666666666666,
+   "start": 66.33,
+   "end": 67.258
+  },
+  {
+   "scene": "cta",
+   "i": 1,
+   "text": "Like, comment, and subscribe if you want a part two!",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep2b/audio_sq/cta_1.wav",
+   "dur": 2.128791666666667,
+   "start": 67.608,
+   "end": 69.737
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "phr": [
+    [
+     0.2,
+     4.293
+    ],
+    [
+     4.693,
+     7.313
+    ]
+   ],
+   "start": 0,
+   "end": 7.83342916111405,
+   "cut": [
+    null,
+    4.638898207787013
+   ]
+  },
+  {
+   "id": "rule",
+   "phr": [
+    [
+     7.913,
+     9.747
+    ],
+    [
+     10.097,
+     12.026
+    ],
+    [
+     12.476,
+     15.327
+    ]
+   ],
+   "start": 7.83342916111405,
+   "end": 15.819756544431645,
+   "cut": [
+    null,
+    2.3958982149952783,
+    4.791796429990556
+   ]
+  },
+  {
+   "id": "dale",
+   "phr": [
+    [
+     16.027,
+     17.965
+    ],
+    [
+     18.265,
+     22.182
+    ],
+    [
+     22.682,
+     24.351
+    ],
+    [
+     24.751,
+     27.974
+    ]
+   ],
+   "start": 15.819756544431645,
+   "end": 28.597880357739793,
+   "cut": [
+    null,
+    2.3958982149952774,
+    6.389061906654074,
+    8.784960121649352
+   ]
+  },
+  {
+   "id": "bus",
+   "phr": [
+    [
+     28.724,
+     30.213
+    ],
+    [
+     30.663,
+     31.653
+    ],
+    [
+     32.003,
+     33.518
+    ],
+    [
+     33.968,
+     36.045
+    ]
+   ],
+   "start": 28.597880357739793,
+   "end": 36.584207741057384,
+   "cut": [
+    null,
+    1.5972654766635195,
+    3.194530953327039,
+    5.191112799156432
+   ]
+  },
+  {
+   "id": "start",
+   "phr": [
+    [
+     36.945,
+     37.833
+    ],
+    [
+     38.383,
+     40.319
+    ],
+    [
+     40.819,
+     41.816
+    ]
+   ],
+   "start": 36.584207741057384,
+   "end": 42.1746369093797,
+   "cut": [
+    null,
+    1.597265476663516,
+    3.9931636916587934
+   ]
+  },
+  {
+   "id": "run",
+   "phr": [
+    [
+     42.416,
+     42.99
+    ],
+    [
+     43.39,
+     45.644
+    ],
+    [
+     46.194,
+     47.179
+    ],
+    [
+     48.079,
+     48.519
+    ],
+    [
+     49.119,
+     52.235
+    ],
+    [
+     53.235,
+     53.688
+    ]
+   ],
+   "start": 42.1746369093797,
+   "end": 54.15412798435609,
+   "cut": [
+    null,
+    0.7986327383317544,
+    3.9931636916587934,
+    5.590429168322316,
+    6.389061906654071,
+    11.180858336644626
+   ]
+  },
+  {
+   "id": "door",
+   "phr": [
+    [
+     54.488,
+     55.457
+    ],
+    [
+     56.357,
+     57.077
+    ]
+   ],
+   "start": 54.15412798435609,
+   "end": 57.348658937683126,
+   "cut": [
+    null,
+    1.597265476663516
+   ]
+  },
+  {
+   "id": "voice",
+   "phr": [
+    [
+     58.177,
+     59.851
+    ],
+    [
+     60.751,
+     61.964
+    ],
+    [
+     62.964,
+     64.73
+    ]
+   ],
+   "start": 57.348658937683126,
+   "end": 65.33498632100071,
+   "cut": [
+    null,
+    3.194530953327039,
+    5.590429168322316
+   ]
+  },
+  {
+   "id": "cta",
+   "phr": [
+    [
+     66.33,
+     67.258
+    ],
+    [
+     67.608,
+     69.737
+    ]
+   ],
+   "start": 65.33498632100071,
+   "end": 71.537,
+   "cut": [
+    null,
+    2.3958982149952845
+   ]
+  }
+ ],
+ "ev": {
+  "rule_clicks": [
+   10.529208333333331,
+   11.252520833333332,
+   11.975833333333332
+  ],
+  "start_clicks": [
+   40.839000000000006,
+   41.171291666666676,
+   41.50358333333334
+  ],
+  "hook_does": 7.121794715447154,
+  "hook_0": 0.2,
+  "hook_1": 4.693,
+  "rule_0": 7.913,
+  "rule_1": 10.097,
+  "rule_2": 12.476,
+  "dale_0": 16.027,
+  "dale_1": 18.265,
+  "dale_2": 22.682,
+  "dale_3": 24.751,
+  "bus_0": 28.724,
+  "bus_1": 30.663,
+  "bus_2": 32.003,
+  "bus_3": 33.968,
+  "start_0": 36.945,
+  "start_1": 38.383,
+  "start_2": 40.819,
+  "run_0": 42.416,
+  "run_1": 43.39,
+  "run_2": 46.194,
+  "run_3": 48.079,
+  "run_4": 49.119,
+  "run_5": 53.235,
+  "door_0": 54.488,
+  "door_1": 56.357,
+  "voice_0": 58.177,
+  "voice_1": 60.751,
+  "voice_2": 62.964,
+  "cta_0": 66.33,
+  "cta_1": 67.608
+ },
+ "song_offset": 0.325,
+ "beat": [
+  0.9707345161282163,
+  0.7986327383317593
+ ]
+}
