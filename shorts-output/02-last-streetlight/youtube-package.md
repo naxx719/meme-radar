@@ -30,7 +30,7 @@ Fictional story · animated with AI narration
 > 🔦 Plot twist theory: who do YOU think is inside the house? Wrong answers only 👇
 
 ## Thumbnail / cover
-`thumbnail.jpg`: the kid at the green front door under the last streetlight, a red "11:11" and the text **"DON'T BE OUTSIDE."**
+`thumbnail.jpg`: the dark silhouette standing in the glowing window, with **"WHO'S INSIDE MY HOUSE?"** and a red **"11:11"**.
 
 ## Upload settings
 - Category: Film & Animation · Not made for kids (mild suspense)
