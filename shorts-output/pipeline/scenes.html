@@ -349,13 +349,13 @@ S.light=(t,s,f)=>{spaceReset();const a=s.P[1][0]-.1;
   camLook(V(lerp(18,24,lt/d),14,90),V(26,0,0),50);
   setHud(`<div class="k">LAST SUNLIGHT ARRIVES IN</div><div class="big gold">${mmss(lerp(380,12,ease(lt/d)))}</div><div class="k">150,000,000 KM TO GO</div>`,1)}
  return a>t?'space':'space'};
-S.black=(t,s,f)=>{const bo=s.P[1][0]+.62, b=s.P[2][0]-.12;const dark=t>=bo;
+S.black=(t,s,f)=>{const bo=TL.blackout?TL.blackout-s.start:s.P[1][0]+.62, b=s.P[2][0]-.12;const dark=t>=bo;
  const lampOn=(seed)=>dark?ss(bo+.35+seed*.8,bo+.5+seed*.8,t)*(1-.6*((Math.floor((t-bo)*18+seed*9)%3==0)&&t<bo+1.4?1:0)):0;
  townState({day:dark?0:1,sunGone:dark,t:t+12,walk:dark?0:1,walkT:dark?bo+12:t+12,lookUp:dark?ss(bo+.3,bo+1.4,t):0,scared:true,lamps:lampOn,windows:dark?ss(bo+.8,bo+2.5,t):0,fogFar:120});
  if(t<b){const k=t/b;camLook(V(2.5,2.2,14-k*3),V(-2,3.2,-20),50);if(dark&&t<bo+.25)shake(f,.25)}
  else{const k=(t-b)/(s.d-b);camLook(V(0,3.5+k*.5,28-k*5),V(0,4,-30),55)}
  flash.style.opacity=dark&&t<bo+.08?.0:0;black.style.opacity=dark&&t<bo+.05?1:0;
- const left=Math.max(0,bo-t);setHud(dark?'':`<div class="k">LIGHT ARRIVES IN</div><div class="big ${left<3?'red':''}">${mmss(left)}</div>`,dark?0:1);return 'town'};
+ const el=Math.min(500,Math.floor(500-(bo-.45-t)+1e-6));setHud(dark?'':`<div class="k">TIME SINCE THE SUN VANISHED</div><div class="big ${el>=500?'red':''}">${String(Math.floor(el/60)).padStart(2,'0')}:${String(el%60).padStart(2,'0')}</div>`,dark?0:1);return 'town'};
 S.moon=(t,s,f)=>{spaceReset();townState({day:0,sunGone:true,t:40,walk:0,lamps:1,windows:1,lookUp:1});
  // render moon in town sky via a sprite-like disc positioned far away
  if(!tm.moonDisc){const tex=sm.moon.material.map;tm.moonDisc=new THREE.Mesh(new THREE.SphereGeometry(55,64,32),new THREE.MeshBasicMaterial({map:tex,fog:false}));town.add(tm.moonDisc);
@@ -429,7 +429,7 @@ S.cta=(t,s,f)=>{const end=s.d;townState({day:1,t:t+30,steam:1,lamps:0,windows:0,
  black.style.opacity=t>end-.08?1:0;return 'town'};
 
 window.renderFrame=(frame)=>{const T=frame/TL.fps;const i=TL.scenes.findIndex(s=>T>=s.start&&T<s.end);const sc=TL.scenes[i<0?TL.scenes.length-1:i];
- const s={d:sc.end-sc.start,P:sc.phr.map(p=>[p[0]-sc.start,p[1]-sc.start])};
+ const s={start:sc.start,d:sc.end-sc.start,P:sc.phr.map(p=>[p[0]-sc.start,p[1]-sc.start])};
  flash.style.opacity=0;black.style.opacity=0;cta.style.opacity=0;composers.space.b.strength=.55;
  const w=S[sc.id](T-sc.start,s,frame);
  composers[w].b.strength=w==='town'?(tm.day>.5?.3:.4):composers.space.b.strength;

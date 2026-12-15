@@ -27,7 +27,7 @@ for p in T['phrases']:
     put(nar,a,p['start'])
 # ---------------- MUSIC (D minor)
 mus=np.zeros(n)
-blackout=P['black_1']['start']+.62
+blackout=T.get('blackout',P['black_1']['start']+.62)
 turn=SC['turn']['start'];twist=SC['twist']['start'];cta=SC['cta']['start']
 def intensity(tt):  # tension curve 0..1
     k=np.interp(tt,[0,1.1,1.3,4,10,15,blackout,blackout+.1,27,36,46,52,58,63,turn+.3,twist,70,75,D-.3,D],
