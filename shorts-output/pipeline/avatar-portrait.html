@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const Q=new URLSearchParams(location.search);const BG=Q.get('bg')||'black';const S=1080;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(S,S);R.setPixelRatio(1);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;document.body.appendChild(R.domElement);
+const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(+(Q.get('fov')||32),1,.1,200);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.38,clearcoat:.5,clearcoatRoughness:.3,...o});
+const RB=(w,h,d,r=.12)=>new RoundedBoxGeometry(w,h,d,4,r);
+const skin=M(0xf2c79f,{roughness:.45}),sweat=M(0x2f8f3e),rib=M(0x24722f),hairM=M(0x3fbf4a,{roughness:.32,clearcoat:.8}),hairD=M(0x2f9e3a,{roughness:.35,clearcoat:.8}),zipM=M(0xc8ccd0,{roughness:.3}),pantM=M(0x5d646e);
+const mesh=(g,m,p,par)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);o.castShadow=o.receiveShadow=true;par.add(o);return o};
+const man=new THREE.Group();sc.add(man);
+// torso
+const torso=new THREE.Group();man.add(torso);mesh(RB(2,2,1,.14),sweat,[0,0,0],torso);
+mesh(RB(1.2,.28,1.06,.1),rib,[0,1.0,0],torso);mesh(RB(2.04,.26,1.04,.1),rib,[0,-.92,0],torso);
+mesh(new THREE.BoxGeometry(.09,1.75,.04),zipM,[0,-.05,.52],torso);mesh(RB(.16,.26,.07,.03),zipM,[0,.68,.56],torso);
+mesh(RB(1,1.2,1,.12),pantM,[-.5,-1.6,0],torso);mesh(RB(1,1.2,1,.12),pantM,[.5,-1.6,0],torso);
+// head
+const headP=new THREE.Group();headP.position.set(0,1.05,0);man.add(headP);const head=new THREE.Group();head.position.y=.62;headP.add(head);
+mesh(RB(1.18,1.18,1.18,.2),skin,[0,0,0],head);
+const fc=document.createElement('canvas');fc.width=fc.height=512;const x=fc.getContext('2d');x.fillStyle='#111';
+for(const ex of[180,332]){x.beginPath();x.ellipse(ex,215,22,40,0,0,7);x.fill()}
+x.strokeStyle='#111';x.lineWidth=20;x.lineCap='round';x.beginPath();x.arc(256,250,105,.22*Math.PI,.78*Math.PI);x.stroke();
+const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.0),new THREE.MeshBasicMaterial({map:ft,transparent:true}));face.position.set(0,-.05,.595);head.add(face);
+// hair: base cap + many spikes
+mesh(RB(1.28,.42,1.28,.18),hairM,[0,.5,-.02],head);
+let sd=3;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const spike=(p,rot,len,w,m)=>{const g=new THREE.ConeGeometry(w,len,4);g.translate(0,len/2,0);g.scale(1,1,.55);const o=new THREE.Mesh(g,m);o.position.set(...p);o.rotation.set(...rot);o.castShadow=true;head.add(o)};
+const HS=[
+ // [x,z,tiltX,tiltZ,len,width]  top crown, pointing up and swept back/right
+ [-.35,.25,-.15,.35,.8,.26],[0,.3,-.2,.05,.9,.27],[.35,.25,-.15,-.3,.85,.26],
+ [-.42,-.1,-.4,.5,.85,.27],[-.1,-.05,-.45,.15,1.0,.28],[.25,-.05,-.4,-.25,.95,.28],[.5,-.1,-.35,-.6,.8,.26],
+ [-.3,-.4,-.8,.35,.8,.27],[.05,-.42,-.85,0,.85,.27],[.38,-.4,-.8,-.35,.8,.27],
+ // fringe over forehead, pointing forward-down-ish
+ [-.42,.52,.95,.35,.55,.2],[-.14,.55,1.05,.1,.6,.2],[.14,.55,1.05,-.1,.58,.2],[.42,.52,.95,-.35,.55,.2],
+ // sides
+ [-.6,.2,0,1.15,.55,.2],[-.6,-.25,-.3,1.1,.55,.2],[.6,.2,0,-1.15,.55,.2],[.6,-.25,-.3,-1.1,.55,.2]];
+HS.forEach(([px,pz,tx,tz,len,w],i)=>spike([px,.55,pz],[tx,.2*(i%3-1),tz],len,w,i%2?hairM:hairD));
+// arms
+const arm=(side,rx,rz,ry=0)=>{const p=new THREE.Group();p.position.set(side*1.5,.75,0);p.rotation.set(rx,ry,rz);man.add(p);
+ mesh(RB(1,1.75,1,.13),sweat,[0,-.75,0],p);mesh(RB(1.04,.24,1.04,.1),rib,[0,-1.55,0],p);mesh(RB(.9,.62,.9,.2),skin,[0,-1.95,0],p);return p};
+arm(1,0,.1);const big=arm(-1,0,0,0);{const d=new THREE.Vector3(...(Q.get('dir')||'-.35,.6,.72').split(',').map(Number)).normalize();big.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),d);big.rotateY(+(Q.get('twist')||0))}
+man.rotation.y=+(Q.get('ry')||.32);headP.rotation.set(-.05,-.12,.05);
+// lights
+sc.add(new THREE.HemisphereLight(0xffffff,0x333333,.9));
+const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(-4,6,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);sc.add(key);
+const rim=new THREE.DirectionalLight(BG==='meadow'?0xfff0c0:0xdfffe8,BG==='meadow'?4.5:3);rim.position.set(5,6,-6);sc.add(rim);
+const rim2=new THREE.DirectionalLight(0xffffff,1.5);rim2.position.set(-6,2,-5);sc.add(rim2);
+if(BG==='meadow'){const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');
+ let gr=g.createLinearGradient(0,0,0,1024);gr.addColorStop(0,'#5fb0ff');gr.addColorStop(.55,'#cfe9ff');gr.addColorStop(.62,'#ffe9b8');g.fillStyle=gr;g.fillRect(0,0,1024,1024);
+ const sx=+(Q.get('sx')||700),sy=+(Q.get('sy')||300);gr=g.createRadialGradient(sx,sy,0,sx,sy,520);gr.addColorStop(0,'rgba(255,255,240,1)');gr.addColorStop(.12,'rgba(255,240,190,.95)');gr.addColorStop(.45,'rgba(255,220,140,.35)');gr.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=gr;g.fillRect(0,0,1024,1024);
+ g.filter='blur(14px)';g.fillStyle='#7cc35a';g.beginPath();g.moveTo(0,640);g.quadraticCurveTo(300,560,600,630);g.quadraticCurveTo(850,690,1024,600);g.lineTo(1024,1024);g.lineTo(0,1024);g.fill();
+ g.fillStyle='#4f9e36';g.beginPath();g.moveTo(0,760);g.quadraticCurveTo(500,690,1024,770);g.lineTo(1024,1024);g.lineTo(0,1024);g.fill();
+ g.filter='blur(3px)';for(let i=0;i<900;i++){const X=rnd()*1024,Y=780+rnd()*260;g.strokeStyle=`hsl(${95+rnd()*25},${50+rnd()*20}%,${28+rnd()*20}%)`;g.lineWidth=3+rnd()*4;g.beginPath();g.moveTo(X,Y);g.lineTo(X+(rnd()-.5)*30,Y-30-rnd()*50);g.stroke()}
+ gr=g.createRadialGradient(sx,sy,0,sx,sy,700);gr.addColorStop(0,'rgba(255,230,160,.35)');gr.addColorStop(1,'rgba(255,230,160,0)');g.filter='none';g.fillStyle=gr;g.fillRect(0,0,1024,1024);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;sc.background=t}
+else sc.background=new THREE.Color(0x000000);
+cam.position.set(+(Q.get('cx')||-.6),+(Q.get('cy')||1.6),+(Q.get('cz')||8.2));cam.lookAt(+(Q.get('tx')||-.35),+(Q.get('ty')||1.25),0);
+R.render(sc,cam);window.done=true;
+</script></body></html>
