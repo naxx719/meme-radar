@@ -1,0 +1,75 @@
+[
+ {
+  "id": "hook",
+  "text": [
+   "In this town, the streetlights go out at exactly eleven eleven every night.",
+   "And you do not want to be outside when the last one does."
+  ]
+ },
+ {
+  "id": "rule",
+  "text": [
+   "It starts at the far end of Main Street.",
+   "One light. Then the next. Then the next.",
+   "Everyone has to be home before it reaches their door."
+  ]
+ },
+ {
+  "id": "dale",
+  "text": [
+   "Nobody knows what happens if you're not.",
+   "Old Mr. Dale says he saw it once, back in nineteen eighty-seven.",
+   "He hasn't said a single word since.",
+   "He just stares at the lamps... and locks his door before dark."
+  ]
+ },
+ {
+  "id": "bus",
+  "text": [
+   "Tonight, I missed the last bus.",
+   "It's eleven oh nine.",
+   "And I'm six blocks from home.",
+   "Six blocks. Two minutes. I can make it."
+  ]
+ },
+ {
+  "id": "start",
+  "text": [
+   "Eleven eleven.",
+   "Behind me, the lights start going out.",
+   "Click. Click. Click."
+  ]
+ },
+ {
+  "id": "run",
+  "text": [
+   "I run.",
+   "Past the bakery. Past the old bus stop.",
+   "Three lights left.",
+   "Two.",
+   "My porch light is still on. My front door is right there.",
+   "One."
+  ]
+ },
+ {
+  "id": "door",
+  "text": [
+   "I grab the handle.",
+   "It's locked."
+  ]
+ },
+ {
+  "id": "voice",
+  "text": [
+   "And then, from inside my house...",
+   "I hear my own voice.",
+   "Go away. We're all home already."
+  ]
+ },
+ {
+  "id": "cta",
+  "text": [
+   "Would you knock again?"
+  ]
+ }
+]
