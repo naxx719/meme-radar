@@ -1,0 +1,69 @@
+[
+ {
+  "id": "hook",
+  "text": [
+   "In this town, the sun went out at exactly twelve o'clock noon.",
+   "And for eight minutes... nobody noticed.",
+   "Because the sun's last light was still on its way."
+  ]
+ },
+ {
+  "id": "noon",
+  "text": [
+   "Kids were walking to school. The bakery smelled like fresh bread.",
+   "Then the clock hit twelve oh eight.",
+   "And the sky went black."
+  ]
+ },
+ {
+  "id": "dark",
+  "text": [
+   "Not like a sunset. Like someone flipped a switch.",
+   "Birds stopped singing. Cars stopped in the middle of the road.",
+   "The moon vanished too.",
+   "But Jupiter kept shining... for another hour."
+  ]
+ },
+ {
+  "id": "lights",
+  "text": [
+   "The streetlights clicked on.",
+   "Everyone ran inside and locked their doors.",
+   "Except old Mr. Dale. He just sat on his porch... and counted."
+  ]
+ },
+ {
+  "id": "frost",
+  "text": [
+   "By midnight, frost covered every window.",
+   "In the middle of July.",
+   "You could see your breath... indoors."
+  ]
+ },
+ {
+  "id": "morning",
+  "text": [
+   "Twenty-four hours of darkness.",
+   "At noon the next day...",
+   "the sun came back.",
+   "Exactly where it left."
+  ]
+ },
+ {
+  "id": "twist",
+  "text": [
+   "Everyone cheered and ran outside.",
+   "But Mr. Dale was still counting.",
+   "Because he knew something we didn't.",
+   "Sunlight takes eight minutes to reach us.",
+   "So the sun we're looking at right now...",
+   "could already be gone again."
+  ]
+ },
+ {
+  "id": "cta",
+  "text": [
+   "Would you go outside?"
+  ]
+ }
+]
