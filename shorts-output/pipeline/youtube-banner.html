@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><style>@font-face{font-family:C;src:url(CapBlack.ttf)}body{margin:0}canvas{display:block}</style></head><body><canvas id=c width=2560 height=1440></canvas><script>
+(async()=>{await document.fonts.load('100px C');const img=new Image();img.src='char.png';await img.decode();
+const c=document.getElementById('c'),x=c.getContext('2d');const W=2560,H=1440;let sd=17;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const glow=(X,Y,R,col,a)=>{const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R)};
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#050714');g.addColorStop(.45,'#101a3a');g.addColorStop(.62,'#2a1f4a');g.addColorStop(.72,'#3a2340');g.addColorStop(1,'#07060a');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let i=0;i<600;i++){x.fillStyle=`rgba(255,255,255,${r()*.8})`;const s=r()*2.6;x.fillRect(r()*W,r()*H*.6,s,s)}
+// moon
+const mx=2280,my=380;glow(mx,my,420,'rgba(255,235,190,A)',.35);x.fillStyle='#f3e6c4';x.beginPath();x.arc(mx,my,120,0,7);x.fill();x.fillStyle='rgba(180,160,130,.35)';for(const[a,b,s]of[[-35,-25,22],[30,20,16],[-10,45,12],[45,-45,10]]){x.beginPath();x.arc(mx+a,my+b,s,0,7);x.fill()}
+// skyline layers
+const layer=(base,minH,maxH,col,lit,seed)=>{sd=seed;let X=-40;while(X<W){const w=90+r()*170,h=minH+r()*(maxH-minH);x.fillStyle=col;x.fillRect(X,base-h,w,h+400);
+ for(let yy=base-h+22;yy<base-30;yy+=34)for(let xx=X+14;xx<X+w-22;xx+=26)if(r()<lit){x.fillStyle=`rgba(255,${180+r()*60},${90+r()*40},${.5+r()*.5})`;x.fillRect(xx,yy,12,17)}
+ X+=w+r()*14}};
+layer(1000,250,520,'#0c1226',.12,5);layer(1060,150,380,'#080b18',.25,9);
+// street + lamps
+x.fillStyle='#07070b';x.fillRect(0,1040,W,400);x.fillStyle='#1a1712';x.fillRect(0,1040,W,22);
+for(let L=120;L<W;L+=420){x.fillStyle='#14121a';x.fillRect(L,800,12,250);x.fillRect(L,800,70,10);x.globalCompositeOperation='lighter';glow(L+66,812,150,'rgba(255,180,90,A)',.55);glow(L+66,1045,220,'rgba(255,170,80,A)',.25);x.globalCompositeOperation='source-over';x.fillStyle='#ffe2a8';x.fillRect(L+56,808,22,8)}
+// fog band
+x.globalCompositeOperation='lighter';for(let i=0;i<10;i++)glow(r()*W,1000+r()*60,360,'rgba(120,110,170,A)',.08);x.globalCompositeOperation='source-over';
+// green aura + character (left of safe area)
+const s=.56,cx=440,cy=430;x.globalCompositeOperation='lighter';glow(cx+330,cy+290,460,'rgba(60,200,90,A)',.3);x.globalCompositeOperation='source-over';
+const oc=document.createElement('canvas');oc.width=img.width;oc.height=img.height;const o=oc.getContext('2d');o.drawImage(img,0,0);o.globalCompositeOperation='destination-out';
+const fg=o.createLinearGradient(0,880,0,1080);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(1,'rgba(0,0,0,1)');o.fillStyle=fg;o.fillRect(0,880,img.width,img.height-880);
+x.drawImage(oc,cx,cy,img.width*s,img.height*s);
+// text block right of character
+const tx=1565;x.textAlign='center';x.lineJoin='round';
+x.font='38px C';x.fillStyle='#ffd23c';x.fillText('EVERY TOWN HAS A RULE. EVERY NIGHT HAS A STORY.',tx,566);
+x.font='160px C';x.lineWidth=24;x.strokeStyle='#04140a';x.strokeText('ODD TOWN',tx,730);x.strokeText('TALES',tx,868);
+x.shadowColor='rgba(80,255,120,.7)';x.shadowBlur=40;const tg=x.createLinearGradient(0,600,0,730);tg.addColorStop(0,'#a8ff94');tg.addColorStop(1,'#2fbf4a');x.fillStyle=tg;x.fillText('ODD TOWN',tx,730);
+x.fillStyle='#ffffff';x.shadowColor='rgba(255,255,255,.3)';x.fillText('TALES',tx,868);x.shadowBlur=0;
+x.font='30px C';const pt='NEW STORY EVERY DAY',pw=x.measureText(pt).width+70;x.fillStyle='#ff2a2a';x.beginPath();x.roundRect(tx-pw/2,880,pw,48,24);x.fill();x.fillStyle='#fff';x.fillText(pt,tx,915);
+console.log('title width',(()=>{x.font='168px C';return x.measureText('ODD TOWN').width})());
+// vignette
+g=x.createRadialGradient(W/2,H/2,600,W/2,H/2,1500);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);
+window.done=true})();
+</script></body></html>
