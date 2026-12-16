@@ -1,11 +1,13 @@
 [
- {"id":"recap","text":["Last time, I got locked out of my own house.","And something inside was talking with my voice."]},
- {"id":"dark","text":["Now every light on Main Street is out.","It's so dark, I can't even see my hands.","Then, across the street, one porch light flickers on."]},
- {"id":"dale","text":["It's Mr. Dale's house.","His door is open, and he's waving me inside.","The man who hasn't spoken since nineteen eighty-seven."]},
- {"id":"inside","text":["Every wall is covered in drawings of streetlights.","Hundreds of them. Each one with a name, and a date.","He hands me a note.","The lights don't go out. They leave."]},
- {"id":"truth","text":["Every streetlight in this town used to be a person.","Someone who wasn't home by eleven eleven.","At night, they climb down and look for anyone still outside.","When they find you, they take your place. Your face. Your voice.","And at sunrise, you become the new light."]},
- {"id":"stare","text":["So why does Mr. Dale stare at the lamps every night?","He points at the one in front of my house.","That one is my brother. Nineteen eighty-seven.","Right before eleven eleven, it's the last time he gets to see him.","And tonight, his brother finally made it home.","Mine."]},
- {"id":"twist","text":["Then I notice the newest drawing.","It's the light in front of my house. And the kid standing under it is me.","It's dated nineteen eighty-seven.","Then he writes one more note.","If you knock again before sunrise, it has to let you back in.","I look out the window. The sky is turning orange.","He didn't save me. He kept me busy."]},
- {"id":"end","text":["He opens the door, and pushes me into the street.","The sun comes up, and my hands start to glow.","Across the street, I walk out of my house, and hug Mr. Dale.","Welcome home, brother.","Then the light in front of my house turns on. In broad daylight.","And the new me looks up at it, and smiles."]},
- {"id":"cta","text":["Would you have knocked?","Like, comment, and subscribe for part three!"]}
+ {"id":"recap","text":["Last time, I got locked out of my own house.","And I heard my own voice tell me to go away."]},
+ {"id":"knock","text":["So I did something I've never done before.","I knocked again."]},
+ {"id":"clues","text":["While I wait, I notice things I never noticed before.","There's frost on the door. But I'm not cold.","The bus sign says the last bus ran in nineteen eighty-seven.","And in the window, I can see the whole street behind me.","But I can't see me."]},
+ {"id":"open","text":["Then, the lock clicks.","The door opens. It's Mr. Dale.","The man who hasn't spoken in thirty-nine years looks right at me, and says my name.","D:Eli."]},
+ {"id":"twin","text":["D:It's me. It's Danny.","Danny. My twin brother.","I've walked past my own brother every night for thirty-nine years.","And never recognized him."]},
+ {"id":"flash","text":["And then, I remember.","January, nineteen eighty-seven. The coldest night of the year.","We had a stupid fight. And I missed the last bus.","Mom and Dad were working nights.","K:Go away. We're all home already.","He thought I'd walk to Grandma's.","I didn't. I just sat down, and waited for him to open the door."]},
+ {"id":"saw","text":["D:When I opened the door in the morning, you were sitting right here.","D:Your hand was still up. Like you were about to knock again."]},
+ {"id":"whole","text":["The lights were never chasing me. They go out because I pass them.","Every night at eleven eleven, I run home, and the whole town hides from me.","Nothing happens if you're outside. It's just a kid, trying to get home.","And every night, my brother counts the lights.","D:Three. Two. One.","Then he stands behind this door, and he can't open it."]},
+ {"id":"choice","text":["D:I'm sorry.","D:I'm not leaving you out here alone again.","He doesn't take me inside. He sits down next to me, right where they found me, and holds my hand.","And for the first time in thirty-nine years, I'm not cold."]},
+ {"id":"morning","text":["In the morning, the neighbors found Mr. Dale on his porch.","Frozen. Sitting against his front door, smiling.","His hand held out, like he was holding someone else's."]},
+ {"id":"end","text":["That night, at eleven eleven, every light on Main Street stayed on.","Nobody ever heard the knocking again.","We're all home now."]}
 ]

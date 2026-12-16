@@ -1,43 +1,43 @@
-# The Last Streetlight — Part 2
+# The Last Streetlight: Part 2 (THE ENDING)
 
-**File:** `in-this-town-the-last-streetlight-part-2.mp4` · 1080×1920 · 30 fps · ~1:29 · same Adam-style narrator, same song (cuts on the beat), same characters
+**File:** `in-this-town-the-last-streetlight-part-2-final.mp4` · 1080×1920 · 30 fps · ~1:57
+- Same Adam-style narrator, same song (cuts on the beat), same characters.
+- Full screenplay: `../02-last-streetlight/part-2-final-screenplay.md`.
+- Two-part story. This is the ending, with no Part 3.
 
-## Story summary (continues directly from Part 1)
-- Locked out at 11:11, every light on Main Street is out. Mr. Dale's porch light flickers on, and he waves the narrator inside.
-- His walls are covered in drawings of streetlights. His note says: **"The lights don't go out. They leave."**
-- **The truth:** every streetlight used to be a person who wasn't home by 11:11. At night they climb down, find anyone outside and take their place (face and voice). At sunrise, the person left outside becomes the new light.
-- **Why Dale stares at the lamps:** the lamp in front of the narrator's house (the *last* light from Part 1) is Dale's brother, taken in 1987. Right before 11:11 is the last moment Dale can see him. Tonight his brother finally made it home, in the narrator's house.
-- **Twist:** the newest drawing shows the narrator under that lamp, **dated 1987**. Dale's last note: "If you knock again before sunrise, it has to let you back in." (This pays off Part 1's "Would you knock again?") Dale never saved him. He kept him busy until sunrise.
-- **Cliffhanger:** pushed into the street at sunrise, the narrator starts to glow. "He" walks out of his own house and hugs Dale ("Welcome home, brother."). The lamp turns on in broad daylight, and the new "me" looks up, smiles… and his eyes glow.
+## Story in one line
+The boy isn't running from the dark. He's the reason the lights go out. He froze on his own porch in 1987 after his identical twin locked him out, and Mr. Dale is that twin.
 
 ## YouTube title
-**In this town, the streetlights used to be people… 💡 (Part 2) #shorts**
+**He knocked on his own door for 39 years… (Part 2: The Ending) #shorts**
 
 Alternatives:
-1. The Old Man Who Never Spoke Finally Told Me Why (Part 2)
-2. Why Mr. Dale Stares at the Streetlights Every Night
-3. I Should Have Knocked Again… (Part 2)
+1. The Lights Weren't Chasing Me. I Was The Reason They Went Out.
+2. Mr. Dale Finally Opened The Door (The Ending)
+3. Why Mr. Dale Never Spoke Again… (Part 2 FINAL)
 
 ## Description
 ```
-Part 2 of The Last Streetlight. Mr. Dale hasn't spoken since 1987… until tonight.
-Every light in this town used to be someone who wasn't home by 11:11.
+The ending of The Last Streetlight.
+Every night at 11:11, the lights on Main Street go out one by one…
+and tonight, I knocked again.
 
-Would YOU have knocked again? 👇 Comment PART 3!
+Watch Part 1 first 👆 Did you see the twist coming? 👇
 
 #InThisTown #ScaryStories #Shorts
 ```
 
 ## TikTok caption
-`The streetlights in this town used to be people… 💡😨 Would YOU have knocked? Comment PART 3 👇 #inthistown #scarystories #storytime #creepy #fyp`
+`The lights were never chasing me… 💡 Part 2: THE ENDING. Did you figure it out? 👇 #inthistown #scarystories #storytime #plottwist #fyp`
 
 ## Instagram caption
-`Part 2: why Mr. Dale stares at the streetlights every night 💡 Would YOU have knocked again? Comment PART 3 👇 #inthistown #scarystories #reels #creepy #storytime`
+`The Last Streetlight: the ending 💡 Rewatch Part 1 after this, everything changes 👀 #inthistown #scarystories #reels #plottwist #storytime`
 
 ## Pinned comment
-> 👀 Look closely at the very last second… who is REALLY in his house now? 👇
+> Rewatch Part 1: the silhouette in the window, the bus he "missed," and the voice that told him to go away. It was all there 👀
 
 ## Upload settings
-- Not made for kids · no age restriction
-- Altered/synthetic content: **Yes** (AI voice)
-- Best time: 7 PM Eastern (scheduled)
+- **Not made for kids** · no age restriction
+- **Altered or synthetic content: Yes** (AI voice)
+- **Best time:** 7 PM Eastern (scheduled)
+- **Playlist:** add Part 1 and this video to a playlist called "The Last Streetlight." On YouTube, also use **Related video** to link Part 1.

@@ -1,13 +1,14 @@
 {
- "total": 89.054,
+ "total": 117.483,
  "fps": 30,
  "phrases": [
   {
    "scene": "recap",
    "i": 0,
    "text": "Last time, I got locked out of my own house.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/recap_0.wav",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/recap_0.wav",
    "dur": 1.9423333333333332,
+   "voice": "n",
    "dale": false,
    "start": 0.15,
    "end": 2.092
@@ -15,372 +16,453 @@
   {
    "scene": "recap",
    "i": 1,
-   "text": "And something inside was talking with my voice.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/recap_1.wav",
-   "dur": 1.9856666666666667,
+   "text": "And I heard my own voice tell me to go away.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/recap_1.wav",
+   "dur": 1.8655416666666667,
+   "voice": "n",
    "dale": false,
    "start": 2.362,
-   "end": 4.348
+   "end": 4.228
   },
   {
-   "scene": "dark",
+   "scene": "knock",
    "i": 0,
-   "text": "Now every light on Main Street is out.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/dark_0.wav",
-   "dur": 1.6424166666666666,
+   "text": "So I did something I've never done before.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/knock_0.wav",
+   "dur": 1.7954166666666667,
+   "voice": "n",
    "dale": false,
-   "start": 4.768,
-   "end": 6.41
+   "start": 4.678,
+   "end": 6.473
   },
   {
-   "scene": "dark",
+   "scene": "knock",
    "i": 1,
-   "text": "It's so dark, I can't even see my hands.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/dark_1.wav",
-   "dur": 1.7640833333333332,
+   "text": "I knocked again.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/knock_1.wav",
+   "dur": 0.817625,
+   "voice": "n",
    "dale": false,
-   "start": 6.86,
-   "end": 8.624
+   "start": 7.173,
+   "end": 7.991
   },
   {
-   "scene": "dark",
-   "i": 2,
-   "text": "Then, across the street, one porch light flickers on.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/dark_2.wav",
-   "dur": 2.257625,
-   "dale": false,
-   "start": 9.175,
-   "end": 11.432
-  },
-  {
-   "scene": "dale",
+   "scene": "clues",
    "i": 0,
-   "text": "It's Mr. Dale's house.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/dale_0.wav",
-   "dur": 1.1627083333333332,
+   "text": "While I wait, I notice things I never noticed before.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/clues_0.wav",
+   "dur": 2.286958333333333,
+   "voice": "n",
    "dale": false,
-   "start": 11.852,
-   "end": 13.015
+   "start": 9.991,
+   "end": 12.278
   },
   {
-   "scene": "dale",
+   "scene": "clues",
    "i": 1,
-   "text": "His door is open, and he's waving me inside.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/dale_1.wav",
-   "dur": 2.1610833333333335,
+   "text": "There's frost on the door. But I'm not cold.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/clues_1.wav",
+   "dur": 1.8513333333333333,
+   "voice": "n",
    "dale": false,
-   "start": 13.285,
-   "end": 15.446
+   "start": 12.548,
+   "end": 14.399
   },
   {
-   "scene": "dale",
+   "scene": "clues",
    "i": 2,
-   "text": "The man who hasn't spoken since nineteen eighty-seven.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/dale_2.wav",
-   "dur": 2.0648333333333335,
+   "text": "The bus sign says the last bus ran in nineteen eighty-seven.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/clues_2.wav",
+   "dur": 2.5424583333333333,
+   "voice": "n",
    "dale": false,
-   "start": 15.716,
-   "end": 17.781
+   "start": 14.669,
+   "end": 17.212
   },
   {
-   "scene": "inside",
-   "i": 0,
-   "text": "Every wall is covered in drawings of streetlights.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/inside_0.wav",
-   "dur": 1.964625,
-   "dale": false,
-   "start": 18.201,
-   "end": 20.165
-  },
-  {
-   "scene": "inside",
-   "i": 1,
-   "text": "Hundreds of them. Each one with a name, and a date.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/inside_1.wav",
-   "dur": 2.13025,
-   "dale": false,
-   "start": 20.435,
-   "end": 22.566
-  },
-  {
-   "scene": "inside",
-   "i": 2,
-   "text": "He hands me a note.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/inside_2.wav",
-   "dur": 0.9042916666666667,
-   "dale": false,
-   "start": 22.836,
-   "end": 23.74
-  },
-  {
-   "scene": "inside",
+   "scene": "clues",
    "i": 3,
-   "text": "The lights don't go out. They leave.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/inside_3.wav",
-   "dur": 1.4116666666666666,
+   "text": "And in the window, I can see the whole street behind me.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/clues_3.wav",
+   "dur": 2.1565416666666666,
+   "voice": "n",
    "dale": false,
-   "start": 24.01,
-   "end": 25.422
+   "start": 17.482,
+   "end": 19.638
   },
   {
-   "scene": "truth",
-   "i": 0,
-   "text": "Every streetlight in this town used to be a person.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/truth_0.wav",
-   "dur": 2.0545833333333334,
-   "dale": false,
-   "start": 25.972,
-   "end": 28.026
-  },
-  {
-   "scene": "truth",
-   "i": 1,
-   "text": "Someone who wasn't home by eleven eleven.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/truth_1.wav",
-   "dur": 1.870875,
-   "dale": false,
-   "start": 28.296,
-   "end": 30.167
-  },
-  {
-   "scene": "truth",
-   "i": 2,
-   "text": "At night, they climb down and look for anyone still outside.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/truth_2.wav",
-   "dur": 2.406125,
-   "dale": false,
-   "start": 30.437,
-   "end": 32.843
-  },
-  {
-   "scene": "truth",
-   "i": 3,
-   "text": "When they find you, they take your place. Your face. Your voice.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/truth_3.wav",
-   "dur": 2.5200416666666667,
-   "dale": false,
-   "start": 33.113,
-   "end": 35.633
-  },
-  {
-   "scene": "truth",
+   "scene": "clues",
    "i": 4,
-   "text": "And at sunrise, you become the new light.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/truth_4.wav",
-   "dur": 1.6160416666666666,
+   "text": "But I can't see me.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/clues_4.wav",
+   "dur": 0.8541666666666666,
+   "voice": "n",
    "dale": false,
-   "start": 35.903,
-   "end": 37.519
+   "start": 19.988,
+   "end": 20.842
   },
   {
-   "scene": "stare",
+   "scene": "open",
    "i": 0,
-   "text": "So why does Mr. Dale stare at the lamps every night?",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/stare_0.wav",
-   "dur": 2.4023333333333334,
+   "text": "Then, the lock clicks.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/open_0.wav",
+   "dur": 0.9736666666666667,
+   "voice": "n",
    "dale": false,
-   "start": 37.939,
-   "end": 40.342
+   "start": 21.442,
+   "end": 22.416
   },
   {
-   "scene": "stare",
+   "scene": "open",
    "i": 1,
-   "text": "He points at the one in front of my house.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/stare_1.wav",
-   "dur": 1.5701666666666667,
+   "text": "The door opens. It's Mr. Dale.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/open_1.wav",
+   "dur": 1.6106666666666667,
+   "voice": "n",
    "dale": false,
-   "start": 40.612,
-   "end": 42.182
+   "start": 22.686,
+   "end": 24.297
   },
   {
-   "scene": "stare",
+   "scene": "open",
    "i": 2,
-   "text": "That one is my brother. Nineteen eighty-seven.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/stare_2.wav",
-   "dur": 2.129875,
+   "text": "The man who hasn't spoken in thirty-nine years looks right at me, and says my name.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/open_2.wav",
+   "dur": 3.5247083333333333,
+   "voice": "n",
    "dale": false,
-   "start": 42.452,
-   "end": 44.582
+   "start": 24.567,
+   "end": 28.091
   },
   {
-   "scene": "stare",
+   "scene": "open",
    "i": 3,
-   "text": "Right before eleven eleven, it's the last time he gets to see him.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/stare_3.wav",
-   "dur": 2.8259583333333333,
-   "dale": false,
-   "start": 44.852,
-   "end": 47.678
-  },
-  {
-   "scene": "stare",
-   "i": 4,
-   "text": "And tonight, his brother finally made it home.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/stare_4.wav",
-   "dur": 1.9014166666666668,
-   "dale": false,
-   "start": 47.948,
-   "end": 49.849
-  },
-  {
-   "scene": "stare",
-   "i": 5,
-   "text": "Mine.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/stare_5.wav",
-   "dur": 0.48791666666666667,
-   "dale": false,
-   "start": 50.699,
-   "end": 51.187
-  },
-  {
-   "scene": "twist",
-   "i": 0,
-   "text": "Then I notice the newest drawing.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/twist_0.wav",
-   "dur": 1.3825,
-   "dale": false,
-   "start": 51.607,
-   "end": 52.989
-  },
-  {
-   "scene": "twist",
-   "i": 1,
-   "text": "It's the light in front of my house. And the kid standing under it is me.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/twist_1.wav",
-   "dur": 2.9491666666666667,
-   "dale": false,
-   "start": 53.389,
-   "end": 56.339
-  },
-  {
-   "scene": "twist",
-   "i": 2,
-   "text": "It's dated nineteen eighty-seven.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/twist_2.wav",
-   "dur": 1.5099583333333333,
-   "dale": false,
-   "start": 56.789,
-   "end": 58.299
-  },
-  {
-   "scene": "twist",
-   "i": 3,
-   "text": "Then he writes one more note.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/twist_3.wav",
-   "dur": 1.1675416666666667,
-   "dale": false,
-   "start": 58.569,
-   "end": 59.736
-  },
-  {
-   "scene": "twist",
-   "i": 4,
-   "text": "If you knock again before sunrise, it has to let you back in.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/twist_4.wav",
-   "dur": 2.7408333333333332,
-   "dale": false,
-   "start": 60.006,
-   "end": 62.747
-  },
-  {
-   "scene": "twist",
-   "i": 5,
-   "text": "I look out the window. The sky is turning orange.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/twist_5.wav",
-   "dur": 2.27025,
-   "dale": false,
-   "start": 63.017,
-   "end": 65.287
-  },
-  {
-   "scene": "twist",
-   "i": 6,
-   "text": "He didn't save me. He kept me busy.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/twist_6.wav",
-   "dur": 1.7060833333333334,
-   "dale": false,
-   "start": 65.837,
-   "end": 67.543
-  },
-  {
-   "scene": "end",
-   "i": 0,
-   "text": "He opens the door, and pushes me into the street.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/end_0.wav",
-   "dur": 2.1209583333333333,
-   "dale": false,
-   "start": 67.963,
-   "end": 70.084
-  },
-  {
-   "scene": "end",
-   "i": 1,
-   "text": "The sun comes up, and my hands start to glow.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/end_1.wav",
-   "dur": 2.00575,
-   "dale": false,
-   "start": 70.354,
-   "end": 72.36
-  },
-  {
-   "scene": "end",
-   "i": 2,
-   "text": "Across the street, I walk out of my house, and hug Mr. Dale.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/end_2.wav",
-   "dur": 2.770583333333333,
-   "dale": false,
-   "start": 72.63,
-   "end": 75.401
-  },
-  {
-   "scene": "end",
-   "i": 3,
-   "text": "Welcome home, brother.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/end_3.wav",
-   "dur": 2.2148333333333334,
+   "text": "Eli.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/open_3.wav",
+   "dur": 0.7302083333333333,
+   "voice": "d",
    "dale": true,
-   "start": 76.051,
-   "end": 78.265
+   "start": 28.991,
+   "end": 29.722
   },
   {
-   "scene": "end",
-   "i": 4,
-   "text": "Then the light in front of my house turns on. In broad daylight.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/end_4.wav",
-   "dur": 2.7435416666666668,
-   "dale": false,
-   "start": 78.965,
-   "end": 81.709
-  },
-  {
-   "scene": "end",
-   "i": 5,
-   "text": "And the new me looks up at it, and smiles.",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/end_5.wav",
-   "dur": 1.6117916666666667,
-   "dale": false,
-   "start": 82.209,
-   "end": 83.821
-  },
-  {
-   "scene": "cta",
+   "scene": "twin",
    "i": 0,
-   "text": "Would you have knocked?",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/cta_0.wav",
-   "dur": 0.8010833333333334,
-   "dale": false,
-   "start": 84.721,
-   "end": 85.522
+   "text": "It's me. It's Danny.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/twin_0.wav",
+   "dur": 2.103083333333333,
+   "voice": "d",
+   "dale": true,
+   "start": 30.422,
+   "end": 32.525
   },
   {
-   "scene": "cta",
+   "scene": "twin",
    "i": 1,
-   "text": "Like, comment, and subscribe for part three!",
-   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep4/audio/cta_1.wav",
-   "dur": 1.8817916666666668,
+   "text": "Danny. My twin brother.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/twin_1.wav",
+   "dur": 1.0667083333333334,
+   "voice": "n",
    "dale": false,
-   "start": 85.872,
-   "end": 87.754
+   "start": 32.795,
+   "end": 33.861
+  },
+  {
+   "scene": "twin",
+   "i": 2,
+   "text": "I've walked past my own brother every night for thirty-nine years.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/twin_2.wav",
+   "dur": 2.770125,
+   "voice": "n",
+   "dale": false,
+   "start": 34.261,
+   "end": 37.032
+  },
+  {
+   "scene": "twin",
+   "i": 3,
+   "text": "And never recognized him.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/twin_3.wav",
+   "dur": 1.171875,
+   "voice": "n",
+   "dale": false,
+   "start": 37.302,
+   "end": 38.473
+  },
+  {
+   "scene": "flash",
+   "i": 0,
+   "text": "And then, I remember.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/flash_0.wav",
+   "dur": 1.014375,
+   "voice": "n",
+   "dale": false,
+   "start": 39.273,
+   "end": 40.288
+  },
+  {
+   "scene": "flash",
+   "i": 1,
+   "text": "January, nineteen eighty-seven. The coldest night of the year.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/flash_1.wav",
+   "dur": 2.8036666666666665,
+   "voice": "n",
+   "dale": false,
+   "start": 40.558,
+   "end": 43.361
+  },
+  {
+   "scene": "flash",
+   "i": 2,
+   "text": "We had a stupid fight. And I missed the last bus.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/flash_2.wav",
+   "dur": 2.211625,
+   "voice": "n",
+   "dale": false,
+   "start": 43.631,
+   "end": 45.843
+  },
+  {
+   "scene": "flash",
+   "i": 3,
+   "text": "Mom and Dad were working nights.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/flash_3.wav",
+   "dur": 1.3626666666666667,
+   "voice": "n",
+   "dale": false,
+   "start": 46.113,
+   "end": 47.476
+  },
+  {
+   "scene": "flash",
+   "i": 4,
+   "text": "Go away. We're all home already.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/flash_4.wav",
+   "dur": 1.5892916666666668,
+   "voice": "k",
+   "dale": false,
+   "start": 48.026,
+   "end": 49.615
+  },
+  {
+   "scene": "flash",
+   "i": 5,
+   "text": "He thought I'd walk to Grandma's.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/flash_5.wav",
+   "dur": 1.324,
+   "voice": "n",
+   "dale": false,
+   "start": 50.115,
+   "end": 51.439
+  },
+  {
+   "scene": "flash",
+   "i": 6,
+   "text": "I didn't. I just sat down, and waited for him to open the door.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/flash_6.wav",
+   "dur": 2.668125,
+   "voice": "n",
+   "dale": false,
+   "start": 51.709,
+   "end": 54.377
+  },
+  {
+   "scene": "saw",
+   "i": 0,
+   "text": "When I opened the door in the morning, you were sitting right here.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/saw_0.wav",
+   "dur": 4.263041666666667,
+   "voice": "d",
+   "dale": true,
+   "start": 55.277,
+   "end": 59.54
+  },
+  {
+   "scene": "saw",
+   "i": 1,
+   "text": "Your hand was still up. Like you were about to knock again.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/saw_1.wav",
+   "dur": 4.294041666666667,
+   "voice": "d",
+   "dale": true,
+   "start": 60.04,
+   "end": 64.334
+  },
+  {
+   "scene": "whole",
+   "i": 0,
+   "text": "The lights were never chasing me. They go out because I pass them.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/whole_0.wav",
+   "dur": 2.688375,
+   "voice": "n",
+   "dale": false,
+   "start": 64.784,
+   "end": 67.473
+  },
+  {
+   "scene": "whole",
+   "i": 1,
+   "text": "Every night at eleven eleven, I run home, and the whole town hides from me.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/whole_1.wav",
+   "dur": 3.42875,
+   "voice": "n",
+   "dale": false,
+   "start": 67.743,
+   "end": 71.171
+  },
+  {
+   "scene": "whole",
+   "i": 2,
+   "text": "Nothing happens if you're outside. It's just a kid, trying to get home.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/whole_2.wav",
+   "dur": 2.8442083333333334,
+   "voice": "n",
+   "dale": false,
+   "start": 71.441,
+   "end": 74.286
+  },
+  {
+   "scene": "whole",
+   "i": 3,
+   "text": "And every night, my brother counts the lights.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/whole_3.wav",
+   "dur": 1.658875,
+   "voice": "n",
+   "dale": false,
+   "start": 74.556,
+   "end": 76.214
+  },
+  {
+   "scene": "whole",
+   "i": 4,
+   "text": "Three. Two. One.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/whole_4.wav",
+   "dur": 1.9191666666666667,
+   "voice": "d",
+   "dale": true,
+   "start": 76.664,
+   "end": 78.584
+  },
+  {
+   "scene": "whole",
+   "i": 5,
+   "text": "Then he stands behind this door, and he can't open it.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/whole_5.wav",
+   "dur": 2.2877916666666667,
+   "voice": "n",
+   "dale": false,
+   "start": 79.034,
+   "end": 81.321
+  },
+  {
+   "scene": "choice",
+   "i": 0,
+   "text": "I'm sorry.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/choice_0.wav",
+   "dur": 1.5381666666666667,
+   "voice": "d",
+   "dale": true,
+   "start": 82.321,
+   "end": 83.86
+  },
+  {
+   "scene": "choice",
+   "i": 1,
+   "text": "I'm not leaving you out here alone again.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/choice_1.wav",
+   "dur": 3.0599583333333333,
+   "voice": "d",
+   "dale": true,
+   "start": 84.36,
+   "end": 87.42
+  },
+  {
+   "scene": "choice",
+   "i": 2,
+   "text": "He doesn't take me inside. He sits down next to me, right where they found me, and holds my hand.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/choice_2.wav",
+   "dur": 4.26325,
+   "voice": "n",
+   "dale": false,
+   "start": 88.12,
+   "end": 92.383
+  },
+  {
+   "scene": "choice",
+   "i": 3,
+   "text": "And for the first time in thirty-nine years, I'm not cold.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/choice_3.wav",
+   "dur": 2.4741666666666666,
+   "voice": "n",
+   "dale": false,
+   "start": 92.883,
+   "end": 95.357
+  },
+  {
+   "scene": "morning",
+   "i": 0,
+   "text": "In the morning, the neighbors found Mr. Dale on his porch.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/morning_0.wav",
+   "dur": 2.482875,
+   "voice": "n",
+   "dale": false,
+   "start": 96.757,
+   "end": 99.24
+  },
+  {
+   "scene": "morning",
+   "i": 1,
+   "text": "Frozen. Sitting against his front door, smiling.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/morning_1.wav",
+   "dur": 2.0028333333333332,
+   "voice": "n",
+   "dale": false,
+   "start": 99.51,
+   "end": 101.513
+  },
+  {
+   "scene": "morning",
+   "i": 2,
+   "text": "His hand held out, like he was holding someone else's.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/morning_2.wav",
+   "dur": 2.359208333333333,
+   "voice": "n",
+   "dale": false,
+   "start": 101.783,
+   "end": 104.142
+  },
+  {
+   "scene": "end",
+   "i": 0,
+   "text": "That night, at eleven eleven, every light on Main Street stayed on.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/end_0.wav",
+   "dur": 2.92575,
+   "voice": "n",
+   "dale": false,
+   "start": 105.342,
+   "end": 108.268
+  },
+  {
+   "scene": "end",
+   "i": 1,
+   "text": "Nobody ever heard the knocking again.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/end_1.wav",
+   "dur": 1.609125,
+   "voice": "n",
+   "dale": false,
+   "start": 108.868,
+   "end": 110.477
+  },
+  {
+   "scene": "end",
+   "i": 2,
+   "text": "We're all home now.",
+   "file": "/tmp/claude-0/s/129730652041/scratchpad/studio/ep5/audio/end_2.wav",
+   "dur": 1.00625,
+   "voice": "n",
+   "dale": false,
+   "start": 111.477,
+   "end": 112.483
   }
  ],
  "scenes": [
@@ -393,317 +475,332 @@
     ],
     [
      2.362,
-     4.348
+     4.228
     ]
    ],
    "start": 0,
-   "end": 4.608898207787012,
+   "end": 4.628898207787013,
    "cut": [
     null,
-    2.212999992791735
+    2.232999992791735
    ]
   },
   {
-   "id": "dark",
+   "id": "knock",
    "phr": [
     [
-     4.768,
-     6.41
+     4.678,
+     6.473
     ],
     [
-     6.86,
-     8.624
-    ],
-    [
-     9.175,
-     11.432
+     7.173,
+     7.991
     ]
    ],
-   "start": 4.608898207787012,
-   "end": 11.796592852772845,
+   "start": 4.628898207787013,
+   "end": 8.622061899445809,
    "cut": [
     null,
-    2.3958982149952774,
-    3.993163691658797
+    2.3958982149952774
    ]
   },
   {
-   "id": "dale",
+   "id": "clues",
    "phr": [
     [
-     11.852,
-     13.015
+     9.991,
+     12.278
     ],
     [
-     13.285,
-     15.446
+     12.548,
+     14.399
     ],
     [
-     15.716,
-     17.781
+     14.669,
+     17.212
+    ],
+    [
+     17.482,
+     19.638
+    ],
+    [
+     19.988,
+     20.842
     ]
    ],
-   "start": 11.796592852772845,
-   "end": 17.991,
+   "start": 8.622061899445809,
+   "end": 21.40018571275396,
    "cut": [
     null,
-    1.5972654766635195,
-    3.9931636916587987
+    3.993163691658795,
+    5.989745537488194,
+    8.784960121649354,
+    11.180858336644631
    ]
   },
   {
-   "id": "inside",
+   "id": "open",
    "phr": [
     [
-     18.201,
-     20.165
+     21.442,
+     22.416
     ],
     [
-     20.435,
-     22.566
+     22.686,
+     24.297
     ],
     [
-     22.836,
-     23.74
+     24.567,
+     28.091
     ],
     [
-     24.01,
-     25.422
+     28.991,
+     29.722
     ]
    ],
-   "start": 17.991,
-   "end": 25.772665773578634,
+   "start": 21.40018571275396,
+   "end": 30.18514583440331,
    "cut": [
     null,
-    2.5905529744221987,
-    4.986451189417476,
-    5.785083927749238
+    1.1979491074976387,
+    3.1945309533270354,
+    7.187694644985832
    ]
   },
   {
-   "id": "truth",
+   "id": "twin",
    "phr": [
     [
-     25.972,
-     28.026
+     30.422,
+     32.525
     ],
     [
-     28.296,
-     30.167
+     32.795,
+     33.861
     ],
     [
-     30.437,
-     32.843
+     34.261,
+     37.032
     ],
     [
-     33.113,
-     35.633
-    ],
-    [
-     35.903,
-     37.519
+     37.302,
+     38.473
     ]
    ],
-   "start": 25.772665773578634,
-   "end": 37.752156848555025,
+   "start": 30.18514583440331,
+   "end": 38.97010595605266,
    "cut": [
     null,
-    2.3958982149952774,
-    4.392480060824678,
-    7.187694644985836,
-    9.982909229146994
+    2.395898214995274,
+    3.993163691658797,
+    7.187694644985836
    ]
   },
   {
-   "id": "stare",
+   "id": "flash",
    "phr": [
     [
-     37.939,
-     40.342
+     39.273,
+     40.288
     ],
     [
-     40.612,
-     42.182
+     40.558,
+     43.361
     ],
     [
-     42.452,
-     44.582
+     43.631,
+     45.843
     ],
     [
-     44.852,
-     47.678
+     46.113,
+     47.476
     ],
     [
-     47.948,
-     49.849
+     48.026,
+     49.615
     ],
     [
-     50.699,
-     51.187
+     50.115,
+     51.439
+    ],
+    [
+     51.709,
+     54.377
     ]
    ],
-   "start": 37.752156848555025,
-   "end": 51.328913400194935,
+   "start": 38.97010595605266,
+   "end": 54.94276072268785,
    "cut": [
     null,
-    2.795214584161158,
-    4.392480060824681,
-    6.788378275819959,
-    9.982909229146998,
-    12.378807444142275
-   ]
-  },
-  {
-   "id": "twist",
-   "phr": [
-    [
-     51.607,
-     52.989
-    ],
-    [
-     53.389,
-     56.339
-    ],
-    [
-     56.789,
-     58.299
-    ],
-    [
-     58.569,
-     59.736
-    ],
-    [
-     60.006,
-     62.747
-    ],
-    [
-     63.017,
-     65.287
-    ],
-    [
-     65.837,
-     67.543
-    ]
-   ],
-   "start": 51.328913400194935,
-   "end": 67.700884535996,
-   "cut": [
-    null,
-    1.9965818458293967,
-    5.191112799156436,
+    1.597265476663516,
+    4.791796429990555,
     7.187694644985832,
-    8.385643752483475,
-    11.580174705810514,
-    13.976072920805777
+    8.784960121649355,
+    11.180858336644633,
+    12.778123813308149
+   ]
+  },
+  {
+   "id": "saw",
+   "phr": [
+    [
+     55.277,
+     59.54
+    ],
+    [
+     60.04,
+     64.334
+    ]
+   ],
+   "start": 54.94276072268785,
+   "end": 64.52635358266896,
+   "cut": [
+    null,
+    4.791796429990555
+   ]
+  },
+  {
+   "id": "whole",
+   "phr": [
+    [
+     64.784,
+     67.473
+    ],
+    [
+     67.743,
+     71.171
+    ],
+    [
+     71.441,
+     74.286
+    ],
+    [
+     74.556,
+     76.214
+    ],
+    [
+     76.664,
+     78.584
+    ],
+    [
+     79.034,
+     81.321
+    ]
+   ],
+   "start": 64.52635358266896,
+   "end": 82.09627382596767,
+   "cut": [
+    null,
+    3.194530953327046,
+    6.788378275819966,
+    9.982909229146998,
+    11.979491074976394,
+    14.375389289971679
+   ]
+  },
+  {
+   "id": "choice",
+   "phr": [
+    [
+     82.321,
+     83.86
+    ],
+    [
+     84.36,
+     87.42
+    ],
+    [
+     88.12,
+     92.383
+    ],
+    [
+     92.883,
+     95.357
+    ]
+   ],
+   "start": 82.09627382596767,
+   "end": 95.67303037760757,
+   "cut": [
+    null,
+    2.3958982149952845,
+    5.590429168322316,
+    10.382225598312871
+   ]
+  },
+  {
+   "id": "morning",
+   "phr": [
+    [
+     96.757,
+     99.24
+    ],
+    [
+     99.51,
+     101.513
+    ],
+    [
+     101.783,
+     104.142
+    ]
+   ],
+   "start": 95.67303037760757,
+   "end": 104.742,
+   "cut": [
+    null,
+    3.7169696223924262,
+    5.989969622392422
    ]
   },
   {
    "id": "end",
    "phr": [
     [
-     67.963,
-     70.084
+     105.342,
+     108.268
     ],
     [
-     70.354,
-     72.36
+     108.868,
+     110.477
     ],
     [
-     72.63,
-     75.401
-    ],
-    [
-     76.051,
-     78.265
-    ],
-    [
-     78.965,
-     81.709
-    ],
-    [
-     82.209,
-     83.821
+     111.477,
+     112.483
     ]
    ],
-   "start": 67.700884535996,
-   "end": 84.47217204096295,
+   "start": 104.742,
+   "end": 117.483,
    "cut": [
     null,
-    2.3958982149952703,
-    4.791796429990555,
-    7.986327383317587,
-    11.180858336644633,
-    14.375389289971665
-   ]
-  },
-  {
-   "id": "cta",
-   "phr": [
-    [
-     84.721,
-     85.522
-    ],
-    [
-     85.872,
-     87.754
-    ]
-   ],
-   "start": 84.47217204096295,
-   "end": 89.054,
-   "cut": [
-    null,
-    1.1979491074976352
+    4.005999999999986,
+    6.614999999999995
    ]
   }
  ],
- "song_offset": 0.355,
+ "song_offset": 0.335,
  "beat": [
   0.9707345161282163,
   0.7986327383317593
  ],
- "ev": {
-  "face": 35.00303125,
-  "voice": 35.423038194444445,
-  "mine": 50.699,
-  "glow": 72.17045833333333,
-  "smiles": 83.56894921875,
-  "recap_0": 0.15,
-  "recap_1": 2.362,
-  "dark_0": 4.768,
-  "dark_1": 6.86,
-  "dark_2": 9.175,
-  "dale_0": 11.852,
-  "dale_1": 13.285,
-  "dale_2": 15.716,
-  "inside_0": 18.201,
-  "inside_1": 20.435,
-  "inside_2": 22.836,
-  "inside_3": 24.01,
-  "truth_0": 25.972,
-  "truth_1": 28.296,
-  "truth_2": 30.437,
-  "truth_3": 33.113,
-  "truth_4": 35.903,
-  "stare_0": 37.939,
-  "stare_1": 40.612,
-  "stare_2": 42.452,
-  "stare_3": 44.852,
-  "stare_4": 47.948,
-  "stare_5": 50.699,
-  "twist_0": 51.607,
-  "twist_1": 53.389,
-  "twist_2": 56.789,
-  "twist_3": 58.569,
-  "twist_4": 60.006,
-  "twist_5": 63.017,
-  "twist_6": 65.837,
-  "end_0": 67.963,
-  "end_1": 70.354,
-  "end_2": 72.63,
-  "end_3": 76.051,
-  "end_4": 78.965,
-  "end_5": 82.209,
-  "cta_0": 84.721,
-  "cta_1": 85.872
+ "ev5": {
+  "knocks": [
+   7.891,
+   8.211,
+   8.530999999999999
+  ],
+  "lock": 21.800185712753958,
+  "open": 22.848134820251598,
+  "dlock": 47.95506607770202,
+  "sw": 50.70096429269729,
+  "k87": 52.14822976936081,
+  "ins": 59.7845571526784,
+  "porch": 83.99217204096296,
+  "close": 84.94217204096296,
+  "clock": 106.342,
+  "card": 113.483,
+  "count": [
+   76.744,
+   77.31400000000001,
+   77.84400000000001
+  ]
  }
 }
