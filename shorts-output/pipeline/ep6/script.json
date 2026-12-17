@@ -1,0 +1,15 @@
+[
+ {"id":"hook","text":["In this town, every pet can talk.","But only once. On its very last day."]},
+ {"id":"rule","text":["Grandma's cat said, thank you.","The Hendersons' goldfish said… finally."]},
+ {"id":"gift","text":["On my sixth birthday, I got Biscuit.","And from that day, I only wondered one thing.","What's he gonna say to me?"]},
+ {"id":"seven","text":["B:I'm seven now!","That was the year Biscuit started waiting for me at the gate.","Every single day."]},
+ {"id":"clues","text":["But he forgot our secret high five.","He got scared of the rain, like he'd never seen it before.","Mom said he was just growing up."]},
+ {"id":"grow","text":["B:I'm nine now!","B:I'm twelve.","I kept a list of everything he might say."]},
+ {"id":"day","text":["The morning I turned fifteen, Biscuit didn't get up.","Then, for the first time ever, he opened his mouth."]},
+ {"id":"twist","text":["D:I'm not Biscuit."]},
+ {"id":"truth","text":["D:Biscuit got hit by a car the day you turned seven.","D:Your mom found me that same afternoon."]},
+ {"id":"one","text":["D:Pets only get to say one thing.","D:His was… don't let him come home to an empty gate."]},
+ {"id":"years","text":["So for eight years, a dog I never knew waited at that gate.","For someone else's boy."]},
+ {"id":"last","text":["D:Did I do okay?","B:You did perfect."]},
+ {"id":"end","text":["That afternoon, I came home from school, and the gate was empty.","I never even asked him his real name."]}
+]
