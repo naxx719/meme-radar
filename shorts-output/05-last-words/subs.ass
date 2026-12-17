@@ -1,0 +1,1006 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Courier Prime,70,&H00FFFFFF,&H00FFFFFF,&H10000000,&H10000000,1,0,0,0,100,100,0,0,3,14,0,5,40,40,0,1
+Style: End,Courier Prime,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,3,18,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I{\alpha&HFF&}n this town,
+Dialogue: 0,0:00:00.10,0:00:00.11,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In{\alpha&HFF&} this town,
+Dialogue: 0,0:00:00.11,0:00:00.13,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In {\alpha&HFF&}this town,
+Dialogue: 0,0:00:00.13,0:00:00.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In t{\alpha&HFF&}his town,
+Dialogue: 0,0:00:00.15,0:00:00.16,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In th{\alpha&HFF&}is town,
+Dialogue: 0,0:00:00.16,0:00:00.18,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In thi{\alpha&HFF&}s town,
+Dialogue: 0,0:00:00.18,0:00:00.20,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In this{\alpha&HFF&} town,
+Dialogue: 0,0:00:00.20,0:00:00.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In this {\alpha&HFF&}town,
+Dialogue: 0,0:00:00.22,0:00:00.23,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In this t{\alpha&HFF&}own,
+Dialogue: 0,0:00:00.23,0:00:00.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In this to{\alpha&HFF&}wn,
+Dialogue: 0,0:00:00.25,0:00:00.27,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In this tow{\alpha&HFF&}n,
+Dialogue: 0,0:00:00.27,0:00:00.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In this town{\alpha&HFF&},
+Dialogue: 0,0:00:00.28,0:00:00.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}In this town,
+Dialogue: 0,0:00:00.64,0:00:00.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}e{\alpha&HFF&}very pet can
+Dialogue: 0,0:00:00.67,0:00:00.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ev{\alpha&HFF&}ery pet can
+Dialogue: 0,0:00:00.69,0:00:00.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}eve{\alpha&HFF&}ry pet can
+Dialogue: 0,0:00:00.71,0:00:00.74,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ever{\alpha&HFF&}y pet can
+Dialogue: 0,0:00:00.74,0:00:00.76,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every{\alpha&HFF&} pet can
+Dialogue: 0,0:00:00.76,0:00:00.79,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every {\alpha&HFF&}pet can
+Dialogue: 0,0:00:00.79,0:00:00.81,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every p{\alpha&HFF&}et can
+Dialogue: 0,0:00:00.81,0:00:00.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every pe{\alpha&HFF&}t can
+Dialogue: 0,0:00:00.84,0:00:00.86,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every pet{\alpha&HFF&} can
+Dialogue: 0,0:00:00.86,0:00:00.89,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every pet {\alpha&HFF&}can
+Dialogue: 0,0:00:00.89,0:00:00.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every pet c{\alpha&HFF&}an
+Dialogue: 0,0:00:00.91,0:00:00.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every pet ca{\alpha&HFF&}n
+Dialogue: 0,0:00:00.94,0:00:01.44,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}every pet can
+Dialogue: 0,0:00:01.45,0:00:01.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}t{\alpha&HFF&}alk.
+Dialogue: 0,0:00:01.48,0:00:01.52,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ta{\alpha&HFF&}lk.
+Dialogue: 0,0:00:01.52,0:00:01.55,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}tal{\alpha&HFF&}k.
+Dialogue: 0,0:00:01.55,0:00:01.59,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}talk{\alpha&HFF&}.
+Dialogue: 0,0:00:01.59,0:00:01.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}talk.
+Dialogue: 0,0:00:01.89,0:00:01.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}B{\alpha&HFF&}ut only once.
+Dialogue: 0,0:00:01.91,0:00:01.93,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bu{\alpha&HFF&}t only once.
+Dialogue: 0,0:00:01.93,0:00:01.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But{\alpha&HFF&} only once.
+Dialogue: 0,0:00:01.96,0:00:01.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But {\alpha&HFF&}only once.
+Dialogue: 0,0:00:01.98,0:00:02.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But o{\alpha&HFF&}nly once.
+Dialogue: 0,0:00:02.00,0:00:02.03,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But on{\alpha&HFF&}ly once.
+Dialogue: 0,0:00:02.03,0:00:02.05,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But onl{\alpha&HFF&}y once.
+Dialogue: 0,0:00:02.05,0:00:02.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But only{\alpha&HFF&} once.
+Dialogue: 0,0:00:02.07,0:00:02.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But only {\alpha&HFF&}once.
+Dialogue: 0,0:00:02.09,0:00:02.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But only o{\alpha&HFF&}nce.
+Dialogue: 0,0:00:02.12,0:00:02.14,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But only on{\alpha&HFF&}ce.
+Dialogue: 0,0:00:02.14,0:00:02.16,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But only onc{\alpha&HFF&}e.
+Dialogue: 0,0:00:02.16,0:00:02.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But only once{\alpha&HFF&}.
+Dialogue: 0,0:00:02.19,0:00:02.79,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But only once.
+Dialogue: 0,0:00:02.80,0:00:02.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}O{\alpha&HFF&}n its very
+Dialogue: 0,0:00:02.82,0:00:02.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On{\alpha&HFF&} its very
+Dialogue: 0,0:00:02.84,0:00:02.87,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On {\alpha&HFF&}its very
+Dialogue: 0,0:00:02.87,0:00:02.89,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On i{\alpha&HFF&}ts very
+Dialogue: 0,0:00:02.89,0:00:02.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On it{\alpha&HFF&}s very
+Dialogue: 0,0:00:02.91,0:00:02.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On its{\alpha&HFF&} very
+Dialogue: 0,0:00:02.94,0:00:02.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On its {\alpha&HFF&}very
+Dialogue: 0,0:00:02.96,0:00:02.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On its v{\alpha&HFF&}ery
+Dialogue: 0,0:00:02.98,0:00:03.01,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On its ve{\alpha&HFF&}ry
+Dialogue: 0,0:00:03.01,0:00:03.03,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On its ver{\alpha&HFF&}y
+Dialogue: 0,0:00:03.03,0:00:03.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On its very
+Dialogue: 0,0:00:03.44,0:00:03.47,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}l{\alpha&HFF&}ast day.
+Dialogue: 0,0:00:03.47,0:00:03.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}la{\alpha&HFF&}st day.
+Dialogue: 0,0:00:03.50,0:00:03.54,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}las{\alpha&HFF&}t day.
+Dialogue: 0,0:00:03.54,0:00:03.57,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}last{\alpha&HFF&} day.
+Dialogue: 0,0:00:03.57,0:00:03.60,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}last {\alpha&HFF&}day.
+Dialogue: 0,0:00:03.60,0:00:03.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}last d{\alpha&HFF&}ay.
+Dialogue: 0,0:00:03.63,0:00:03.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}last da{\alpha&HFF&}y.
+Dialogue: 0,0:00:03.66,0:00:03.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}last day{\alpha&HFF&}.
+Dialogue: 0,0:00:03.69,0:00:04.13,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}last day.
+Dialogue: 0,0:00:04.29,0:00:04.31,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}G{\alpha&HFF&}randma's cat said,
+Dialogue: 0,0:00:04.31,0:00:04.33,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Gr{\alpha&HFF&}andma's cat said,
+Dialogue: 0,0:00:04.33,0:00:04.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Gra{\alpha&HFF&}ndma's cat said,
+Dialogue: 0,0:00:04.34,0:00:04.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Gran{\alpha&HFF&}dma's cat said,
+Dialogue: 0,0:00:04.36,0:00:04.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grand{\alpha&HFF&}ma's cat said,
+Dialogue: 0,0:00:04.38,0:00:04.40,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandm{\alpha&HFF&}a's cat said,
+Dialogue: 0,0:00:04.40,0:00:04.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma{\alpha&HFF&}'s cat said,
+Dialogue: 0,0:00:04.41,0:00:04.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma'{\alpha&HFF&}s cat said,
+Dialogue: 0,0:00:04.43,0:00:04.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's{\alpha&HFF&} cat said,
+Dialogue: 0,0:00:04.45,0:00:04.46,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's {\alpha&HFF&}cat said,
+Dialogue: 0,0:00:04.46,0:00:04.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's c{\alpha&HFF&}at said,
+Dialogue: 0,0:00:04.48,0:00:04.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's ca{\alpha&HFF&}t said,
+Dialogue: 0,0:00:04.50,0:00:04.51,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's cat{\alpha&HFF&} said,
+Dialogue: 0,0:00:04.51,0:00:04.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's cat {\alpha&HFF&}said,
+Dialogue: 0,0:00:04.53,0:00:04.55,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's cat s{\alpha&HFF&}aid,
+Dialogue: 0,0:00:04.55,0:00:04.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's cat sa{\alpha&HFF&}id,
+Dialogue: 0,0:00:04.56,0:00:04.58,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's cat sai{\alpha&HFF&}d,
+Dialogue: 0,0:00:04.58,0:00:04.60,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's cat said{\alpha&HFF&},
+Dialogue: 0,0:00:04.60,0:00:05.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Grandma's cat said,
+Dialogue: 0,0:00:05.16,0:00:05.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}t{\alpha&HFF&}hank you.
+Dialogue: 0,0:00:05.19,0:00:05.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}th{\alpha&HFF&}ank you.
+Dialogue: 0,0:00:05.22,0:00:05.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}tha{\alpha&HFF&}nk you.
+Dialogue: 0,0:00:05.25,0:00:05.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}than{\alpha&HFF&}k you.
+Dialogue: 0,0:00:05.28,0:00:05.31,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}thank{\alpha&HFF&} you.
+Dialogue: 0,0:00:05.31,0:00:05.33,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}thank {\alpha&HFF&}you.
+Dialogue: 0,0:00:05.33,0:00:05.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}thank y{\alpha&HFF&}ou.
+Dialogue: 0,0:00:05.36,0:00:05.39,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}thank yo{\alpha&HFF&}u.
+Dialogue: 0,0:00:05.39,0:00:05.42,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}thank you{\alpha&HFF&}.
+Dialogue: 0,0:00:05.42,0:00:05.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}thank you.
+Dialogue: 0,0:00:05.89,0:00:05.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}T{\alpha&HFF&}he Hendersons'
+Dialogue: 0,0:00:05.91,0:00:05.93,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Th{\alpha&HFF&}e Hendersons'
+Dialogue: 0,0:00:05.93,0:00:05.95,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The{\alpha&HFF&} Hendersons'
+Dialogue: 0,0:00:05.95,0:00:05.97,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The {\alpha&HFF&}Hendersons'
+Dialogue: 0,0:00:05.97,0:00:05.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The H{\alpha&HFF&}endersons'
+Dialogue: 0,0:00:05.98,0:00:06.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The He{\alpha&HFF&}ndersons'
+Dialogue: 0,0:00:06.00,0:00:06.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Hen{\alpha&HFF&}dersons'
+Dialogue: 0,0:00:06.02,0:00:06.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Hend{\alpha&HFF&}ersons'
+Dialogue: 0,0:00:06.04,0:00:06.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Hende{\alpha&HFF&}rsons'
+Dialogue: 0,0:00:06.06,0:00:06.08,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Hender{\alpha&HFF&}sons'
+Dialogue: 0,0:00:06.08,0:00:06.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Henders{\alpha&HFF&}ons'
+Dialogue: 0,0:00:06.10,0:00:06.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Henderso{\alpha&HFF&}ns'
+Dialogue: 0,0:00:06.12,0:00:06.14,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Henderson{\alpha&HFF&}s'
+Dialogue: 0,0:00:06.14,0:00:06.16,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Hendersons{\alpha&HFF&}'
+Dialogue: 0,0:00:06.16,0:00:06.61,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The Hendersons'
+Dialogue: 0,0:00:06.62,0:00:06.64,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}g{\alpha&HFF&}oldfish said…
+Dialogue: 0,0:00:06.64,0:00:06.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}go{\alpha&HFF&}ldfish said…
+Dialogue: 0,0:00:06.66,0:00:06.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}gol{\alpha&HFF&}dfish said…
+Dialogue: 0,0:00:06.67,0:00:06.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}gold{\alpha&HFF&}fish said…
+Dialogue: 0,0:00:06.69,0:00:06.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldf{\alpha&HFF&}ish said…
+Dialogue: 0,0:00:06.71,0:00:06.72,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfi{\alpha&HFF&}sh said…
+Dialogue: 0,0:00:06.72,0:00:06.74,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfis{\alpha&HFF&}h said…
+Dialogue: 0,0:00:06.74,0:00:06.76,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfish{\alpha&HFF&} said…
+Dialogue: 0,0:00:06.76,0:00:06.77,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfish {\alpha&HFF&}said…
+Dialogue: 0,0:00:06.77,0:00:06.79,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfish s{\alpha&HFF&}aid…
+Dialogue: 0,0:00:06.79,0:00:06.81,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfish sa{\alpha&HFF&}id…
+Dialogue: 0,0:00:06.81,0:00:06.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfish sai{\alpha&HFF&}d…
+Dialogue: 0,0:00:06.82,0:00:06.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfish said{\alpha&HFF&}…
+Dialogue: 0,0:00:06.84,0:00:07.20,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}goldfish said…
+Dialogue: 0,0:00:07.21,0:00:07.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}f{\alpha&HFF&}inally.
+Dialogue: 0,0:00:07.25,0:00:07.29,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fi{\alpha&HFF&}nally.
+Dialogue: 0,0:00:07.29,0:00:07.33,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fin{\alpha&HFF&}ally.
+Dialogue: 0,0:00:07.33,0:00:07.37,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fina{\alpha&HFF&}lly.
+Dialogue: 0,0:00:07.37,0:00:07.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}final{\alpha&HFF&}ly.
+Dialogue: 0,0:00:07.41,0:00:07.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}finall{\alpha&HFF&}y.
+Dialogue: 0,0:00:07.45,0:00:07.49,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}finally{\alpha&HFF&}.
+Dialogue: 0,0:00:07.49,0:00:08.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}finally.
+Dialogue: 0,0:00:08.33,0:00:08.35,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}O{\alpha&HFF&}n my sixth
+Dialogue: 0,0:00:08.35,0:00:08.37,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On{\alpha&HFF&} my sixth
+Dialogue: 0,0:00:08.37,0:00:08.39,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On {\alpha&HFF&}my sixth
+Dialogue: 0,0:00:08.39,0:00:08.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On m{\alpha&HFF&}y sixth
+Dialogue: 0,0:00:08.41,0:00:08.44,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On my{\alpha&HFF&} sixth
+Dialogue: 0,0:00:08.44,0:00:08.46,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On my {\alpha&HFF&}sixth
+Dialogue: 0,0:00:08.46,0:00:08.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On my s{\alpha&HFF&}ixth
+Dialogue: 0,0:00:08.48,0:00:08.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On my si{\alpha&HFF&}xth
+Dialogue: 0,0:00:08.50,0:00:08.52,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On my six{\alpha&HFF&}th
+Dialogue: 0,0:00:08.52,0:00:08.54,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On my sixt{\alpha&HFF&}h
+Dialogue: 0,0:00:08.54,0:00:08.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}On my sixth
+Dialogue: 0,0:00:08.92,0:00:08.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}b{\alpha&HFF&}irthday, I got
+Dialogue: 0,0:00:08.94,0:00:08.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}bi{\alpha&HFF&}rthday, I got
+Dialogue: 0,0:00:08.96,0:00:08.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}bir{\alpha&HFF&}thday, I got
+Dialogue: 0,0:00:08.98,0:00:09.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birt{\alpha&HFF&}hday, I got
+Dialogue: 0,0:00:09.00,0:00:09.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birth{\alpha&HFF&}day, I got
+Dialogue: 0,0:00:09.02,0:00:09.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthd{\alpha&HFF&}ay, I got
+Dialogue: 0,0:00:09.04,0:00:09.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthda{\alpha&HFF&}y, I got
+Dialogue: 0,0:00:09.06,0:00:09.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday{\alpha&HFF&}, I got
+Dialogue: 0,0:00:09.07,0:00:09.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday,{\alpha&HFF&} I got
+Dialogue: 0,0:00:09.09,0:00:09.11,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday, {\alpha&HFF&}I got
+Dialogue: 0,0:00:09.11,0:00:09.13,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday, I{\alpha&HFF&} got
+Dialogue: 0,0:00:09.13,0:00:09.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday, I {\alpha&HFF&}got
+Dialogue: 0,0:00:09.15,0:00:09.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday, I g{\alpha&HFF&}ot
+Dialogue: 0,0:00:09.17,0:00:09.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday, I go{\alpha&HFF&}t
+Dialogue: 0,0:00:09.19,0:00:09.64,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}birthday, I got
+Dialogue: 0,0:00:09.65,0:00:09.68,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}B{\alpha&HFF&}iscuit.
+Dialogue: 0,0:00:09.68,0:00:09.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bi{\alpha&HFF&}scuit.
+Dialogue: 0,0:00:09.71,0:00:09.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bis{\alpha&HFF&}cuit.
+Dialogue: 0,0:00:09.75,0:00:09.78,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bisc{\alpha&HFF&}uit.
+Dialogue: 0,0:00:09.78,0:00:09.81,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscu{\alpha&HFF&}it.
+Dialogue: 0,0:00:09.81,0:00:09.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscui{\alpha&HFF&}t.
+Dialogue: 0,0:00:09.85,0:00:09.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit{\alpha&HFF&}.
+Dialogue: 0,0:00:09.88,0:00:10.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit.
+Dialogue: 0,0:00:10.88,0:00:10.89,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}A{\alpha&HFF&}nd from that
+Dialogue: 0,0:00:10.89,0:00:10.90,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}An{\alpha&HFF&}d from that
+Dialogue: 0,0:00:10.90,0:00:10.92,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And{\alpha&HFF&} from that
+Dialogue: 0,0:00:10.92,0:00:10.93,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And {\alpha&HFF&}from that
+Dialogue: 0,0:00:10.93,0:00:10.95,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And f{\alpha&HFF&}rom that
+Dialogue: 0,0:00:10.95,0:00:10.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And fr{\alpha&HFF&}om that
+Dialogue: 0,0:00:10.96,0:00:10.97,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And fro{\alpha&HFF&}m that
+Dialogue: 0,0:00:10.97,0:00:10.99,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And from{\alpha&HFF&} that
+Dialogue: 0,0:00:10.99,0:00:11.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And from {\alpha&HFF&}that
+Dialogue: 0,0:00:11.00,0:00:11.01,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And from t{\alpha&HFF&}hat
+Dialogue: 0,0:00:11.01,0:00:11.03,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And from th{\alpha&HFF&}at
+Dialogue: 0,0:00:11.03,0:00:11.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And from tha{\alpha&HFF&}t
+Dialogue: 0,0:00:11.04,0:00:11.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}And from that
+Dialogue: 0,0:00:11.33,0:00:11.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}d{\alpha&HFF&}ay,
+Dialogue: 0,0:00:11.36,0:00:11.39,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}da{\alpha&HFF&}y,
+Dialogue: 0,0:00:11.39,0:00:11.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}day{\alpha&HFF&},
+Dialogue: 0,0:00:11.43,0:00:11.64,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}day,
+Dialogue: 0,0:00:11.65,0:00:11.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I{\alpha&HFF&} only wondered
+Dialogue: 0,0:00:11.67,0:00:11.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I {\alpha&HFF&}only wondered
+Dialogue: 0,0:00:11.69,0:00:11.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I o{\alpha&HFF&}nly wondered
+Dialogue: 0,0:00:11.71,0:00:11.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I on{\alpha&HFF&}ly wondered
+Dialogue: 0,0:00:11.73,0:00:11.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I onl{\alpha&HFF&}y wondered
+Dialogue: 0,0:00:11.75,0:00:11.78,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only{\alpha&HFF&} wondered
+Dialogue: 0,0:00:11.78,0:00:11.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only {\alpha&HFF&}wondered
+Dialogue: 0,0:00:11.80,0:00:11.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only w{\alpha&HFF&}ondered
+Dialogue: 0,0:00:11.82,0:00:11.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only wo{\alpha&HFF&}ndered
+Dialogue: 0,0:00:11.84,0:00:11.86,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only won{\alpha&HFF&}dered
+Dialogue: 0,0:00:11.86,0:00:11.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only wond{\alpha&HFF&}ered
+Dialogue: 0,0:00:11.88,0:00:11.90,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only wonde{\alpha&HFF&}red
+Dialogue: 0,0:00:11.90,0:00:11.92,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only wonder{\alpha&HFF&}ed
+Dialogue: 0,0:00:11.92,0:00:11.95,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only wondere{\alpha&HFF&}d
+Dialogue: 0,0:00:11.95,0:00:12.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I only wondered
+Dialogue: 0,0:00:12.51,0:00:12.54,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}o{\alpha&HFF&}ne thing.
+Dialogue: 0,0:00:12.54,0:00:12.57,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}on{\alpha&HFF&}e thing.
+Dialogue: 0,0:00:12.57,0:00:12.59,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one{\alpha&HFF&} thing.
+Dialogue: 0,0:00:12.59,0:00:12.62,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one {\alpha&HFF&}thing.
+Dialogue: 0,0:00:12.62,0:00:12.65,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one t{\alpha&HFF&}hing.
+Dialogue: 0,0:00:12.65,0:00:12.68,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one th{\alpha&HFF&}ing.
+Dialogue: 0,0:00:12.68,0:00:12.70,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one thi{\alpha&HFF&}ng.
+Dialogue: 0,0:00:12.70,0:00:12.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one thin{\alpha&HFF&}g.
+Dialogue: 0,0:00:12.73,0:00:12.76,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one thing{\alpha&HFF&}.
+Dialogue: 0,0:00:12.76,0:00:13.20,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}one thing.
+Dialogue: 0,0:00:13.26,0:00:13.27,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}W{\alpha&HFF&}hat's he gonna
+Dialogue: 0,0:00:13.27,0:00:13.29,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Wh{\alpha&HFF&}at's he gonna
+Dialogue: 0,0:00:13.29,0:00:13.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Wha{\alpha&HFF&}t's he gonna
+Dialogue: 0,0:00:13.30,0:00:13.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What{\alpha&HFF&}'s he gonna
+Dialogue: 0,0:00:13.32,0:00:13.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What'{\alpha&HFF&}s he gonna
+Dialogue: 0,0:00:13.34,0:00:13.35,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's{\alpha&HFF&} he gonna
+Dialogue: 0,0:00:13.35,0:00:13.37,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's {\alpha&HFF&}he gonna
+Dialogue: 0,0:00:13.37,0:00:13.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's h{\alpha&HFF&}e gonna
+Dialogue: 0,0:00:13.38,0:00:13.40,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's he{\alpha&HFF&} gonna
+Dialogue: 0,0:00:13.40,0:00:13.42,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's he {\alpha&HFF&}gonna
+Dialogue: 0,0:00:13.42,0:00:13.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's he g{\alpha&HFF&}onna
+Dialogue: 0,0:00:13.43,0:00:13.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's he go{\alpha&HFF&}nna
+Dialogue: 0,0:00:13.45,0:00:13.46,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's he gon{\alpha&HFF&}na
+Dialogue: 0,0:00:13.46,0:00:13.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's he gonn{\alpha&HFF&}a
+Dialogue: 0,0:00:13.48,0:00:13.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}What's he gonna
+Dialogue: 0,0:00:13.86,0:00:13.89,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}s{\alpha&HFF&}ay to me?
+Dialogue: 0,0:00:13.89,0:00:13.93,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}sa{\alpha&HFF&}y to me?
+Dialogue: 0,0:00:13.93,0:00:13.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say{\alpha&HFF&} to me?
+Dialogue: 0,0:00:13.96,0:00:13.99,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say {\alpha&HFF&}to me?
+Dialogue: 0,0:00:13.99,0:00:14.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say t{\alpha&HFF&}o me?
+Dialogue: 0,0:00:14.02,0:00:14.05,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say to{\alpha&HFF&} me?
+Dialogue: 0,0:00:14.05,0:00:14.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say to {\alpha&HFF&}me?
+Dialogue: 0,0:00:14.09,0:00:14.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say to m{\alpha&HFF&}e?
+Dialogue: 0,0:00:14.12,0:00:14.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say to me{\alpha&HFF&}?
+Dialogue: 0,0:00:14.15,0:00:14.70,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}say to me?
+Dialogue: 0,0:00:15.06,0:00:15.08,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I{\alpha&HFF&}'m seven now!
+Dialogue: 0,0:00:15.08,0:00:15.10,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'{\alpha&HFF&}m seven now!
+Dialogue: 0,0:00:15.10,0:00:15.12,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm{\alpha&HFF&} seven now!
+Dialogue: 0,0:00:15.12,0:00:15.15,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm {\alpha&HFF&}seven now!
+Dialogue: 0,0:00:15.15,0:00:15.17,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm s{\alpha&HFF&}even now!
+Dialogue: 0,0:00:15.17,0:00:15.19,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm se{\alpha&HFF&}ven now!
+Dialogue: 0,0:00:15.19,0:00:15.22,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm sev{\alpha&HFF&}en now!
+Dialogue: 0,0:00:15.22,0:00:15.24,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm seve{\alpha&HFF&}n now!
+Dialogue: 0,0:00:15.24,0:00:15.26,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm seven{\alpha&HFF&} now!
+Dialogue: 0,0:00:15.26,0:00:15.28,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm seven {\alpha&HFF&}now!
+Dialogue: 0,0:00:15.28,0:00:15.31,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm seven n{\alpha&HFF&}ow!
+Dialogue: 0,0:00:15.31,0:00:15.33,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm seven no{\alpha&HFF&}w!
+Dialogue: 0,0:00:15.33,0:00:15.35,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm seven now{\alpha&HFF&}!
+Dialogue: 0,0:00:15.35,0:00:16.23,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm seven now!
+Dialogue: 0,0:00:16.39,0:00:16.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}T{\alpha&HFF&}hat was the
+Dialogue: 0,0:00:16.41,0:00:16.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Th{\alpha&HFF&}at was the
+Dialogue: 0,0:00:16.43,0:00:16.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Tha{\alpha&HFF&}t was the
+Dialogue: 0,0:00:16.45,0:00:16.46,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That{\alpha&HFF&} was the
+Dialogue: 0,0:00:16.46,0:00:16.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That {\alpha&HFF&}was the
+Dialogue: 0,0:00:16.48,0:00:16.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That w{\alpha&HFF&}as the
+Dialogue: 0,0:00:16.50,0:00:16.52,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That wa{\alpha&HFF&}s the
+Dialogue: 0,0:00:16.52,0:00:16.54,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That was{\alpha&HFF&} the
+Dialogue: 0,0:00:16.54,0:00:16.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That was {\alpha&HFF&}the
+Dialogue: 0,0:00:16.56,0:00:16.57,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That was t{\alpha&HFF&}he
+Dialogue: 0,0:00:16.57,0:00:16.59,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That was th{\alpha&HFF&}e
+Dialogue: 0,0:00:16.59,0:00:16.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That was the
+Dialogue: 0,0:00:16.95,0:00:16.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}y{\alpha&HFF&}ear Biscuit started
+Dialogue: 0,0:00:16.96,0:00:16.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ye{\alpha&HFF&}ar Biscuit started
+Dialogue: 0,0:00:16.98,0:00:16.99,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}yea{\alpha&HFF&}r Biscuit started
+Dialogue: 0,0:00:16.99,0:00:17.01,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year{\alpha&HFF&} Biscuit started
+Dialogue: 0,0:00:17.01,0:00:17.03,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year {\alpha&HFF&}Biscuit started
+Dialogue: 0,0:00:17.03,0:00:17.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year B{\alpha&HFF&}iscuit started
+Dialogue: 0,0:00:17.04,0:00:17.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Bi{\alpha&HFF&}scuit started
+Dialogue: 0,0:00:17.06,0:00:17.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Bis{\alpha&HFF&}cuit started
+Dialogue: 0,0:00:17.07,0:00:17.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Bisc{\alpha&HFF&}uit started
+Dialogue: 0,0:00:17.09,0:00:17.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscu{\alpha&HFF&}it started
+Dialogue: 0,0:00:17.10,0:00:17.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscui{\alpha&HFF&}t started
+Dialogue: 0,0:00:17.12,0:00:17.14,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit{\alpha&HFF&} started
+Dialogue: 0,0:00:17.14,0:00:17.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit {\alpha&HFF&}started
+Dialogue: 0,0:00:17.15,0:00:17.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit s{\alpha&HFF&}tarted
+Dialogue: 0,0:00:17.17,0:00:17.18,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit st{\alpha&HFF&}arted
+Dialogue: 0,0:00:17.18,0:00:17.20,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit sta{\alpha&HFF&}rted
+Dialogue: 0,0:00:17.20,0:00:17.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit star{\alpha&HFF&}ted
+Dialogue: 0,0:00:17.22,0:00:17.23,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit start{\alpha&HFF&}ed
+Dialogue: 0,0:00:17.23,0:00:17.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit starte{\alpha&HFF&}d
+Dialogue: 0,0:00:17.25,0:00:17.74,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year Biscuit started
+Dialogue: 0,0:00:17.75,0:00:17.77,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}w{\alpha&HFF&}aiting for me
+Dialogue: 0,0:00:17.77,0:00:17.79,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}wa{\alpha&HFF&}iting for me
+Dialogue: 0,0:00:17.79,0:00:17.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}wai{\alpha&HFF&}ting for me
+Dialogue: 0,0:00:17.80,0:00:17.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}wait{\alpha&HFF&}ing for me
+Dialogue: 0,0:00:17.82,0:00:17.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiti{\alpha&HFF&}ng for me
+Dialogue: 0,0:00:17.84,0:00:17.86,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waitin{\alpha&HFF&}g for me
+Dialogue: 0,0:00:17.86,0:00:17.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting{\alpha&HFF&} for me
+Dialogue: 0,0:00:17.88,0:00:17.90,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting {\alpha&HFF&}for me
+Dialogue: 0,0:00:17.90,0:00:17.92,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting f{\alpha&HFF&}or me
+Dialogue: 0,0:00:17.92,0:00:17.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting fo{\alpha&HFF&}r me
+Dialogue: 0,0:00:17.94,0:00:17.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting for{\alpha&HFF&} me
+Dialogue: 0,0:00:17.96,0:00:17.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting for {\alpha&HFF&}me
+Dialogue: 0,0:00:17.98,0:00:17.99,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting for m{\alpha&HFF&}e
+Dialogue: 0,0:00:17.99,0:00:18.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}waiting for me
+Dialogue: 0,0:00:18.42,0:00:18.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a{\alpha&HFF&}t the gate.
+Dialogue: 0,0:00:18.45,0:00:18.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at{\alpha&HFF&} the gate.
+Dialogue: 0,0:00:18.48,0:00:18.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at {\alpha&HFF&}the gate.
+Dialogue: 0,0:00:18.50,0:00:18.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at t{\alpha&HFF&}he gate.
+Dialogue: 0,0:00:18.53,0:00:18.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at th{\alpha&HFF&}e gate.
+Dialogue: 0,0:00:18.56,0:00:18.58,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at the{\alpha&HFF&} gate.
+Dialogue: 0,0:00:18.58,0:00:18.61,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at the {\alpha&HFF&}gate.
+Dialogue: 0,0:00:18.61,0:00:18.64,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at the g{\alpha&HFF&}ate.
+Dialogue: 0,0:00:18.64,0:00:18.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at the ga{\alpha&HFF&}te.
+Dialogue: 0,0:00:18.66,0:00:18.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at the gat{\alpha&HFF&}e.
+Dialogue: 0,0:00:18.69,0:00:18.72,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at the gate{\alpha&HFF&}.
+Dialogue: 0,0:00:18.72,0:00:19.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at the gate.
+Dialogue: 0,0:00:19.23,0:00:19.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}E{\alpha&HFF&}very single day.
+Dialogue: 0,0:00:19.25,0:00:19.27,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Ev{\alpha&HFF&}ery single day.
+Dialogue: 0,0:00:19.27,0:00:19.29,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Eve{\alpha&HFF&}ry single day.
+Dialogue: 0,0:00:19.29,0:00:19.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Ever{\alpha&HFF&}y single day.
+Dialogue: 0,0:00:19.30,0:00:19.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every{\alpha&HFF&} single day.
+Dialogue: 0,0:00:19.32,0:00:19.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every {\alpha&HFF&}single day.
+Dialogue: 0,0:00:19.34,0:00:19.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every s{\alpha&HFF&}ingle day.
+Dialogue: 0,0:00:19.36,0:00:19.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every si{\alpha&HFF&}ngle day.
+Dialogue: 0,0:00:19.38,0:00:19.40,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every sin{\alpha&HFF&}gle day.
+Dialogue: 0,0:00:19.40,0:00:19.42,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every sing{\alpha&HFF&}le day.
+Dialogue: 0,0:00:19.42,0:00:19.44,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every singl{\alpha&HFF&}e day.
+Dialogue: 0,0:00:19.44,0:00:19.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every single{\alpha&HFF&} day.
+Dialogue: 0,0:00:19.45,0:00:19.47,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every single {\alpha&HFF&}day.
+Dialogue: 0,0:00:19.47,0:00:19.49,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every single d{\alpha&HFF&}ay.
+Dialogue: 0,0:00:19.49,0:00:19.51,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every single da{\alpha&HFF&}y.
+Dialogue: 0,0:00:19.51,0:00:19.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every single day{\alpha&HFF&}.
+Dialogue: 0,0:00:19.53,0:00:20.55,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Every single day.
+Dialogue: 0,0:00:20.81,0:00:20.83,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}B{\alpha&HFF&}ut he forgot
+Dialogue: 0,0:00:20.83,0:00:20.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bu{\alpha&HFF&}t he forgot
+Dialogue: 0,0:00:20.85,0:00:20.87,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But{\alpha&HFF&} he forgot
+Dialogue: 0,0:00:20.87,0:00:20.89,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But {\alpha&HFF&}he forgot
+Dialogue: 0,0:00:20.89,0:00:20.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But h{\alpha&HFF&}e forgot
+Dialogue: 0,0:00:20.91,0:00:20.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he{\alpha&HFF&} forgot
+Dialogue: 0,0:00:20.94,0:00:20.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he {\alpha&HFF&}forgot
+Dialogue: 0,0:00:20.96,0:00:20.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he f{\alpha&HFF&}orgot
+Dialogue: 0,0:00:20.98,0:00:21.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he fo{\alpha&HFF&}rgot
+Dialogue: 0,0:00:21.00,0:00:21.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he for{\alpha&HFF&}got
+Dialogue: 0,0:00:21.02,0:00:21.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he forg{\alpha&HFF&}ot
+Dialogue: 0,0:00:21.04,0:00:21.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he forgo{\alpha&HFF&}t
+Dialogue: 0,0:00:21.06,0:00:21.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}But he forgot
+Dialogue: 0,0:00:21.49,0:00:21.51,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}o{\alpha&HFF&}ur secret high
+Dialogue: 0,0:00:21.51,0:00:21.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ou{\alpha&HFF&}r secret high
+Dialogue: 0,0:00:21.53,0:00:21.55,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our{\alpha&HFF&} secret high
+Dialogue: 0,0:00:21.55,0:00:21.57,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our {\alpha&HFF&}secret high
+Dialogue: 0,0:00:21.57,0:00:21.58,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our s{\alpha&HFF&}ecret high
+Dialogue: 0,0:00:21.58,0:00:21.60,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our se{\alpha&HFF&}cret high
+Dialogue: 0,0:00:21.60,0:00:21.62,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our sec{\alpha&HFF&}ret high
+Dialogue: 0,0:00:21.62,0:00:21.64,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secr{\alpha&HFF&}et high
+Dialogue: 0,0:00:21.64,0:00:21.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secre{\alpha&HFF&}t high
+Dialogue: 0,0:00:21.66,0:00:21.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secret{\alpha&HFF&} high
+Dialogue: 0,0:00:21.67,0:00:21.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secret {\alpha&HFF&}high
+Dialogue: 0,0:00:21.69,0:00:21.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secret h{\alpha&HFF&}igh
+Dialogue: 0,0:00:21.71,0:00:21.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secret hi{\alpha&HFF&}gh
+Dialogue: 0,0:00:21.73,0:00:21.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secret hig{\alpha&HFF&}h
+Dialogue: 0,0:00:21.75,0:00:22.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}our secret high
+Dialogue: 0,0:00:22.18,0:00:22.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}f{\alpha&HFF&}ive.
+Dialogue: 0,0:00:22.22,0:00:22.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fi{\alpha&HFF&}ve.
+Dialogue: 0,0:00:22.26,0:00:22.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fiv{\alpha&HFF&}e.
+Dialogue: 0,0:00:22.30,0:00:22.35,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}five{\alpha&HFF&}.
+Dialogue: 0,0:00:22.35,0:00:22.70,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}five.
+Dialogue: 0,0:00:23.26,0:00:23.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}H{\alpha&HFF&}e got scared
+Dialogue: 0,0:00:23.28,0:00:23.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He{\alpha&HFF&} got scared
+Dialogue: 0,0:00:23.30,0:00:23.31,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He {\alpha&HFF&}got scared
+Dialogue: 0,0:00:23.31,0:00:23.33,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He g{\alpha&HFF&}ot scared
+Dialogue: 0,0:00:23.33,0:00:23.35,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He go{\alpha&HFF&}t scared
+Dialogue: 0,0:00:23.35,0:00:23.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got{\alpha&HFF&} scared
+Dialogue: 0,0:00:23.36,0:00:23.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got {\alpha&HFF&}scared
+Dialogue: 0,0:00:23.38,0:00:23.40,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got s{\alpha&HFF&}cared
+Dialogue: 0,0:00:23.40,0:00:23.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got sc{\alpha&HFF&}ared
+Dialogue: 0,0:00:23.41,0:00:23.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got sca{\alpha&HFF&}red
+Dialogue: 0,0:00:23.43,0:00:23.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got scar{\alpha&HFF&}ed
+Dialogue: 0,0:00:23.45,0:00:23.46,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got scare{\alpha&HFF&}d
+Dialogue: 0,0:00:23.46,0:00:23.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}He got scared
+Dialogue: 0,0:00:23.81,0:00:23.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}o{\alpha&HFF&}f the rain,
+Dialogue: 0,0:00:23.84,0:00:23.86,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of{\alpha&HFF&} the rain,
+Dialogue: 0,0:00:23.86,0:00:23.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of {\alpha&HFF&}the rain,
+Dialogue: 0,0:00:23.88,0:00:23.90,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of t{\alpha&HFF&}he rain,
+Dialogue: 0,0:00:23.90,0:00:23.92,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of th{\alpha&HFF&}e rain,
+Dialogue: 0,0:00:23.92,0:00:23.95,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of the{\alpha&HFF&} rain,
+Dialogue: 0,0:00:23.95,0:00:23.97,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of the {\alpha&HFF&}rain,
+Dialogue: 0,0:00:23.97,0:00:23.99,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of the r{\alpha&HFF&}ain,
+Dialogue: 0,0:00:23.99,0:00:24.01,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of the ra{\alpha&HFF&}in,
+Dialogue: 0,0:00:24.01,0:00:24.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of the rai{\alpha&HFF&}n,
+Dialogue: 0,0:00:24.04,0:00:24.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of the rain{\alpha&HFF&},
+Dialogue: 0,0:00:24.06,0:00:24.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}of the rain,
+Dialogue: 0,0:00:24.49,0:00:24.51,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}l{\alpha&HFF&}ike he'd never
+Dialogue: 0,0:00:24.51,0:00:24.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}li{\alpha&HFF&}ke he'd never
+Dialogue: 0,0:00:24.53,0:00:24.54,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}lik{\alpha&HFF&}e he'd never
+Dialogue: 0,0:00:24.54,0:00:24.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like{\alpha&HFF&} he'd never
+Dialogue: 0,0:00:24.56,0:00:24.57,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like {\alpha&HFF&}he'd never
+Dialogue: 0,0:00:24.57,0:00:24.59,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like h{\alpha&HFF&}e'd never
+Dialogue: 0,0:00:24.59,0:00:24.61,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he{\alpha&HFF&}'d never
+Dialogue: 0,0:00:24.61,0:00:24.62,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'{\alpha&HFF&}d never
+Dialogue: 0,0:00:24.62,0:00:24.64,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'd{\alpha&HFF&} never
+Dialogue: 0,0:00:24.64,0:00:24.65,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'd {\alpha&HFF&}never
+Dialogue: 0,0:00:24.65,0:00:24.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'd n{\alpha&HFF&}ever
+Dialogue: 0,0:00:24.67,0:00:24.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'd ne{\alpha&HFF&}ver
+Dialogue: 0,0:00:24.69,0:00:24.70,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'd nev{\alpha&HFF&}er
+Dialogue: 0,0:00:24.70,0:00:24.72,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'd neve{\alpha&HFF&}r
+Dialogue: 0,0:00:24.72,0:00:25.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}like he'd never
+Dialogue: 0,0:00:25.11,0:00:25.13,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}s{\alpha&HFF&}een it before.
+Dialogue: 0,0:00:25.13,0:00:25.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}se{\alpha&HFF&}en it before.
+Dialogue: 0,0:00:25.15,0:00:25.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}see{\alpha&HFF&}n it before.
+Dialogue: 0,0:00:25.17,0:00:25.20,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen{\alpha&HFF&} it before.
+Dialogue: 0,0:00:25.20,0:00:25.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen {\alpha&HFF&}it before.
+Dialogue: 0,0:00:25.22,0:00:25.24,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen i{\alpha&HFF&}t before.
+Dialogue: 0,0:00:25.24,0:00:25.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it{\alpha&HFF&} before.
+Dialogue: 0,0:00:25.26,0:00:25.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it {\alpha&HFF&}before.
+Dialogue: 0,0:00:25.28,0:00:25.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it b{\alpha&HFF&}efore.
+Dialogue: 0,0:00:25.30,0:00:25.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it be{\alpha&HFF&}fore.
+Dialogue: 0,0:00:25.32,0:00:25.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it bef{\alpha&HFF&}ore.
+Dialogue: 0,0:00:25.34,0:00:25.37,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it befo{\alpha&HFF&}re.
+Dialogue: 0,0:00:25.37,0:00:25.39,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it befor{\alpha&HFF&}e.
+Dialogue: 0,0:00:25.39,0:00:25.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it before{\alpha&HFF&}.
+Dialogue: 0,0:00:25.41,0:00:26.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}seen it before.
+Dialogue: 0,0:00:26.13,0:00:26.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}M{\alpha&HFF&}om said he
+Dialogue: 0,0:00:26.15,0:00:26.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mo{\alpha&HFF&}m said he
+Dialogue: 0,0:00:26.17,0:00:26.18,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom{\alpha&HFF&} said he
+Dialogue: 0,0:00:26.18,0:00:26.20,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom {\alpha&HFF&}said he
+Dialogue: 0,0:00:26.20,0:00:26.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom s{\alpha&HFF&}aid he
+Dialogue: 0,0:00:26.22,0:00:26.24,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom sa{\alpha&HFF&}id he
+Dialogue: 0,0:00:26.24,0:00:26.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom sai{\alpha&HFF&}d he
+Dialogue: 0,0:00:26.26,0:00:26.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom said{\alpha&HFF&} he
+Dialogue: 0,0:00:26.28,0:00:26.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom said {\alpha&HFF&}he
+Dialogue: 0,0:00:26.30,0:00:26.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom said h{\alpha&HFF&}e
+Dialogue: 0,0:00:26.32,0:00:26.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Mom said he
+Dialogue: 0,0:00:26.67,0:00:26.68,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}w{\alpha&HFF&}as just growing
+Dialogue: 0,0:00:26.68,0:00:26.70,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}wa{\alpha&HFF&}s just growing
+Dialogue: 0,0:00:26.70,0:00:26.72,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was{\alpha&HFF&} just growing
+Dialogue: 0,0:00:26.72,0:00:26.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was {\alpha&HFF&}just growing
+Dialogue: 0,0:00:26.73,0:00:26.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was j{\alpha&HFF&}ust growing
+Dialogue: 0,0:00:26.75,0:00:26.77,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was ju{\alpha&HFF&}st growing
+Dialogue: 0,0:00:26.77,0:00:26.78,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was jus{\alpha&HFF&}t growing
+Dialogue: 0,0:00:26.78,0:00:26.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just{\alpha&HFF&} growing
+Dialogue: 0,0:00:26.80,0:00:26.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just {\alpha&HFF&}growing
+Dialogue: 0,0:00:26.82,0:00:26.83,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just g{\alpha&HFF&}rowing
+Dialogue: 0,0:00:26.83,0:00:26.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just gr{\alpha&HFF&}owing
+Dialogue: 0,0:00:26.85,0:00:26.86,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just gro{\alpha&HFF&}wing
+Dialogue: 0,0:00:26.86,0:00:26.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just grow{\alpha&HFF&}ing
+Dialogue: 0,0:00:26.88,0:00:26.90,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just growi{\alpha&HFF&}ng
+Dialogue: 0,0:00:26.90,0:00:26.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just growin{\alpha&HFF&}g
+Dialogue: 0,0:00:26.91,0:00:27.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}was just growing
+Dialogue: 0,0:00:27.33,0:00:27.40,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}u{\alpha&HFF&}p.
+Dialogue: 0,0:00:27.40,0:00:27.47,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}up{\alpha&HFF&}.
+Dialogue: 0,0:00:27.47,0:00:27.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}up.
+Dialogue: 0,0:00:28.21,0:00:28.24,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I{\alpha&HFF&}'m nine now!
+Dialogue: 0,0:00:28.24,0:00:28.26,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'{\alpha&HFF&}m nine now!
+Dialogue: 0,0:00:28.26,0:00:28.28,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm{\alpha&HFF&} nine now!
+Dialogue: 0,0:00:28.28,0:00:28.31,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm {\alpha&HFF&}nine now!
+Dialogue: 0,0:00:28.31,0:00:28.33,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm n{\alpha&HFF&}ine now!
+Dialogue: 0,0:00:28.33,0:00:28.36,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm ni{\alpha&HFF&}ne now!
+Dialogue: 0,0:00:28.36,0:00:28.38,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm nin{\alpha&HFF&}e now!
+Dialogue: 0,0:00:28.38,0:00:28.41,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm nine{\alpha&HFF&} now!
+Dialogue: 0,0:00:28.41,0:00:28.43,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm nine {\alpha&HFF&}now!
+Dialogue: 0,0:00:28.43,0:00:28.46,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm nine n{\alpha&HFF&}ow!
+Dialogue: 0,0:00:28.46,0:00:28.48,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm nine no{\alpha&HFF&}w!
+Dialogue: 0,0:00:28.48,0:00:28.51,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm nine now{\alpha&HFF&}!
+Dialogue: 0,0:00:28.51,0:00:29.33,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm nine now!
+Dialogue: 0,0:00:29.89,0:00:29.92,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I{\alpha&HFF&}'m twelve.
+Dialogue: 0,0:00:29.92,0:00:29.95,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'{\alpha&HFF&}m twelve.
+Dialogue: 0,0:00:29.95,0:00:29.98,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm{\alpha&HFF&} twelve.
+Dialogue: 0,0:00:29.98,0:00:30.01,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm {\alpha&HFF&}twelve.
+Dialogue: 0,0:00:30.01,0:00:30.04,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm t{\alpha&HFF&}welve.
+Dialogue: 0,0:00:30.04,0:00:30.07,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm tw{\alpha&HFF&}elve.
+Dialogue: 0,0:00:30.07,0:00:30.10,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm twe{\alpha&HFF&}lve.
+Dialogue: 0,0:00:30.10,0:00:30.12,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm twel{\alpha&HFF&}ve.
+Dialogue: 0,0:00:30.12,0:00:30.15,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm twelv{\alpha&HFF&}e.
+Dialogue: 0,0:00:30.15,0:00:30.18,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm twelve{\alpha&HFF&}.
+Dialogue: 0,0:00:30.18,0:00:30.92,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}I'm twelve.
+Dialogue: 0,0:00:31.18,0:00:31.20,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I{\alpha&HFF&} kept a
+Dialogue: 0,0:00:31.20,0:00:31.23,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I {\alpha&HFF&}kept a
+Dialogue: 0,0:00:31.23,0:00:31.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I k{\alpha&HFF&}ept a
+Dialogue: 0,0:00:31.25,0:00:31.27,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I ke{\alpha&HFF&}pt a
+Dialogue: 0,0:00:31.27,0:00:31.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I kep{\alpha&HFF&}t a
+Dialogue: 0,0:00:31.30,0:00:31.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I kept{\alpha&HFF&} a
+Dialogue: 0,0:00:31.32,0:00:31.35,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I kept {\alpha&HFF&}a
+Dialogue: 0,0:00:31.35,0:00:31.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I kept a
+Dialogue: 0,0:00:31.68,0:00:31.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}l{\alpha&HFF&}ist of everything
+Dialogue: 0,0:00:31.69,0:00:31.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}li{\alpha&HFF&}st of everything
+Dialogue: 0,0:00:31.71,0:00:31.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}lis{\alpha&HFF&}t of everything
+Dialogue: 0,0:00:31.73,0:00:31.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list{\alpha&HFF&} of everything
+Dialogue: 0,0:00:31.75,0:00:31.77,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list {\alpha&HFF&}of everything
+Dialogue: 0,0:00:31.77,0:00:31.78,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list o{\alpha&HFF&}f everything
+Dialogue: 0,0:00:31.78,0:00:31.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of{\alpha&HFF&} everything
+Dialogue: 0,0:00:31.80,0:00:31.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of {\alpha&HFF&}everything
+Dialogue: 0,0:00:31.82,0:00:31.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of e{\alpha&HFF&}verything
+Dialogue: 0,0:00:31.84,0:00:31.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of ev{\alpha&HFF&}erything
+Dialogue: 0,0:00:31.85,0:00:31.87,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of eve{\alpha&HFF&}rything
+Dialogue: 0,0:00:31.87,0:00:31.89,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of ever{\alpha&HFF&}ything
+Dialogue: 0,0:00:31.89,0:00:31.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of every{\alpha&HFF&}thing
+Dialogue: 0,0:00:31.91,0:00:31.93,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of everyt{\alpha&HFF&}hing
+Dialogue: 0,0:00:31.93,0:00:31.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of everyth{\alpha&HFF&}ing
+Dialogue: 0,0:00:31.94,0:00:31.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of everythi{\alpha&HFF&}ng
+Dialogue: 0,0:00:31.96,0:00:31.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of everythin{\alpha&HFF&}g
+Dialogue: 0,0:00:31.98,0:00:32.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}list of everything
+Dialogue: 0,0:00:32.51,0:00:32.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}h{\alpha&HFF&}e might say.
+Dialogue: 0,0:00:32.53,0:00:32.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he{\alpha&HFF&} might say.
+Dialogue: 0,0:00:32.56,0:00:32.58,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he {\alpha&HFF&}might say.
+Dialogue: 0,0:00:32.58,0:00:32.61,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he m{\alpha&HFF&}ight say.
+Dialogue: 0,0:00:32.61,0:00:32.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he mi{\alpha&HFF&}ght say.
+Dialogue: 0,0:00:32.63,0:00:32.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he mig{\alpha&HFF&}ht say.
+Dialogue: 0,0:00:32.66,0:00:32.68,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he migh{\alpha&HFF&}t say.
+Dialogue: 0,0:00:32.68,0:00:32.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he might{\alpha&HFF&} say.
+Dialogue: 0,0:00:32.71,0:00:32.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he might {\alpha&HFF&}say.
+Dialogue: 0,0:00:32.73,0:00:32.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he might s{\alpha&HFF&}ay.
+Dialogue: 0,0:00:32.75,0:00:32.78,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he might sa{\alpha&HFF&}y.
+Dialogue: 0,0:00:32.78,0:00:32.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he might say{\alpha&HFF&}.
+Dialogue: 0,0:00:32.80,0:00:33.35,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he might say.
+Dialogue: 0,0:00:33.71,0:00:33.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}T{\alpha&HFF&}he morning I
+Dialogue: 0,0:00:33.73,0:00:33.74,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Th{\alpha&HFF&}e morning I
+Dialogue: 0,0:00:33.74,0:00:33.76,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The{\alpha&HFF&} morning I
+Dialogue: 0,0:00:33.76,0:00:33.78,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The {\alpha&HFF&}morning I
+Dialogue: 0,0:00:33.78,0:00:33.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The m{\alpha&HFF&}orning I
+Dialogue: 0,0:00:33.80,0:00:33.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The mo{\alpha&HFF&}rning I
+Dialogue: 0,0:00:33.82,0:00:33.83,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The mor{\alpha&HFF&}ning I
+Dialogue: 0,0:00:33.83,0:00:33.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The morn{\alpha&HFF&}ing I
+Dialogue: 0,0:00:33.85,0:00:33.87,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The morni{\alpha&HFF&}ng I
+Dialogue: 0,0:00:33.87,0:00:33.89,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The mornin{\alpha&HFF&}g I
+Dialogue: 0,0:00:33.89,0:00:33.91,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The morning{\alpha&HFF&} I
+Dialogue: 0,0:00:33.91,0:00:33.92,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The morning {\alpha&HFF&}I
+Dialogue: 0,0:00:33.92,0:00:34.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The morning I
+Dialogue: 0,0:00:34.31,0:00:34.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}t{\alpha&HFF&}urned fifteen,
+Dialogue: 0,0:00:34.32,0:00:34.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}tu{\alpha&HFF&}rned fifteen,
+Dialogue: 0,0:00:34.34,0:00:34.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}tur{\alpha&HFF&}ned fifteen,
+Dialogue: 0,0:00:34.36,0:00:34.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turn{\alpha&HFF&}ed fifteen,
+Dialogue: 0,0:00:34.38,0:00:34.40,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turne{\alpha&HFF&}d fifteen,
+Dialogue: 0,0:00:34.40,0:00:34.42,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned{\alpha&HFF&} fifteen,
+Dialogue: 0,0:00:34.42,0:00:34.44,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned {\alpha&HFF&}fifteen,
+Dialogue: 0,0:00:34.44,0:00:34.46,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned f{\alpha&HFF&}ifteen,
+Dialogue: 0,0:00:34.46,0:00:34.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned fi{\alpha&HFF&}fteen,
+Dialogue: 0,0:00:34.48,0:00:34.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned fif{\alpha&HFF&}teen,
+Dialogue: 0,0:00:34.50,0:00:34.52,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned fift{\alpha&HFF&}een,
+Dialogue: 0,0:00:34.52,0:00:34.54,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned fifte{\alpha&HFF&}en,
+Dialogue: 0,0:00:34.54,0:00:34.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned fiftee{\alpha&HFF&}n,
+Dialogue: 0,0:00:34.56,0:00:34.58,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned fifteen{\alpha&HFF&},
+Dialogue: 0,0:00:34.58,0:00:35.05,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}turned fifteen,
+Dialogue: 0,0:00:35.06,0:00:35.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}B{\alpha&HFF&}iscuit didn't
+Dialogue: 0,0:00:35.07,0:00:35.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bi{\alpha&HFF&}scuit didn't
+Dialogue: 0,0:00:35.09,0:00:35.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bis{\alpha&HFF&}cuit didn't
+Dialogue: 0,0:00:35.10,0:00:35.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Bisc{\alpha&HFF&}uit didn't
+Dialogue: 0,0:00:35.12,0:00:35.13,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscu{\alpha&HFF&}it didn't
+Dialogue: 0,0:00:35.13,0:00:35.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscui{\alpha&HFF&}t didn't
+Dialogue: 0,0:00:35.15,0:00:35.16,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit{\alpha&HFF&} didn't
+Dialogue: 0,0:00:35.16,0:00:35.18,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit {\alpha&HFF&}didn't
+Dialogue: 0,0:00:35.18,0:00:35.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit d{\alpha&HFF&}idn't
+Dialogue: 0,0:00:35.19,0:00:35.21,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit di{\alpha&HFF&}dn't
+Dialogue: 0,0:00:35.21,0:00:35.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit did{\alpha&HFF&}n't
+Dialogue: 0,0:00:35.22,0:00:35.24,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit didn{\alpha&HFF&}'t
+Dialogue: 0,0:00:35.24,0:00:35.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit didn'{\alpha&HFF&}t
+Dialogue: 0,0:00:35.25,0:00:35.58,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Biscuit didn't
+Dialogue: 0,0:00:35.59,0:00:35.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}g{\alpha&HFF&}et up.
+Dialogue: 0,0:00:35.63,0:00:35.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ge{\alpha&HFF&}t up.
+Dialogue: 0,0:00:35.67,0:00:35.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}get{\alpha&HFF&} up.
+Dialogue: 0,0:00:35.71,0:00:35.76,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}get {\alpha&HFF&}up.
+Dialogue: 0,0:00:35.76,0:00:35.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}get u{\alpha&HFF&}p.
+Dialogue: 0,0:00:35.80,0:00:35.84,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}get up{\alpha&HFF&}.
+Dialogue: 0,0:00:35.84,0:00:36.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}get up.
+Dialogue: 0,0:00:36.88,0:00:36.90,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}T{\alpha&HFF&}hen, for the
+Dialogue: 0,0:00:36.90,0:00:36.92,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Th{\alpha&HFF&}en, for the
+Dialogue: 0,0:00:36.92,0:00:36.94,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}The{\alpha&HFF&}n, for the
+Dialogue: 0,0:00:36.94,0:00:36.95,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then{\alpha&HFF&}, for the
+Dialogue: 0,0:00:36.95,0:00:36.97,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then,{\alpha&HFF&} for the
+Dialogue: 0,0:00:36.97,0:00:36.99,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, {\alpha&HFF&}for the
+Dialogue: 0,0:00:36.99,0:00:37.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, f{\alpha&HFF&}or the
+Dialogue: 0,0:00:37.00,0:00:37.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, fo{\alpha&HFF&}r the
+Dialogue: 0,0:00:37.02,0:00:37.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, for{\alpha&HFF&} the
+Dialogue: 0,0:00:37.04,0:00:37.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, for {\alpha&HFF&}the
+Dialogue: 0,0:00:37.06,0:00:37.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, for t{\alpha&HFF&}he
+Dialogue: 0,0:00:37.07,0:00:37.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, for th{\alpha&HFF&}e
+Dialogue: 0,0:00:37.09,0:00:37.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Then, for the
+Dialogue: 0,0:00:37.46,0:00:37.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}f{\alpha&HFF&}irst time ever,
+Dialogue: 0,0:00:37.48,0:00:37.49,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fi{\alpha&HFF&}rst time ever,
+Dialogue: 0,0:00:37.49,0:00:37.51,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fir{\alpha&HFF&}st time ever,
+Dialogue: 0,0:00:37.51,0:00:37.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}firs{\alpha&HFF&}t time ever,
+Dialogue: 0,0:00:37.53,0:00:37.55,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first{\alpha&HFF&} time ever,
+Dialogue: 0,0:00:37.55,0:00:37.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first {\alpha&HFF&}time ever,
+Dialogue: 0,0:00:37.56,0:00:37.58,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first t{\alpha&HFF&}ime ever,
+Dialogue: 0,0:00:37.58,0:00:37.60,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first ti{\alpha&HFF&}me ever,
+Dialogue: 0,0:00:37.60,0:00:37.61,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first tim{\alpha&HFF&}e ever,
+Dialogue: 0,0:00:37.61,0:00:37.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first time{\alpha&HFF&} ever,
+Dialogue: 0,0:00:37.63,0:00:37.65,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first time {\alpha&HFF&}ever,
+Dialogue: 0,0:00:37.65,0:00:37.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first time e{\alpha&HFF&}ver,
+Dialogue: 0,0:00:37.67,0:00:37.68,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first time ev{\alpha&HFF&}er,
+Dialogue: 0,0:00:37.68,0:00:37.70,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first time eve{\alpha&HFF&}r,
+Dialogue: 0,0:00:37.70,0:00:37.72,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first time ever{\alpha&HFF&},
+Dialogue: 0,0:00:37.72,0:00:38.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}first time ever,
+Dialogue: 0,0:00:38.16,0:00:38.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}h{\alpha&HFF&}e opened his
+Dialogue: 0,0:00:38.19,0:00:38.21,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he{\alpha&HFF&} opened his
+Dialogue: 0,0:00:38.21,0:00:38.24,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he {\alpha&HFF&}opened his
+Dialogue: 0,0:00:38.24,0:00:38.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he o{\alpha&HFF&}pened his
+Dialogue: 0,0:00:38.26,0:00:38.29,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he op{\alpha&HFF&}ened his
+Dialogue: 0,0:00:38.29,0:00:38.31,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he ope{\alpha&HFF&}ned his
+Dialogue: 0,0:00:38.31,0:00:38.33,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he open{\alpha&HFF&}ed his
+Dialogue: 0,0:00:38.33,0:00:38.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he opene{\alpha&HFF&}d his
+Dialogue: 0,0:00:38.36,0:00:38.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he opened{\alpha&HFF&} his
+Dialogue: 0,0:00:38.38,0:00:38.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he opened {\alpha&HFF&}his
+Dialogue: 0,0:00:38.41,0:00:38.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he opened h{\alpha&HFF&}is
+Dialogue: 0,0:00:38.43,0:00:38.46,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he opened hi{\alpha&HFF&}s
+Dialogue: 0,0:00:38.46,0:00:38.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}he opened his
+Dialogue: 0,0:00:38.99,0:00:39.03,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}m{\alpha&HFF&}outh.
+Dialogue: 0,0:00:39.03,0:00:39.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}mo{\alpha&HFF&}uth.
+Dialogue: 0,0:00:39.06,0:00:39.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}mou{\alpha&HFF&}th.
+Dialogue: 0,0:00:39.10,0:00:39.14,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}mout{\alpha&HFF&}h.
+Dialogue: 0,0:00:39.14,0:00:39.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}mouth{\alpha&HFF&}.
+Dialogue: 0,0:00:39.17,0:00:39.53,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}mouth.
+Dialogue: 0,0:00:40.59,0:00:40.61,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I{\alpha&HFF&}'m not Biscuit.
+Dialogue: 0,0:00:40.61,0:00:40.63,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'{\alpha&HFF&}m not Biscuit.
+Dialogue: 0,0:00:40.63,0:00:40.65,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm{\alpha&HFF&} not Biscuit.
+Dialogue: 0,0:00:40.65,0:00:40.67,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm {\alpha&HFF&}not Biscuit.
+Dialogue: 0,0:00:40.67,0:00:40.69,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm n{\alpha&HFF&}ot Biscuit.
+Dialogue: 0,0:00:40.69,0:00:40.71,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm no{\alpha&HFF&}t Biscuit.
+Dialogue: 0,0:00:40.71,0:00:40.73,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not{\alpha&HFF&} Biscuit.
+Dialogue: 0,0:00:40.73,0:00:40.75,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not {\alpha&HFF&}Biscuit.
+Dialogue: 0,0:00:40.75,0:00:40.77,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not B{\alpha&HFF&}iscuit.
+Dialogue: 0,0:00:40.77,0:00:40.79,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not Bi{\alpha&HFF&}scuit.
+Dialogue: 0,0:00:40.79,0:00:40.81,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not Bis{\alpha&HFF&}cuit.
+Dialogue: 0,0:00:40.81,0:00:40.83,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not Bisc{\alpha&HFF&}uit.
+Dialogue: 0,0:00:40.83,0:00:40.85,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not Biscu{\alpha&HFF&}it.
+Dialogue: 0,0:00:40.85,0:00:40.87,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not Biscui{\alpha&HFF&}t.
+Dialogue: 0,0:00:40.87,0:00:40.89,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not Biscuit{\alpha&HFF&}.
+Dialogue: 0,0:00:40.89,0:00:42.49,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}I'm not Biscuit.
+Dialogue: 0,0:00:43.45,0:00:43.47,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}B{\alpha&HFF&}iscuit got hit
+Dialogue: 0,0:00:43.47,0:00:43.49,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Bi{\alpha&HFF&}scuit got hit
+Dialogue: 0,0:00:43.49,0:00:43.52,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Bis{\alpha&HFF&}cuit got hit
+Dialogue: 0,0:00:43.52,0:00:43.54,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Bisc{\alpha&HFF&}uit got hit
+Dialogue: 0,0:00:43.54,0:00:43.56,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscu{\alpha&HFF&}it got hit
+Dialogue: 0,0:00:43.56,0:00:43.58,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscui{\alpha&HFF&}t got hit
+Dialogue: 0,0:00:43.58,0:00:43.60,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit{\alpha&HFF&} got hit
+Dialogue: 0,0:00:43.60,0:00:43.62,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit {\alpha&HFF&}got hit
+Dialogue: 0,0:00:43.62,0:00:43.64,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit g{\alpha&HFF&}ot hit
+Dialogue: 0,0:00:43.64,0:00:43.67,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit go{\alpha&HFF&}t hit
+Dialogue: 0,0:00:43.67,0:00:43.69,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit got{\alpha&HFF&} hit
+Dialogue: 0,0:00:43.69,0:00:43.71,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit got {\alpha&HFF&}hit
+Dialogue: 0,0:00:43.71,0:00:43.73,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit got h{\alpha&HFF&}it
+Dialogue: 0,0:00:43.73,0:00:43.75,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit got hi{\alpha&HFF&}t
+Dialogue: 0,0:00:43.75,0:00:44.43,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Biscuit got hit
+Dialogue: 0,0:00:44.44,0:00:44.48,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}b{\alpha&HFF&}y a car
+Dialogue: 0,0:00:44.48,0:00:44.52,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}by{\alpha&HFF&} a car
+Dialogue: 0,0:00:44.52,0:00:44.56,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}by {\alpha&HFF&}a car
+Dialogue: 0,0:00:44.56,0:00:44.60,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}by a{\alpha&HFF&} car
+Dialogue: 0,0:00:44.60,0:00:44.64,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}by a {\alpha&HFF&}car
+Dialogue: 0,0:00:44.64,0:00:44.68,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}by a c{\alpha&HFF&}ar
+Dialogue: 0,0:00:44.68,0:00:44.72,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}by a ca{\alpha&HFF&}r
+Dialogue: 0,0:00:44.72,0:00:45.25,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}by a car
+Dialogue: 0,0:00:45.26,0:00:45.28,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}t{\alpha&HFF&}he day you
+Dialogue: 0,0:00:45.28,0:00:45.31,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}th{\alpha&HFF&}e day you
+Dialogue: 0,0:00:45.31,0:00:45.34,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the{\alpha&HFF&} day you
+Dialogue: 0,0:00:45.34,0:00:45.37,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the {\alpha&HFF&}day you
+Dialogue: 0,0:00:45.37,0:00:45.40,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the d{\alpha&HFF&}ay you
+Dialogue: 0,0:00:45.40,0:00:45.43,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the da{\alpha&HFF&}y you
+Dialogue: 0,0:00:45.43,0:00:45.46,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the day{\alpha&HFF&} you
+Dialogue: 0,0:00:45.46,0:00:45.49,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the day {\alpha&HFF&}you
+Dialogue: 0,0:00:45.49,0:00:45.52,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the day y{\alpha&HFF&}ou
+Dialogue: 0,0:00:45.52,0:00:45.55,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the day yo{\alpha&HFF&}u
+Dialogue: 0,0:00:45.55,0:00:46.06,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}the day you
+Dialogue: 0,0:00:46.07,0:00:46.09,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}t{\alpha&HFF&}urned seven.
+Dialogue: 0,0:00:46.09,0:00:46.12,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}tu{\alpha&HFF&}rned seven.
+Dialogue: 0,0:00:46.12,0:00:46.14,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}tur{\alpha&HFF&}ned seven.
+Dialogue: 0,0:00:46.14,0:00:46.17,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turn{\alpha&HFF&}ed seven.
+Dialogue: 0,0:00:46.17,0:00:46.19,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turne{\alpha&HFF&}d seven.
+Dialogue: 0,0:00:46.19,0:00:46.21,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned{\alpha&HFF&} seven.
+Dialogue: 0,0:00:46.21,0:00:46.24,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned {\alpha&HFF&}seven.
+Dialogue: 0,0:00:46.24,0:00:46.26,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned s{\alpha&HFF&}even.
+Dialogue: 0,0:00:46.26,0:00:46.29,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned se{\alpha&HFF&}ven.
+Dialogue: 0,0:00:46.29,0:00:46.31,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned sev{\alpha&HFF&}en.
+Dialogue: 0,0:00:46.31,0:00:46.34,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned seve{\alpha&HFF&}n.
+Dialogue: 0,0:00:46.34,0:00:46.36,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned seven{\alpha&HFF&}.
+Dialogue: 0,0:00:46.36,0:00:47.31,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}turned seven.
+Dialogue: 0,0:00:47.47,0:00:47.49,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Y{\alpha&HFF&}our mom found
+Dialogue: 0,0:00:47.49,0:00:47.51,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Yo{\alpha&HFF&}ur mom found
+Dialogue: 0,0:00:47.51,0:00:47.54,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}You{\alpha&HFF&}r mom found
+Dialogue: 0,0:00:47.54,0:00:47.56,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your{\alpha&HFF&} mom found
+Dialogue: 0,0:00:47.56,0:00:47.58,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your {\alpha&HFF&}mom found
+Dialogue: 0,0:00:47.58,0:00:47.61,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your m{\alpha&HFF&}om found
+Dialogue: 0,0:00:47.61,0:00:47.63,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mo{\alpha&HFF&}m found
+Dialogue: 0,0:00:47.63,0:00:47.65,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mom{\alpha&HFF&} found
+Dialogue: 0,0:00:47.65,0:00:47.67,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mom {\alpha&HFF&}found
+Dialogue: 0,0:00:47.67,0:00:47.70,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mom f{\alpha&HFF&}ound
+Dialogue: 0,0:00:47.70,0:00:47.72,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mom fo{\alpha&HFF&}und
+Dialogue: 0,0:00:47.72,0:00:47.74,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mom fou{\alpha&HFF&}nd
+Dialogue: 0,0:00:47.74,0:00:47.77,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mom foun{\alpha&HFF&}d
+Dialogue: 0,0:00:47.77,0:00:48.40,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Your mom found
+Dialogue: 0,0:00:48.41,0:00:48.44,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}m{\alpha&HFF&}e that same
+Dialogue: 0,0:00:48.44,0:00:48.46,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me{\alpha&HFF&} that same
+Dialogue: 0,0:00:48.46,0:00:48.49,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me {\alpha&HFF&}that same
+Dialogue: 0,0:00:48.49,0:00:48.52,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me t{\alpha&HFF&}hat same
+Dialogue: 0,0:00:48.52,0:00:48.54,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me th{\alpha&HFF&}at same
+Dialogue: 0,0:00:48.54,0:00:48.57,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me tha{\alpha&HFF&}t same
+Dialogue: 0,0:00:48.57,0:00:48.60,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me that{\alpha&HFF&} same
+Dialogue: 0,0:00:48.60,0:00:48.62,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me that {\alpha&HFF&}same
+Dialogue: 0,0:00:48.62,0:00:48.65,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me that s{\alpha&HFF&}ame
+Dialogue: 0,0:00:48.65,0:00:48.68,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me that sa{\alpha&HFF&}me
+Dialogue: 0,0:00:48.68,0:00:48.70,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me that sam{\alpha&HFF&}e
+Dialogue: 0,0:00:48.70,0:00:49.34,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}me that same
+Dialogue: 0,0:00:49.35,0:00:49.38,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}a{\alpha&HFF&}fternoon.
+Dialogue: 0,0:00:49.38,0:00:49.42,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}af{\alpha&HFF&}ternoon.
+Dialogue: 0,0:00:49.42,0:00:49.45,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}aft{\alpha&HFF&}ernoon.
+Dialogue: 0,0:00:49.45,0:00:49.48,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}afte{\alpha&HFF&}rnoon.
+Dialogue: 0,0:00:49.48,0:00:49.51,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}after{\alpha&HFF&}noon.
+Dialogue: 0,0:00:49.51,0:00:49.54,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}aftern{\alpha&HFF&}oon.
+Dialogue: 0,0:00:49.54,0:00:49.58,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}afterno{\alpha&HFF&}on.
+Dialogue: 0,0:00:49.58,0:00:49.61,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}afternoo{\alpha&HFF&}n.
+Dialogue: 0,0:00:49.61,0:00:49.64,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}afternoon{\alpha&HFF&}.
+Dialogue: 0,0:00:49.64,0:00:50.42,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}afternoon.
+Dialogue: 0,0:00:50.98,0:00:51.01,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}P{\alpha&HFF&}ets only get
+Dialogue: 0,0:00:51.01,0:00:51.03,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pe{\alpha&HFF&}ts only get
+Dialogue: 0,0:00:51.03,0:00:51.06,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pet{\alpha&HFF&}s only get
+Dialogue: 0,0:00:51.06,0:00:51.08,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets{\alpha&HFF&} only get
+Dialogue: 0,0:00:51.08,0:00:51.11,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets {\alpha&HFF&}only get
+Dialogue: 0,0:00:51.11,0:00:51.13,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets o{\alpha&HFF&}nly get
+Dialogue: 0,0:00:51.13,0:00:51.16,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets on{\alpha&HFF&}ly get
+Dialogue: 0,0:00:51.16,0:00:51.18,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets onl{\alpha&HFF&}y get
+Dialogue: 0,0:00:51.18,0:00:51.21,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets only{\alpha&HFF&} get
+Dialogue: 0,0:00:51.21,0:00:51.23,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets only {\alpha&HFF&}get
+Dialogue: 0,0:00:51.23,0:00:51.25,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets only g{\alpha&HFF&}et
+Dialogue: 0,0:00:51.25,0:00:51.28,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets only ge{\alpha&HFF&}t
+Dialogue: 0,0:00:51.28,0:00:52.07,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Pets only get
+Dialogue: 0,0:00:52.08,0:00:52.12,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}t{\alpha&HFF&}o say one
+Dialogue: 0,0:00:52.12,0:00:52.15,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to{\alpha&HFF&} say one
+Dialogue: 0,0:00:52.15,0:00:52.18,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to {\alpha&HFF&}say one
+Dialogue: 0,0:00:52.18,0:00:52.21,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to s{\alpha&HFF&}ay one
+Dialogue: 0,0:00:52.21,0:00:52.24,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to sa{\alpha&HFF&}y one
+Dialogue: 0,0:00:52.24,0:00:52.28,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to say{\alpha&HFF&} one
+Dialogue: 0,0:00:52.28,0:00:52.31,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to say {\alpha&HFF&}one
+Dialogue: 0,0:00:52.31,0:00:52.34,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to say o{\alpha&HFF&}ne
+Dialogue: 0,0:00:52.34,0:00:52.37,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to say on{\alpha&HFF&}e
+Dialogue: 0,0:00:52.37,0:00:52.97,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}to say one
+Dialogue: 0,0:00:52.98,0:00:53.03,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}t{\alpha&HFF&}hing.
+Dialogue: 0,0:00:53.03,0:00:53.07,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}th{\alpha&HFF&}ing.
+Dialogue: 0,0:00:53.07,0:00:53.11,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}thi{\alpha&HFF&}ng.
+Dialogue: 0,0:00:53.11,0:00:53.16,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}thin{\alpha&HFF&}g.
+Dialogue: 0,0:00:53.16,0:00:53.20,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}thing{\alpha&HFF&}.
+Dialogue: 0,0:00:53.20,0:00:53.62,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}thing.
+Dialogue: 0,0:00:54.08,0:00:54.11,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}H{\alpha&HFF&}is was… don't
+Dialogue: 0,0:00:54.11,0:00:54.13,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Hi{\alpha&HFF&}s was… don't
+Dialogue: 0,0:00:54.13,0:00:54.15,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His{\alpha&HFF&} was… don't
+Dialogue: 0,0:00:54.15,0:00:54.18,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His {\alpha&HFF&}was… don't
+Dialogue: 0,0:00:54.18,0:00:54.20,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His w{\alpha&HFF&}as… don't
+Dialogue: 0,0:00:54.20,0:00:54.22,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His wa{\alpha&HFF&}s… don't
+Dialogue: 0,0:00:54.22,0:00:54.24,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was{\alpha&HFF&}… don't
+Dialogue: 0,0:00:54.24,0:00:54.27,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was…{\alpha&HFF&} don't
+Dialogue: 0,0:00:54.27,0:00:54.29,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was… {\alpha&HFF&}don't
+Dialogue: 0,0:00:54.29,0:00:54.31,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was… d{\alpha&HFF&}on't
+Dialogue: 0,0:00:54.31,0:00:54.34,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was… do{\alpha&HFF&}n't
+Dialogue: 0,0:00:54.34,0:00:54.36,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was… don{\alpha&HFF&}'t
+Dialogue: 0,0:00:54.36,0:00:54.38,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was… don'{\alpha&HFF&}t
+Dialogue: 0,0:00:54.38,0:00:54.96,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}His was… don't
+Dialogue: 0,0:00:54.97,0:00:55.00,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}l{\alpha&HFF&}et him come
+Dialogue: 0,0:00:55.00,0:00:55.02,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}le{\alpha&HFF&}t him come
+Dialogue: 0,0:00:55.02,0:00:55.05,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let{\alpha&HFF&} him come
+Dialogue: 0,0:00:55.05,0:00:55.08,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let {\alpha&HFF&}him come
+Dialogue: 0,0:00:55.08,0:00:55.10,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let h{\alpha&HFF&}im come
+Dialogue: 0,0:00:55.10,0:00:55.13,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let hi{\alpha&HFF&}m come
+Dialogue: 0,0:00:55.13,0:00:55.16,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let him{\alpha&HFF&} come
+Dialogue: 0,0:00:55.16,0:00:55.18,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let him {\alpha&HFF&}come
+Dialogue: 0,0:00:55.18,0:00:55.21,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let him c{\alpha&HFF&}ome
+Dialogue: 0,0:00:55.21,0:00:55.24,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let him co{\alpha&HFF&}me
+Dialogue: 0,0:00:55.24,0:00:55.26,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let him com{\alpha&HFF&}e
+Dialogue: 0,0:00:55.26,0:00:55.85,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}let him come
+Dialogue: 0,0:00:55.86,0:00:55.89,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}h{\alpha&HFF&}ome to an
+Dialogue: 0,0:00:55.89,0:00:55.92,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}ho{\alpha&HFF&}me to an
+Dialogue: 0,0:00:55.92,0:00:55.95,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}hom{\alpha&HFF&}e to an
+Dialogue: 0,0:00:55.95,0:00:55.98,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}home{\alpha&HFF&} to an
+Dialogue: 0,0:00:55.98,0:00:56.02,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}home {\alpha&HFF&}to an
+Dialogue: 0,0:00:56.02,0:00:56.05,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}home t{\alpha&HFF&}o an
+Dialogue: 0,0:00:56.05,0:00:56.08,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}home to{\alpha&HFF&} an
+Dialogue: 0,0:00:56.08,0:00:56.11,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}home to {\alpha&HFF&}an
+Dialogue: 0,0:00:56.11,0:00:56.14,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}home to a{\alpha&HFF&}n
+Dialogue: 0,0:00:56.14,0:00:56.73,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}home to an
+Dialogue: 0,0:00:56.74,0:00:56.77,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}e{\alpha&HFF&}mpty gate.
+Dialogue: 0,0:00:56.77,0:00:56.80,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}em{\alpha&HFF&}pty gate.
+Dialogue: 0,0:00:56.80,0:00:56.83,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}emp{\alpha&HFF&}ty gate.
+Dialogue: 0,0:00:56.83,0:00:56.86,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empt{\alpha&HFF&}y gate.
+Dialogue: 0,0:00:56.86,0:00:56.89,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empty{\alpha&HFF&} gate.
+Dialogue: 0,0:00:56.89,0:00:56.92,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empty {\alpha&HFF&}gate.
+Dialogue: 0,0:00:56.92,0:00:56.95,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empty g{\alpha&HFF&}ate.
+Dialogue: 0,0:00:56.95,0:00:56.97,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empty ga{\alpha&HFF&}te.
+Dialogue: 0,0:00:56.97,0:00:57.00,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empty gat{\alpha&HFF&}e.
+Dialogue: 0,0:00:57.00,0:00:57.03,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empty gate{\alpha&HFF&}.
+Dialogue: 0,0:00:57.03,0:00:57.87,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}empty gate.
+Dialogue: 0,0:00:58.53,0:00:58.55,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}S{\alpha&HFF&}o for eight
+Dialogue: 0,0:00:58.55,0:00:58.57,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So{\alpha&HFF&} for eight
+Dialogue: 0,0:00:58.57,0:00:58.59,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So {\alpha&HFF&}for eight
+Dialogue: 0,0:00:58.59,0:00:58.61,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So f{\alpha&HFF&}or eight
+Dialogue: 0,0:00:58.61,0:00:58.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So fo{\alpha&HFF&}r eight
+Dialogue: 0,0:00:58.63,0:00:58.65,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So for{\alpha&HFF&} eight
+Dialogue: 0,0:00:58.65,0:00:58.67,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So for {\alpha&HFF&}eight
+Dialogue: 0,0:00:58.67,0:00:58.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So for e{\alpha&HFF&}ight
+Dialogue: 0,0:00:58.69,0:00:58.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So for ei{\alpha&HFF&}ght
+Dialogue: 0,0:00:58.71,0:00:58.73,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So for eig{\alpha&HFF&}ht
+Dialogue: 0,0:00:58.73,0:00:58.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So for eigh{\alpha&HFF&}t
+Dialogue: 0,0:00:58.75,0:00:59.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}So for eight
+Dialogue: 0,0:00:59.13,0:00:59.16,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}y{\alpha&HFF&}ears,
+Dialogue: 0,0:00:59.16,0:00:59.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ye{\alpha&HFF&}ars,
+Dialogue: 0,0:00:59.19,0:00:59.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}yea{\alpha&HFF&}rs,
+Dialogue: 0,0:00:59.22,0:00:59.24,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}year{\alpha&HFF&}s,
+Dialogue: 0,0:00:59.24,0:00:59.27,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}years{\alpha&HFF&},
+Dialogue: 0,0:00:59.27,0:00:59.56,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}years,
+Dialogue: 0,0:00:59.57,0:00:59.60,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a{\alpha&HFF&} dog I
+Dialogue: 0,0:00:59.60,0:00:59.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a {\alpha&HFF&}dog I
+Dialogue: 0,0:00:59.63,0:00:59.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a d{\alpha&HFF&}og I
+Dialogue: 0,0:00:59.66,0:00:59.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a do{\alpha&HFF&}g I
+Dialogue: 0,0:00:59.69,0:00:59.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a dog{\alpha&HFF&} I
+Dialogue: 0,0:00:59.71,0:00:59.74,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a dog {\alpha&HFF&}I
+Dialogue: 0,0:00:59.74,0:01:00.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a dog I
+Dialogue: 0,0:01:00.08,0:01:00.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}n{\alpha&HFF&}ever knew waited
+Dialogue: 0,0:01:00.10,0:01:00.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ne{\alpha&HFF&}ver knew waited
+Dialogue: 0,0:01:00.12,0:01:00.14,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}nev{\alpha&HFF&}er knew waited
+Dialogue: 0,0:01:00.14,0:01:00.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}neve{\alpha&HFF&}r knew waited
+Dialogue: 0,0:01:00.15,0:01:00.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never{\alpha&HFF&} knew waited
+Dialogue: 0,0:01:00.17,0:01:00.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never {\alpha&HFF&}knew waited
+Dialogue: 0,0:01:00.19,0:01:00.21,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never k{\alpha&HFF&}new waited
+Dialogue: 0,0:01:00.21,0:01:00.22,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never kn{\alpha&HFF&}ew waited
+Dialogue: 0,0:01:00.22,0:01:00.24,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never kne{\alpha&HFF&}w waited
+Dialogue: 0,0:01:00.24,0:01:00.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew{\alpha&HFF&} waited
+Dialogue: 0,0:01:00.26,0:01:00.27,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew {\alpha&HFF&}waited
+Dialogue: 0,0:01:00.27,0:01:00.29,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew w{\alpha&HFF&}aited
+Dialogue: 0,0:01:00.29,0:01:00.31,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew wa{\alpha&HFF&}ited
+Dialogue: 0,0:01:00.31,0:01:00.33,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew wai{\alpha&HFF&}ted
+Dialogue: 0,0:01:00.33,0:01:00.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew wait{\alpha&HFF&}ed
+Dialogue: 0,0:01:00.34,0:01:00.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew waite{\alpha&HFF&}d
+Dialogue: 0,0:01:00.36,0:01:00.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}never knew waited
+Dialogue: 0,0:01:00.83,0:01:00.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a{\alpha&HFF&}t that gate.
+Dialogue: 0,0:01:00.85,0:01:00.88,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at{\alpha&HFF&} that gate.
+Dialogue: 0,0:01:00.88,0:01:00.90,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at {\alpha&HFF&}that gate.
+Dialogue: 0,0:01:00.90,0:01:00.93,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at t{\alpha&HFF&}hat gate.
+Dialogue: 0,0:01:00.93,0:01:00.95,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at th{\alpha&HFF&}at gate.
+Dialogue: 0,0:01:00.95,0:01:00.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at tha{\alpha&HFF&}t gate.
+Dialogue: 0,0:01:00.98,0:01:01.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at that{\alpha&HFF&} gate.
+Dialogue: 0,0:01:01.00,0:01:01.03,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at that {\alpha&HFF&}gate.
+Dialogue: 0,0:01:01.03,0:01:01.05,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at that g{\alpha&HFF&}ate.
+Dialogue: 0,0:01:01.05,0:01:01.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at that ga{\alpha&HFF&}te.
+Dialogue: 0,0:01:01.07,0:01:01.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at that gat{\alpha&HFF&}e.
+Dialogue: 0,0:01:01.10,0:01:01.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at that gate{\alpha&HFF&}.
+Dialogue: 0,0:01:01.12,0:01:01.68,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}at that gate.
+Dialogue: 0,0:01:01.94,0:01:01.96,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}F{\alpha&HFF&}or someone else's
+Dialogue: 0,0:01:01.96,0:01:01.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Fo{\alpha&HFF&}r someone else's
+Dialogue: 0,0:01:01.98,0:01:02.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For{\alpha&HFF&} someone else's
+Dialogue: 0,0:01:02.00,0:01:02.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For {\alpha&HFF&}someone else's
+Dialogue: 0,0:01:02.02,0:01:02.03,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For s{\alpha&HFF&}omeone else's
+Dialogue: 0,0:01:02.03,0:01:02.05,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For so{\alpha&HFF&}meone else's
+Dialogue: 0,0:01:02.05,0:01:02.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For som{\alpha&HFF&}eone else's
+Dialogue: 0,0:01:02.07,0:01:02.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For some{\alpha&HFF&}one else's
+Dialogue: 0,0:01:02.09,0:01:02.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someo{\alpha&HFF&}ne else's
+Dialogue: 0,0:01:02.10,0:01:02.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someon{\alpha&HFF&}e else's
+Dialogue: 0,0:01:02.12,0:01:02.14,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone{\alpha&HFF&} else's
+Dialogue: 0,0:01:02.14,0:01:02.16,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone {\alpha&HFF&}else's
+Dialogue: 0,0:01:02.16,0:01:02.18,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone e{\alpha&HFF&}lse's
+Dialogue: 0,0:01:02.18,0:01:02.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone el{\alpha&HFF&}se's
+Dialogue: 0,0:01:02.19,0:01:02.21,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone els{\alpha&HFF&}e's
+Dialogue: 0,0:01:02.21,0:01:02.23,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone else{\alpha&HFF&}'s
+Dialogue: 0,0:01:02.23,0:01:02.25,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone else'{\alpha&HFF&}s
+Dialogue: 0,0:01:02.25,0:01:02.92,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}For someone else's
+Dialogue: 0,0:01:02.93,0:01:02.99,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}b{\alpha&HFF&}oy.
+Dialogue: 0,0:01:02.99,0:01:03.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}bo{\alpha&HFF&}y.
+Dialogue: 0,0:01:03.04,0:01:03.10,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}boy{\alpha&HFF&}.
+Dialogue: 0,0:01:03.10,0:01:03.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}boy.
+Dialogue: 0,0:01:04.26,0:01:04.30,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}D{\alpha&HFF&}id I do
+Dialogue: 0,0:01:04.30,0:01:04.34,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Di{\alpha&HFF&}d I do
+Dialogue: 0,0:01:04.34,0:01:04.38,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Did{\alpha&HFF&} I do
+Dialogue: 0,0:01:04.38,0:01:04.42,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Did {\alpha&HFF&}I do
+Dialogue: 0,0:01:04.42,0:01:04.46,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Did I{\alpha&HFF&} do
+Dialogue: 0,0:01:04.46,0:01:04.50,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Did I {\alpha&HFF&}do
+Dialogue: 0,0:01:04.50,0:01:04.54,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Did I d{\alpha&HFF&}o
+Dialogue: 0,0:01:04.54,0:01:05.44,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}Did I do
+Dialogue: 0,0:01:05.45,0:01:05.52,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}o{\alpha&HFF&}kay?
+Dialogue: 0,0:01:05.52,0:01:05.58,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}ok{\alpha&HFF&}ay?
+Dialogue: 0,0:01:05.58,0:01:05.65,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}oka{\alpha&HFF&}y?
+Dialogue: 0,0:01:05.65,0:01:05.71,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}okay{\alpha&HFF&}?
+Dialogue: 0,0:01:05.71,0:01:06.46,Cap,,0,0,0,,{\pos(540,1300)\1c&H7FDCFF&}okay?
+Dialogue: 0,0:01:07.02,0:01:07.04,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}Y{\alpha&HFF&}ou did perfect.
+Dialogue: 0,0:01:07.04,0:01:07.06,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}Yo{\alpha&HFF&}u did perfect.
+Dialogue: 0,0:01:07.06,0:01:07.08,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You{\alpha&HFF&} did perfect.
+Dialogue: 0,0:01:07.08,0:01:07.10,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You {\alpha&HFF&}did perfect.
+Dialogue: 0,0:01:07.10,0:01:07.12,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You d{\alpha&HFF&}id perfect.
+Dialogue: 0,0:01:07.12,0:01:07.14,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You di{\alpha&HFF&}d perfect.
+Dialogue: 0,0:01:07.14,0:01:07.16,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did{\alpha&HFF&} perfect.
+Dialogue: 0,0:01:07.16,0:01:07.18,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did {\alpha&HFF&}perfect.
+Dialogue: 0,0:01:07.18,0:01:07.20,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did p{\alpha&HFF&}erfect.
+Dialogue: 0,0:01:07.20,0:01:07.22,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did pe{\alpha&HFF&}rfect.
+Dialogue: 0,0:01:07.22,0:01:07.24,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did per{\alpha&HFF&}fect.
+Dialogue: 0,0:01:07.24,0:01:07.26,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did perf{\alpha&HFF&}ect.
+Dialogue: 0,0:01:07.26,0:01:07.28,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did perfe{\alpha&HFF&}ct.
+Dialogue: 0,0:01:07.28,0:01:07.30,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did perfec{\alpha&HFF&}t.
+Dialogue: 0,0:01:07.30,0:01:07.32,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did perfect{\alpha&HFF&}.
+Dialogue: 0,0:01:07.32,0:01:08.18,Cap,,0,0,0,,{\pos(540,1300)\1c&H7CF0A6&}You did perfect.
+Dialogue: 0,0:01:09.24,0:01:09.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}T{\alpha&HFF&}hat afternoon,
+Dialogue: 0,0:01:09.26,0:01:09.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Th{\alpha&HFF&}at afternoon,
+Dialogue: 0,0:01:09.28,0:01:09.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}Tha{\alpha&HFF&}t afternoon,
+Dialogue: 0,0:01:09.30,0:01:09.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That{\alpha&HFF&} afternoon,
+Dialogue: 0,0:01:09.32,0:01:09.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That {\alpha&HFF&}afternoon,
+Dialogue: 0,0:01:09.34,0:01:09.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That a{\alpha&HFF&}fternoon,
+Dialogue: 0,0:01:09.36,0:01:09.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That af{\alpha&HFF&}ternoon,
+Dialogue: 0,0:01:09.38,0:01:09.39,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That aft{\alpha&HFF&}ernoon,
+Dialogue: 0,0:01:09.39,0:01:09.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That afte{\alpha&HFF&}rnoon,
+Dialogue: 0,0:01:09.41,0:01:09.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That after{\alpha&HFF&}noon,
+Dialogue: 0,0:01:09.43,0:01:09.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That aftern{\alpha&HFF&}oon,
+Dialogue: 0,0:01:09.45,0:01:09.47,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That afterno{\alpha&HFF&}on,
+Dialogue: 0,0:01:09.47,0:01:09.49,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That afternoo{\alpha&HFF&}n,
+Dialogue: 0,0:01:09.49,0:01:09.51,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That afternoon{\alpha&HFF&},
+Dialogue: 0,0:01:09.51,0:01:09.95,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}That afternoon,
+Dialogue: 0,0:01:09.96,0:01:09.98,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I{\alpha&HFF&} came home
+Dialogue: 0,0:01:09.98,0:01:10.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I {\alpha&HFF&}came home
+Dialogue: 0,0:01:10.00,0:01:10.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I c{\alpha&HFF&}ame home
+Dialogue: 0,0:01:10.02,0:01:10.05,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I ca{\alpha&HFF&}me home
+Dialogue: 0,0:01:10.05,0:01:10.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I cam{\alpha&HFF&}e home
+Dialogue: 0,0:01:10.07,0:01:10.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I came{\alpha&HFF&} home
+Dialogue: 0,0:01:10.09,0:01:10.12,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I came {\alpha&HFF&}home
+Dialogue: 0,0:01:10.12,0:01:10.14,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I came h{\alpha&HFF&}ome
+Dialogue: 0,0:01:10.14,0:01:10.16,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I came ho{\alpha&HFF&}me
+Dialogue: 0,0:01:10.16,0:01:10.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I came hom{\alpha&HFF&}e
+Dialogue: 0,0:01:10.19,0:01:10.59,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I came home
+Dialogue: 0,0:01:10.60,0:01:10.61,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}f{\alpha&HFF&}rom school, and
+Dialogue: 0,0:01:10.61,0:01:10.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fr{\alpha&HFF&}om school, and
+Dialogue: 0,0:01:10.63,0:01:10.64,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}fro{\alpha&HFF&}m school, and
+Dialogue: 0,0:01:10.64,0:01:10.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from{\alpha&HFF&} school, and
+Dialogue: 0,0:01:10.66,0:01:10.68,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from {\alpha&HFF&}school, and
+Dialogue: 0,0:01:10.68,0:01:10.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from s{\alpha&HFF&}chool, and
+Dialogue: 0,0:01:10.69,0:01:10.71,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from sc{\alpha&HFF&}hool, and
+Dialogue: 0,0:01:10.71,0:01:10.72,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from sch{\alpha&HFF&}ool, and
+Dialogue: 0,0:01:10.72,0:01:10.74,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from scho{\alpha&HFF&}ol, and
+Dialogue: 0,0:01:10.74,0:01:10.75,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from schoo{\alpha&HFF&}l, and
+Dialogue: 0,0:01:10.75,0:01:10.77,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from school{\alpha&HFF&}, and
+Dialogue: 0,0:01:10.77,0:01:10.79,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from school,{\alpha&HFF&} and
+Dialogue: 0,0:01:10.79,0:01:10.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from school, {\alpha&HFF&}and
+Dialogue: 0,0:01:10.80,0:01:10.82,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from school, a{\alpha&HFF&}nd
+Dialogue: 0,0:01:10.82,0:01:10.83,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from school, an{\alpha&HFF&}d
+Dialogue: 0,0:01:10.83,0:01:11.23,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}from school, and
+Dialogue: 0,0:01:11.24,0:01:11.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}t{\alpha&HFF&}he gate was
+Dialogue: 0,0:01:11.26,0:01:11.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}th{\alpha&HFF&}e gate was
+Dialogue: 0,0:01:11.28,0:01:11.30,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the{\alpha&HFF&} gate was
+Dialogue: 0,0:01:11.30,0:01:11.32,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the {\alpha&HFF&}gate was
+Dialogue: 0,0:01:11.32,0:01:11.34,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the g{\alpha&HFF&}ate was
+Dialogue: 0,0:01:11.34,0:01:11.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the ga{\alpha&HFF&}te was
+Dialogue: 0,0:01:11.36,0:01:11.39,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the gat{\alpha&HFF&}e was
+Dialogue: 0,0:01:11.39,0:01:11.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the gate{\alpha&HFF&} was
+Dialogue: 0,0:01:11.41,0:01:11.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the gate {\alpha&HFF&}was
+Dialogue: 0,0:01:11.43,0:01:11.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the gate w{\alpha&HFF&}as
+Dialogue: 0,0:01:11.45,0:01:11.47,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the gate wa{\alpha&HFF&}s
+Dialogue: 0,0:01:11.47,0:01:11.87,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}the gate was
+Dialogue: 0,0:01:11.88,0:01:11.93,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}e{\alpha&HFF&}mpty.
+Dialogue: 0,0:01:11.93,0:01:11.97,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}em{\alpha&HFF&}pty.
+Dialogue: 0,0:01:11.97,0:01:12.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}emp{\alpha&HFF&}ty.
+Dialogue: 0,0:01:12.02,0:01:12.06,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}empt{\alpha&HFF&}y.
+Dialogue: 0,0:01:12.06,0:01:12.11,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}empty{\alpha&HFF&}.
+Dialogue: 0,0:01:12.11,0:01:12.57,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}empty.
+Dialogue: 0,0:01:13.23,0:01:13.26,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I{\alpha&HFF&} never even
+Dialogue: 0,0:01:13.26,0:01:13.28,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I {\alpha&HFF&}never even
+Dialogue: 0,0:01:13.28,0:01:13.31,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I n{\alpha&HFF&}ever even
+Dialogue: 0,0:01:13.31,0:01:13.33,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I ne{\alpha&HFF&}ver even
+Dialogue: 0,0:01:13.33,0:01:13.36,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I nev{\alpha&HFF&}er even
+Dialogue: 0,0:01:13.36,0:01:13.38,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I neve{\alpha&HFF&}r even
+Dialogue: 0,0:01:13.38,0:01:13.41,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I never{\alpha&HFF&} even
+Dialogue: 0,0:01:13.41,0:01:13.43,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I never {\alpha&HFF&}even
+Dialogue: 0,0:01:13.43,0:01:13.45,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I never e{\alpha&HFF&}ven
+Dialogue: 0,0:01:13.45,0:01:13.48,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I never ev{\alpha&HFF&}en
+Dialogue: 0,0:01:13.48,0:01:13.50,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I never eve{\alpha&HFF&}n
+Dialogue: 0,0:01:13.50,0:01:13.97,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}I never even
+Dialogue: 0,0:01:13.98,0:01:14.00,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}a{\alpha&HFF&}sked him his
+Dialogue: 0,0:01:14.00,0:01:14.02,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}as{\alpha&HFF&}ked him his
+Dialogue: 0,0:01:14.02,0:01:14.04,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}ask{\alpha&HFF&}ed him his
+Dialogue: 0,0:01:14.04,0:01:14.05,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}aske{\alpha&HFF&}d him his
+Dialogue: 0,0:01:14.05,0:01:14.07,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked{\alpha&HFF&} him his
+Dialogue: 0,0:01:14.07,0:01:14.09,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked {\alpha&HFF&}him his
+Dialogue: 0,0:01:14.09,0:01:14.11,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked h{\alpha&HFF&}im his
+Dialogue: 0,0:01:14.11,0:01:14.13,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked hi{\alpha&HFF&}m his
+Dialogue: 0,0:01:14.13,0:01:14.15,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked him{\alpha&HFF&} his
+Dialogue: 0,0:01:14.15,0:01:14.17,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked him {\alpha&HFF&}his
+Dialogue: 0,0:01:14.17,0:01:14.19,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked him h{\alpha&HFF&}is
+Dialogue: 0,0:01:14.19,0:01:14.21,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked him hi{\alpha&HFF&}s
+Dialogue: 0,0:01:14.21,0:01:14.60,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}asked him his
+Dialogue: 0,0:01:14.61,0:01:14.63,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}r{\alpha&HFF&}eal name.
+Dialogue: 0,0:01:14.63,0:01:14.66,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}re{\alpha&HFF&}al name.
+Dialogue: 0,0:01:14.66,0:01:14.69,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}rea{\alpha&HFF&}l name.
+Dialogue: 0,0:01:14.69,0:01:14.72,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}real{\alpha&HFF&} name.
+Dialogue: 0,0:01:14.72,0:01:14.74,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}real {\alpha&HFF&}name.
+Dialogue: 0,0:01:14.74,0:01:14.77,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}real n{\alpha&HFF&}ame.
+Dialogue: 0,0:01:14.77,0:01:14.80,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}real na{\alpha&HFF&}me.
+Dialogue: 0,0:01:14.80,0:01:14.83,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}real nam{\alpha&HFF&}e.
+Dialogue: 0,0:01:14.83,0:01:14.85,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}real name{\alpha&HFF&}.
+Dialogue: 0,0:01:14.85,0:01:15.29,Cap,,0,0,0,,{\pos(540,1300)\1c&HFFFFFF&}real name.
+Dialogue: 0,0:01:15.59,0:01:15.61,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}L{\alpha&HFF&}ook at his ears.
+Dialogue: 0,0:01:15.61,0:01:15.63,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Lo{\alpha&HFF&}ok at his ears.
+Dialogue: 0,0:01:15.63,0:01:15.65,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Loo{\alpha&HFF&}k at his ears.
+Dialogue: 0,0:01:15.65,0:01:15.67,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look{\alpha&HFF&} at his ears.
+Dialogue: 0,0:01:15.67,0:01:15.68,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look {\alpha&HFF&}at his ears.
+Dialogue: 0,0:01:15.68,0:01:15.70,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look a{\alpha&HFF&}t his ears.
+Dialogue: 0,0:01:15.70,0:01:15.72,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at{\alpha&HFF&} his ears.
+Dialogue: 0,0:01:15.72,0:01:15.74,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at {\alpha&HFF&}his ears.
+Dialogue: 0,0:01:15.74,0:01:15.76,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at h{\alpha&HFF&}is ears.
+Dialogue: 0,0:01:15.76,0:01:15.78,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at hi{\alpha&HFF&}s ears.
+Dialogue: 0,0:01:15.78,0:01:15.80,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at his{\alpha&HFF&} ears.
+Dialogue: 0,0:01:15.80,0:01:15.82,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at his {\alpha&HFF&}ears.
+Dialogue: 0,0:01:15.82,0:01:15.83,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at his e{\alpha&HFF&}ars.
+Dialogue: 0,0:01:15.83,0:01:15.85,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at his ea{\alpha&HFF&}rs.
+Dialogue: 0,0:01:15.85,0:01:15.87,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at his ear{\alpha&HFF&}s.
+Dialogue: 0,0:01:15.87,0:01:15.89,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at his ears{\alpha&HFF&}.
+Dialogue: 0,0:01:15.89,0:01:18.84,End,,0,0,0,,{\pos(540,820)\1c&HFFFFFF&}Look at his ears.

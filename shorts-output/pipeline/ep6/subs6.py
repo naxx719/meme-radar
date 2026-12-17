@@ -76,6 +76,7 @@ def typed(txt,s,e,style,pos,col):
     return ev
 for ci,c in enumerate(chunks):
     end=c[-1]['e']+(.3 if ci+1>=len(chunks) else min(.3,max(0,chunks[ci+1][0]['s']-c[-1]['e'])))
+    if ci+1<len(chunks):end=min(end,chunks[ci+1][0]['s']-.05)
     txt=" ".join(x['w'] for x in c).replace('...','…')
     v=vo[wi];wi+=len(c)
     out+=typed(txt,c[0]['s']-.04,end,'Cap','540,1300',VC[v])
