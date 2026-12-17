@@ -1,0 +1,11 @@
+[
+{"id":"hook","tail":0.6,"text":[[0.35,"In this town, every pet gets one chance to speak."],[0.35,"But only on the day they die."]]},
+{"id":"home","tail":2.2,"text":[[1.0,"He was six when Biscuit came home."]]},
+{"id":"grow","tail":3.6,"text":[[2.6,"They grew up side by side."],[3.2,"For years, he wondered what Biscuit would say when his final day came."]]},
+{"id":"desk","tail":2.4,"text":[[1.0,"Now he was fifteen, and Biscuit was getting old."],[0.5,"So he wrote down every question he wanted to ask."]]},
+{"id":"day","tail":1.7,"text":[[1.0,"One autumn afternoon, Biscuit stopped playing."],[0.4,"He lay down under their tree."],[3.2,"D:Hey, buddy."]]},
+{"id":"talk","tail":1.2,"text":[[0.2,"B:Are you scared?"],[0.9,"D:No. I've been happy every single day because of you."],[1.8,"B:What will happen when you're gone?"],[1.0,"D:You'll miss me."],[0.5,"D:But one day, you'll find another dog who needs you, just like I did."]]},
+{"id":"rest","tail":4.6,"text":[]},
+{"id":"later","tail":5.6,"text":[[0.8,"Years later."]]},
+{"id":"end","tail":4.2,"text":[[0.4,"And for the first time, he understood."],[0.5,"Biscuit hadn't taught him how to say goodbye."],[0.6,"He'd taught him how to love again."]]}
+]

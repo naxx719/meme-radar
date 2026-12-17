@@ -1,6 +1,6 @@
 # In This Town, Your Pet Knows When It's Their Last Day: upload package
 
-**File:** `in-this-town-your-pet-knows.mp4` (1080×1920, about 1:30)
+**File:** `in-this-town-your-pet-knows.mp4` (1080×1920, 1:30, 89 MB)
 **Thumbnail:** `thumbnail.jpg`
 
 ## YouTube Shorts
