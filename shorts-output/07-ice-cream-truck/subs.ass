@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Montserrat Thin,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,5.5,2.5,2,110,110,440,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.17,0:00:01.40,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}Everyone in town
+Dialogue: 0,0:00:01.42,0:00:02.54,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}is scared of\N{\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}that song.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:03.03,0:00:03.96,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}When the truck turns
+Dialogue: 0,0:00:03.98,0:00:04.74,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}onto your street,
+Dialogue: 0,0:00:04.81,0:00:06.02,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}you go {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}inside.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:06.54,0:00:07.98,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}It only stops for kids
+Dialogue: 0,0:00:08.00,0:00:09.44,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}who won't be\Nhere {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}tomorrow.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:10.12,0:00:11.04,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}That's what\Nour {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}parents{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.06,0:00:12.33,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}told us, anyway.
+Dialogue: 0,0:00:13.26,0:00:14.48,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}Last June, it stopped
+Dialogue: 0,0:00:14.50,0:00:15.42,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}at the {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}Millers'.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:16.93,0:00:17.82,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}The next morning,
+Dialogue: 0,0:00:17.84,0:00:18.67,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}Lily Miller
+Dialogue: 0,0:00:18.69,0:00:19.45,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}was {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}still there.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:19.86,0:00:20.63,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}Everyone called it
+Dialogue: 0,0:00:20.65,0:00:21.60,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}a {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}miracle.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:22.81,0:00:24.11,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}That summer, my mom
+Dialogue: 0,0:00:24.13,0:00:25.61,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}started {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}teaching{\1c&HFFFFFF&}\Nme things.
+Dialogue: 0,0:00:25.87,0:00:26.70,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}Low heat.
+Dialogue: 0,0:00:26.75,0:00:28.17,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}Eggs hate\Nbeing {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}rushed.{\1c&HD8EEFF&}
+Dialogue: 0,0:00:28.59,0:00:29.34,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}Eggs.
+Dialogue: 0,0:00:29.36,0:00:30.42,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}The bus to Aunt Jen's.
+Dialogue: 0,0:00:30.58,0:00:31.96,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}Where the\N{\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}spare key{\1c&HFFFFFF&} was.
+Dialogue: 0,0:00:32.57,0:00:33.59,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}Look at you.
+Dialogue: 0,0:00:33.63,0:00:34.85,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}You don't\Neven {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}need me.{\1c&HD8EEFF&}
+Dialogue: 0,0:00:35.79,0:00:36.54,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}She always heard
+Dialogue: 0,0:00:36.56,0:00:37.76,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}the song {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}first.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:39.17,0:00:40.90,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}She said she\Nhad good {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}ears.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:41.50,0:00:42.48,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}Then one evening,
+Dialogue: 0,0:00:42.50,0:00:43.42,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}it stopped outside
+Dialogue: 0,0:00:43.44,0:00:44.23,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}{\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}our{\1c&HFFFFFF&} house.
+Dialogue: 0,0:00:45.43,0:00:46.69,Cap,,0,0,0,,{\1c&HD0F8D8&\fad(100,60)}Mom? {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}Mom,{\1c&HD0F8D8&}\Nwhat's wrong?
+Dialogue: 0,0:00:47.30,0:00:48.53,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}Eggs, low heat.
+Dialogue: 0,0:00:48.61,0:00:49.72,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}Bus fourteen.
+Dialogue: 0,0:00:49.78,0:00:51.18,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}The key's around\Nyour {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}neck.{\1c&HD8EEFF&}
+Dialogue: 0,0:00:51.58,0:00:52.74,Cap,,0,0,0,,{\1c&HD0F8D8&\fad(100,60)}Why are you\Nsaying that?
+Dialogue: 0,0:00:53.31,0:00:54.66,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}Count to a {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}thousand.{\1c&HD8EEFF&}
+Dialogue: 0,0:00:54.78,0:00:55.80,Cap,,0,0,0,,{\1c&HD8EEFF&\fad(100,60)}Don't come out.
+Dialogue: 0,0:00:59.22,0:01:00.46,Cap,,0,0,0,,{\1c&HFFE4EC&\fad(100,60)}Evening, Ellen.
+Dialogue: 0,0:01:00.62,0:01:01.61,Cap,,0,0,0,,{\1c&HFFE4EC&\fad(100,60)}You've {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}grown.{\1c&HFFE4EC&}
+Dialogue: 0,0:01:02.94,0:01:03.98,Cap,,0,0,0,,{\1c&HFFE4EC&\fad(100,60)}Strawberry.
+Dialogue: 0,0:01:04.10,0:01:05.39,Cap,,0,0,0,,{\1c&HFFE4EC&\fad(100,60)}Same as your {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}mother.{\1c&HFFE4EC&}
+Dialogue: 0,0:01:09.37,0:01:11.17,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}I counted to\Na {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}thousand.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:11.68,0:01:12.38,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}The truck still
+Dialogue: 0,0:01:12.40,0:01:13.40,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}comes around.
+Dialogue: 0,0:01:13.92,0:01:15.35,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}And we still\Ntell our kids
+Dialogue: 0,0:01:15.37,0:01:16.58,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}it's only for {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}them.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:17.88,0:01:19.28,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}I'm thirty-four now.
+Dialogue: 0,0:01:19.39,0:01:20.98,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}My son just\Nturned {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}eight.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:23.48,0:01:24.11,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}And tonight,
+Dialogue: 0,0:01:24.13,0:01:25.71,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(100,60)}I heard the\Nsong {\1c&HB18FFF&}{\t(0,80,\fscx112\fscy112)\t(80,160,\fscx100\fscy100)}first.{\1c&HFFFFFF&}

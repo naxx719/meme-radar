@@ -1,0 +1,37 @@
+[
+{"id":"hook","tail":0.5,"lines":[
+ [0.2,"n","Everyone in town|is scared of *that song.*"],
+ [0.55,"n","When the truck turns|onto your street,|you go *inside.*"],
+ [0.6,"n","It only stops for kids|who won't be here *tomorrow.*"],
+ [0.75,"n","That's what our *parents*|told us, anyway.",0.88]]},
+{"id":"millers","tail":0.6,"lines":[
+ [0.5,"n","Last June, it stopped|at the *Millers'.*"],
+ [1.6,"n","The next morning,|Lily Miller|was *still there.*"],
+ [0.5,"n","Everyone called it|a *miracle.*"]]},
+{"id":"kitchen","tail":0.4,"lines":[
+ [0.7,"n","That summer, my mom|started *teaching* me things."],
+ [0.35,"m","Low heat.|Eggs hate being *rushed.*"],
+ [0.5,"n","Eggs.|The bus to Aunt Jen's.|Where the *spare key* was."],
+ [0.7,"m","Look at you.|You don't even *need me.*",0.84]]},
+{"id":"ears","tail":0.3,"lines":[
+ [0.6,"n","She always heard|the song *first.*"],
+ [1.5,"n","She said she had good *ears.*",0.88]]},
+{"id":"stop","tail":0.25,"lines":[
+ [0.4,"n","Then one evening,|it stopped outside|*our* house."],
+ [1.3,"b","Mom? *Mom,* what's wrong?"]]},
+{"id":"closet","tail":0.3,"lines":[
+ [0.4,"m","Eggs, low heat.|Bus fourteen.|The key's around your *neck.*",0.86],
+ [0.45,"b","Why are you saying that?"],
+ [0.55,"m","Count to a *thousand.*|Don't come out.",0.84]]},
+{"id":"truck","tail":0.4,"lines":[
+ [3.2,"d","Evening, Ellen.|You've *grown.*"],
+ [1.3,"d","Strawberry.|Same as your *mother.*"]]},
+{"id":"gone","tail":0.2,"lines":[
+ [3.6,"n","I counted to a *thousand.*",0.86]]},
+{"id":"after","tail":0.5,"lines":[
+ [0.4,"n","The truck still|comes around."],
+ [0.6,"n","And we still tell our kids|it's only for *them.*"]]},
+{"id":"end","tail":2.4,"lines":[
+ [0.9,"n","I'm thirty-four now.|My son just turned *eight.*"],
+ [2.6,"n","And tonight,|I heard the song *first.*",0.86]]}
+]
