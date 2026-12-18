@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Montserrat Thin,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,5.5,3,2,110,110,440,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:01.08,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Saturday{\c&HFFFFFF&}.
+Dialogue: 0,0:00:01.30,0:00:02.46,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}My reflection mouthed
+Dialogue: 0,0:00:02.48,0:00:03.90,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}two words at me {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}today{\c&HFFFFFF&}.
+Dialogue: 0,0:00:04.39,0:00:05.54,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}"Don't {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}go{\c&HFFFFFF&}."
+Dialogue: 0,0:00:06.93,0:00:07.75,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Monday{\c&HFFFFFF&}.
+Dialogue: 0,0:00:08.04,0:00:09.43,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}It's always\Na little {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}late{\c&HFFFFFF&}.
+Dialogue: 0,0:00:09.45,0:00:11.11,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Half a blink\Nbehind me.
+Dialogue: 0,0:00:11.93,0:00:13.12,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}And it doesn't smile
+Dialogue: 0,0:00:13.14,0:00:13.89,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}when I {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}smile{\c&HFFFFFF&}.
+Dialogue: 0,0:00:15.34,0:00:16.26,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Tuesday{\c&HFFFFFF&}.
+Dialogue: 0,0:00:16.48,0:00:17.55,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}In the kitchen window,
+Dialogue: 0,0:00:17.57,0:00:19.07,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}it pointed\Nat the {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}stove{\c&HFFFFFF&}.
+Dialogue: 0,0:00:20.46,0:00:21.84,Cap,,0,0,0,,{\c&HD8D0FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Milk{\c&HD8D0FF&}!\NMilk, milk, milk!
+Dialogue: 0,0:00:22.29,0:00:23.48,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}It knew three seconds
+Dialogue: 0,0:00:23.50,0:00:24.71,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}before the {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}milk{\c&HFFFFFF&} did.
+Dialogue: 0,0:00:25.94,0:00:26.84,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Wednesday{\c&HFFFFFF&}.
+Dialogue: 0,0:00:27.08,0:00:27.99,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}It shook its head
+Dialogue: 0,0:00:28.01,0:00:29.46,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}when I ran\Nfor the {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}door{\c&HFFFFFF&}.
+Dialogue: 0,0:00:30.58,0:00:31.81,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}It saw the {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}skateboard{\c&HFFFFFF&}.
+Dialogue: 0,0:00:31.83,0:00:32.67,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}I didn't.
+Dialogue: 0,0:00:33.80,0:00:34.69,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Friday{\c&HFFFFFF&}.
+Dialogue: 0,0:00:35.01,0:00:35.60,Cap,,0,0,0,,{\c&HB0D9FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Lake. Tomorrow.
+Dialogue: 0,0:00:35.62,0:00:36.32,Cap,,0,0,0,,{\c&HB0D9FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Ten o'clock.
+Dialogue: 0,0:00:36.64,0:00:37.33,Cap,,0,0,0,,{\c&HFFD4E0&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}My cousin says
+Dialogue: 0,0:00:37.35,0:00:38.13,Cap,,0,0,0,,{\c&HFFD4E0&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}the water's warm
+Dialogue: 0,0:00:38.15,0:00:38.72,Cap,,0,0,0,,{\c&HFFD4E0&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}by the dock.
+Dialogue: 0,0:00:39.06,0:00:40.08,Cap,,0,0,0,,{\c&HB0F3FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}I'll ask my mom.
+Dialogue: 0,0:00:40.31,0:00:40.99,Cap,,0,0,0,,{\c&HB0D9FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Ask your mom.
+Dialogue: 0,0:00:41.01,0:00:41.67,Cap,,0,0,0,,{\c&HB0D9FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Not your {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}mirror{\c&HB0D9FF&}.
+Dialogue: 0,0:00:43.07,0:00:43.81,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}This morning,
+Dialogue: 0,0:00:43.83,0:00:45.00,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}it put both hands
+Dialogue: 0,0:00:45.02,0:00:45.70,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}on the {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}glass{\c&HFFFFFF&}.
+Dialogue: 0,0:00:46.50,0:00:47.37,Cap,,0,0,0,,{\c&HB0F3FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}It's just the lake.
+Dialogue: 0,0:00:48.98,0:00:50.29,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}I went {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}anyway{\c&HFFFFFF&}.
+Dialogue: 0,0:00:52.34,0:00:53.42,Cap,,0,0,0,,{\c&HB0D9FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Five skips. Watch.
+Dialogue: 0,0:00:54.36,0:00:55.37,Cap,,0,0,0,,{\c&HFFD4E0&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}That was {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}three{\c&HFFD4E0&}.
+Dialogue: 0,0:00:56.37,0:00:58.07,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}The water had my {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}face{\c&HFFFFFF&}.
+Dialogue: 0,0:00:58.68,0:00:59.98,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}It was {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}smiling{\c&HFFFFFF&}.
+Dialogue: 0,0:01:02.12,0:01:03.21,Cap,,0,0,0,,{\c&HFFD4E0&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Hey. You okay?
+Dialogue: 0,0:01:03.61,0:01:04.46,Cap,,0,0,0,,{\c&HB0F3FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Never better.
+Dialogue: 0,0:01:05.57,0:01:06.49,Cap,,0,0,0,,{\c&HB0D9FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Whoa. {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Five{\c&HB0D9FF&}!
+Dialogue: 0,0:01:07.80,0:01:08.74,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Saturday{\c&HFFFFFF&} night.
+Dialogue: 0,0:01:08.76,0:01:10.02,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}We all came home
+Dialogue: 0,0:01:10.04,0:01:10.82,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}before dark.
+Dialogue: 0,0:01:11.85,0:01:12.99,Cap,,0,0,0,,{\c&HD8D0FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}You're {\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}quiet{\c&HD8D0FF&} today.
+Dialogue: 0,0:01:13.35,0:01:14.04,Cap,,0,0,0,,{\c&HB0F3FF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}Am I?
+Dialogue: 0,0:01:14.83,0:01:15.55,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}The dog won't come
+Dialogue: 0,0:01:15.57,0:01:16.81,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}near{\c&HFFFFFF&} me anymore.
+Dialogue: 0,0:01:18.35,0:01:19.23,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}Sunday{\c&HFFFFFF&}.
+Dialogue: 0,0:01:21.34,0:01:22.78,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}My reflection waved
+Dialogue: 0,0:01:22.80,0:01:24.04,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}goodbye{\c&HFFFFFF&} this morning.
+Dialogue: 0,0:01:25.27,0:01:26.86,Cap,,0,0,0,,{\c&HFFFFFF&\fad(100,90)\fscx94\fscy94\t(0,110,\fscx100\fscy100)}I haven't\N{\c&H7AFF9C&\t(0,90,\fscx114\fscy114)\t(90,190,\fscx100\fscy100)}seen{\c&HFFFFFF&} it since.

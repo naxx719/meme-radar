@@ -1,0 +1,11 @@
+[
+{"id": "hook", "tail": 0.55, "text": [[0.2, "n", "*Saturday.*"], [0.3, "n", "My reflection mouthed | two words at me *today.*"], [0.55, "n:0.80", "\"Don't *go.*\""]]},
+{"id": "mon", "tail": 0.7, "text": [[0.9, "n", "*Monday.*"], [0.35, "n", "It's always a little *late.* | Half a blink behind me."], [0.9, "n:0.88", "And it doesn't smile | when I *smile.*"]]},
+{"id": "tue", "tail": 0.5, "text": [[0.8, "n", "*Tuesday.*"], [0.3, "n", "In the kitchen window, | it pointed at the *stove.*"], [1.4, "m", "*Milk!* Milk, milk, milk!"], [0.5, "n", "It knew three seconds | before the *milk* did."]]},
+{"id": "wed", "tail": 0.4, "text": [[0.8, "n", "*Wednesday.*"], [0.3, "n", "It shook its head | when I ran for the *door.*"], [1.2, "n:0.88", "It saw the *skateboard.* | I didn't."]]},
+{"id": "fri", "tail": 0.6, "text": [[0.8, "n", "*Friday.*"], [0.4, "x", "Lake. Tomorrow. | Ten o'clock."], [0.3, "j", "My cousin says | the water's warm | by the dock."], [0.35, "b", "I'll ask my mom."], [0.3, "x", "Ask your mom. | Not your *mirror.*"]]},
+{"id": "sat", "tail": 0.9, "text": [[0.9, "n", "This morning, | it put both hands | on the *glass.*"], [0.9, "b:0.92", "It's just the lake."], [1.5, "n:0.86", "I went *anyway.*"]]},
+{"id": "lake", "tail": 0.5, "text": [[1.2, "x", "Five skips. Watch."], [1.0, "j", "That was *three.*"], [1.1, "n:0.86", "The water had my *face.*"], [0.7, "n:0.84", "It was *smiling.*"], [2.2, "j", "Hey. You okay?"], [0.5, "c", "Never better."], [1.1, "x", "Whoa. *Five!*"]]},
+{"id": "home", "tail": 0.6, "text": [[0.9, "n", "*Saturday night.* | We all came home | before dark."], [1.1, "m", "You're *quiet* today."], [0.45, "c", "Am I?"], [0.8, "n", "The dog won't come | *near* me anymore."]]},
+{"id": "sun", "tail": 3.0, "text": [[1.0, "n", "*Sunday.*"], [2.2, "n:0.86", "My reflection waved | *goodbye* this morning."], [1.3, "n:0.84", "I haven't *seen* it since."]]}
+]
