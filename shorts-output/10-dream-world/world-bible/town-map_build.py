@@ -61,7 +61,7 @@ road([(-45,-45),(45,-45),(45,45),(-45,45),(-45,-45)],10)
 # downtown grid
 for z in (-100,100): road([(-140,z),(160,z)],8)
 for x in (-100,100): road([(x,-140),(x,140)],8)
-road([(0,-60),(180,-60),(260,-110)],8)   # Ferrow St
+road([(45,10),(70,20),(110,-20),(180,-60),(260,-110)],8)   # Ferrow St
 road([(0,-170),(-120,-170)],7)            # Registry Way (wing)
 road([(0,300),(-160,320),(-150,330)],8)   # Harbor road west
 road([(0,300),(650,300)],10)              # Harbor Row / boardwalk road
@@ -144,7 +144,7 @@ for (x,z) in [(-50,50),(0,-170),(-440,420),(-30,-60)]:
 # numbered landmark labels
 labels=[
  (1,0,0,"Clock Tower & Midnight Bell"),(2,0,-180,"Dream Registry"),(3,-50,54,"Central Station (sealed 1979)"),
- (4,52,-58,"Candy house (Ferrow St lot)"),(5,-90,-95,"Mercy Park"),(6,410,40,"14 Maple Lane (Marsh home)"),
+ (4,49,17,"Candy house (Ferrow St lot)"),(5,-90,-95,"Mercy Park"),(6,410,40,"14 Maple Lane (Marsh home)"),
  (7,400,10,"Hill Green & fountain"),(8,300,-190,"Water tower"),(9,-170,0,"Dreamgate Bridge"),
  (10,-380,-60,"Mirror Pavilion"),(11,-520,-200,"Lantern Gardens"),(12,-600,90,"Floating Gazebo"),
  (13,-450,160,"Dream Museum & gift row"),(14,-440,420,"Old Pell (closed 1987)"),(15,650,-770,"Stillwater Chapel (ruin)"),
@@ -158,7 +158,7 @@ def st(t,x,z,rot=0,cls="s"):
 st("MAIN STREET",-9,-380,-90); st("MAIN STREET",-9,230,-90)
 st("LANTERN AVENUE",-110,-6); st("LANTERN AVENUE",260,10)
 st("LANTERN AVENUE",-300,-6)
-st("FERROW ST",110,-66); st("MAPLE LANE",470,108,20); st("JUNIPER WAY",420,-172,0)
+st("FERROW ST",120,-30,-35); st("MAPLE LANE",470,108,20); st("JUNIPER WAY",420,-172,0)
 st("ORCHARD CLOSE",450,-50,10); st("HILL ROAD",300,236,-35); st("HARBOR ROW",420,294)
 st("GREYWOOD ROAD",640,-330,-80); st("QUAY LANE",-90,215,-40)
 st("BELLSIDE",0,-50); st("MARKET ROW",0,58); st("COPPER ROW",57,4,90); st("STATION ROW",-57,4,-90)

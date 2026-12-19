@@ -27,8 +27,9 @@ Coordinates in metres. x = east, z = south, origin = the foot of the clock tower
   **Station Row** (west).
 - Downtown grid: **Ash Street** (z −100), **Tallow Street** (z 100), **Mill Street** (x −100),
   **Pennant Street** (x 100).
-- **Ferrow Street**: from Main St at z −60 east toward Lantern Hill. Its corner lot at (52,−58) was
-  empty until the candy house appeared (Ep1).
+- **Ferrow Street**: short street leaving Copper Row south-east of the square, then curving north-east
+  toward Lantern Hill. Its corner lot at Lantern Avenue, x 42–56, z 11–24 (centre ≈ (49,17)), was
+  empty until the candy house appeared (Ep1). The street sign on that corner reads LANTERN AVE / FERROW ST.
 - **Registry Way**: west wing road from the Registry to the Registry Gardens.
 - Lantern Hill: **Maple Lane** (main curve, No. 14 at (410,40)), **Juniper Way** (upper ridge),
   **Orchard Close** (loop around Hill Green), **Hill Road** (down to the harbour).
@@ -49,7 +50,7 @@ Coordinates in metres. x = east, z = south, origin = the foot of the clock tower
 | 3 Market Row | Wakeford Gazette + newsstand | headlines on a chalkboard |
 | 7 Market Row | Pell's Pharmacy ("Sleep aids · Wake aids") | best-selling item: Stay-Up tablets |
 | Station Row (−50,50) | **Wakeford Central Station** | art-deco, sealed 1979 |
-| 1 Ferrow St (52,−58) | the candy house (manifestation, Ep1) | taped off by Wakeford Works |
+| 1 Ferrow St (≈49,17) | the candy house (manifestation, Ep1) | taped off by Wakeford Works |
 | 20 Ash Street | Police / Night Wardens station | |
 | 14 Maple Lane (410,40) | **Marsh house** | Eli and June Marsh |
 | Hill Green (400,10) | park: 4 hedged playgrounds + fountain | |
@@ -62,7 +63,7 @@ Coordinates in metres. x = east, z = south, origin = the foot of the clock tower
 | North shore of Stillwater Lake (650,−770) | Stillwater Chapel (ruin, 1883) | |
 
 ## Bus routes (navy buses, gold numbers; last departures 23:15, none after the Bell)
-- **1 Bell Loop**: Square → Registry → Ferrow St → Maple Lane (stop "Hill Green", 60 m from No. 14) →
+- **1 Bell Loop**: Square → Registry → Lantern Ave → Ferrow St → Maple Lane (stop "Hill Green", 60 m from No. 14) →
   Hill Road → Harbor Row → Square. Every 12 min.
 - **2 Dreamgate**: Square → Dreamgate Bridge → Mirror Pavilion → Dream Museum. Tourist route, open-top in summer.
 - **3 Greywood**: Hill Green → Juniper Way → Water Tower → Stillwater Lake car park. Last bus 21:40.
